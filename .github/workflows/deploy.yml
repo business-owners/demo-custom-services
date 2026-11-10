@@ -32,9 +32,11 @@ on:
 # uploads of the same Preview at once make Cloudflare refuse one). On main a newer run replaces an older one, so the
 # newest content wins. On other branches the second run waits instead: a cancelled run shows as a failed check on
 # the pull request, even though nothing went wrong.
+# A deleted branch gets its own group: GitHub reports the default branch (main) as a delete event's branch, so in
+# main's group it would cancel the deploy of the merge that deleted the branch.
 concurrency:
-  group: deploy-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: ${{ github.ref == 'refs/heads/main' }}
+  group: ${{ github.event_name == 'delete' && format('delete-preview-{0}', github.event.ref) || format('deploy-{0}', github.head_ref || github.ref_name) }}
+  cancel-in-progress: ${{ github.event_name != 'delete' && github.ref == 'refs/heads/main' }}
 
 permissions:
   contents: read

@@ -11,7 +11,7 @@
     "sync": "site-platform sync"
   },
   "dependencies": {
-    "@business-owners/site-platform": "0.2.0"
+    "@business-owners/site-platform": "0.2.1"
   },
   "devDependencies": {
     "yaml": "^2.9.1"
