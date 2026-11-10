@@ -1,0 +1,28 @@
+---
+// SERVICES (/services/). Wording: CMS → Pages → Services page. The cards come from Services in the CMS menu.
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Banner from '../../components/Banner.astro';
+import ServiceCards from '../../components/sections/ServiceCards.astro';
+import CallBand from '../../components/sections/CallBand.astro';
+import Closing from '../../components/sections/Closing.astro';
+import ExtraSections from '../../components/sections/ExtraSections.astro';
+import { servicesPage as copy } from '../../content/cms';
+import { services, sectionOrder, extraSections } from '../../lib/data';
+const order = sectionOrder(['cards', 'callBand', 'closing'] as const, copy.layout);
+---
+<Base title={copy.seo.title || 'Services'} description={copy.seo.description}>
+  <SiteHeader slot="header" />
+  <Banner {...copy.hero} />
+  {order.map((key) => {
+    if (!copy[key].show) return null;
+    switch (key) {
+      case 'cards': return <ServiceCards s={copy.cards} items={services} tone="light" />;
+      case 'callBand': return <CallBand s={copy.callBand} />;
+      case 'closing': return <Closing s={copy.closing} />;
+    }
+  })}
+  <ExtraSections sections={extraSections(copy.extraSections)} />
+  <SiteFooter slot="footer" />
+</Base>

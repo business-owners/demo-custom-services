@@ -1,0 +1,18 @@
+/* DESIGN TOKENS — spacing and the colors that don't change with the brand.
+   Fonts (--font-display, --font-body) are set in astro.config.mjs → fonts.
+   Brand colors (--brand-dark, --brand-light, --accent and their shades) are generated from
+   CMS → Settings → Look, menu & footer → Brand colors by src/lib/brand-colors.mjs; Base.astro loads them. */
+
+:root {
+  --white: #ffffff;
+  --line-dark: rgba(255,255,255,0.08);
+  --error: #b42318; /* form error text: readable on white and the light background */
+  /* Accent text color: --accent-text on light sections, --accent-on-dark inside dark ones (set in 04-components.css) */
+  --accent-fg: var(--accent-text);
+  --accent-fg-hover: var(--accent-text-hover);
+  --content-width: 1320px;
+  --gutter: clamp(20px, 4vw, 32px);
+  --section-space: clamp(72px, 9vw, 120px);
+  --radius: 4px;
+  --radius-btn: 4px;
+}

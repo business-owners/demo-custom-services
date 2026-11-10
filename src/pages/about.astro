@@ -1,0 +1,32 @@
+---
+// ABOUT (/about/). Wording: CMS → Pages → About page. The team comes from Team in the CMS menu.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Banner from '../components/Banner.astro';
+import TextPhoto from '../components/sections/TextPhoto.astro';
+import Reasons from '../components/sections/Reasons.astro';
+import TeamGrid from '../components/sections/TeamGrid.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import Closing from '../components/sections/Closing.astro';
+import ExtraSections from '../components/sections/ExtraSections.astro';
+import { aboutPage as copy } from '../content/cms';
+import { featuredTestimonials, sectionOrder, extraSections } from '../lib/data';
+const order = sectionOrder(['story', 'reasons', 'team', 'reviews', 'closing'] as const, copy.layout);
+---
+<Base title={copy.seo.title || 'About'} description={copy.seo.description}>
+  <SiteHeader slot="header" />
+  <Banner {...copy.hero} />
+  {order.map((key) => {
+    if (!copy[key].show) return null;
+    switch (key) {
+      case 'story': return <TextPhoto s={copy.story} tone="white" />;
+      case 'reasons': return <Reasons s={copy.reasons} />;
+      case 'team': return <TeamGrid s={copy.team} tone="white" />;
+      case 'reviews': return <Reviews s={copy.reviews} items={featuredTestimonials} tone="light" />;
+      case 'closing': return <Closing s={copy.closing} />;
+    }
+  })}
+  <ExtraSections sections={extraSections(copy.extraSections)} />
+  <SiteFooter slot="footer" />
+</Base>

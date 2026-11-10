@@ -1,0 +1,32 @@
+{
+  "hero": {
+    "eyebrow": "Our work",
+    "title": "Recent",
+    "highlight": "projects",
+    "intro": "A few of the roofs and gutters we've finished lately.",
+    "photo": "/src/assets/images/project-6.jpg"
+  },
+  "emptyMessage": "Photos of our latest projects are coming soon.",
+  "closing": {
+    "show": true,
+    "eyebrow": "Free estimates",
+    "title": "Ready when you are",
+    "body": "Tell us about your roof and we'll come out, take a look and give you a written quote. No pressure, no surprises.",
+    "buttons": [
+      {
+        "label": "Get a free estimate",
+        "url": "/contact/",
+        "style": "primary"
+      },
+      {
+        "label": "{phone}",
+        "url": "tel:{phone}",
+        "style": "outline"
+      }
+    ]
+  },
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

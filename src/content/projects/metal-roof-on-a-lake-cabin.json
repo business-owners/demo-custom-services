@@ -1,0 +1,11 @@
+{
+  "title": "Metal roof on a lake cabin",
+  "date": "2026-08-14",
+  "photos": [
+    "/src/assets/images/project-3.jpg"
+  ],
+  "summary": "Tear-off, new underlayment and architectural shingles, finished in two days with a full cleanup.",
+  "service": "src/content/services/roof-replacement.json",
+  "area": "src/content/areas/cedar-ridge.json",
+  "hidden": false
+}

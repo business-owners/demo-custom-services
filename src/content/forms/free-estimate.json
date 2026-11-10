@@ -1,0 +1,52 @@
+{
+  "title": "Free estimate",
+  "formId": "xkjjpqgz",
+  "subject": "",
+  "fields": [
+    {
+      "type": "text",
+      "label": "Name",
+      "placeholder": "Your name",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "type": "phone",
+      "label": "Phone",
+      "placeholder": "(555) 555-5555",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "placeholder": "you@example.com",
+      "required": true,
+      "width": "full"
+    },
+    {
+      "type": "dropdown",
+      "label": "What do you need?",
+      "options": [
+        "Roof replacement",
+        "Roof repair",
+        "Storm damage",
+        "Gutters",
+        "Inspection",
+        "Something else"
+      ],
+      "required": true,
+      "width": "full"
+    },
+    {
+      "type": "paragraph",
+      "label": "Details",
+      "placeholder": "Address, what you've noticed, and when works for a visit",
+      "required": false
+    }
+  ],
+  "buttonLabel": "Request my estimate",
+  "successTitle": "Thanks! We got your request.",
+  "successMessage": "We'll call you within one business day to set up a time.",
+  "errorMessage": "Sorry, your request didn't go through. Please call us, or email"
+}

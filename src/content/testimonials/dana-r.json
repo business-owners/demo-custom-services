@@ -1,0 +1,10 @@
+{
+  "quote": "They found the leak two other companies missed, fixed it the same week, and showed me photos of everything. Honest people.",
+  "name": "Dana R.",
+  "detail": "Homeowner, Hometown",
+  "rating": "5",
+  "service": "src/content/services/roof-repair.json",
+  "featured": true,
+  "order": 1,
+  "hidden": false
+}

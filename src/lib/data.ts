@@ -1,0 +1,312 @@
+// DATA LAYER — prepares CMS content for the templates.
+// Sorting, filtering, relationships (service ↔ projects, reviews, areas) and derived values
+// (hours, trust badges, the announcement's dates, section order) all live here.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { site as businessJson, look as lookJson, tracking as trackingJson, hours as hoursJson, announcement as announcementJson, fillSectionsField, type SectionsField } from '../content/cms';
+// Developer settings (not in the CMS): live address, time zone, country, currency, bot check key, analytics, layout mode
+import advancedJson from '../content/settings/advanced.json';
+import { GOOGLE_PLACES_API_KEY } from 'astro:env/server';
+const advanced: { url: string; calendarTimezone: string; country: string; currency: string; turnstileSiteKey: string; analyticsToken: string; layoutMode: string; googlePlaceId: string } =
+  Object.assign({ url: '', calendarTimezone: 'America/Chicago', country: 'US', currency: 'USD', turnstileSiteKey: '', analyticsToken: '', layoutMode: 'locked', googlePlaceId: '' }, advancedJson);
+
+// '' or '#' means "no link yet": templates hide that button or link instead of pointing nowhere.
+export const realLink = (url?: string | null) => { const u = String(url ?? '').trim(); return u === '#' ? '' : u; };
+// URL slug: 'Roof Repair' → 'roof-repair'
+export const slugify = (text: string) => String(text).toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+export const isExternal = (url: string) => /^https?:/i.test(url || '');
+// Paragraphs from a CMS text box: a blank line starts a new one
+export const paras = (text: string) => String(text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const byOrder = (a: { order: number }, b: { order: number }) => (a.order || 0) - (b.order || 0);
+// A reference saved by the CMS may be a path ("src/content/services/gutters.json") or an id ("gutters")
+const refId = (ref: string) => (ref || '').split('/').pop()!.replace(/\.json$/, '');
+
+// Today in the business's time zone, like '2026-11-05' (for the announcement bar's dates)
+const tz = advanced.calendarTimezone || 'America/Chicago';
+export const today = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+
+// ---------- Business info, look and tracking, read as one `site` ----------
+const phone = businessJson.phone.trim();
+const since = Number(businessJson.trust.since) || 0;
+const years = since ? new Date().getFullYear() - since : 0;
+export const site = {
+  ...businessJson,
+  ...lookJson,
+  ...trackingJson,
+  ...advanced,
+  // The live address comes from site.platform.json (the platform sets it as Astro's `site`)
+  url: import.meta.env.SITE,
+  phone,
+  // For tel: links: digits and a leading +, so phones dial it correctly
+  phoneLink: phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : '',
+  quote: { label: businessJson.quoteButton.label.trim() || 'Get a free estimate', url: realLink(businessJson.quoteButton.url) || '/contact/' },
+  locality: [businessJson.city.trim(), businessJson.state.trim()].filter(Boolean).join(', '),
+  socialLinks: businessJson.socialLinks.filter((s) => realLink(s.url)),
+  footerLinks: lookJson.footerLinks.filter((l) => realLink(l.url)),
+  copyright: lookJson.copyright.trim() || `© ${new Date().getFullYear()} ${businessJson.fullName}`,
+  emergency: businessJson.emergency.show && businessJson.emergency.label.trim() ? businessJson.emergency.label.trim() : '',
+  financing: { text: businessJson.financing.text.trim(), url: realLink(businessJson.financing.url) },
+  country: advanced.country.trim().toUpperCase() || 'US',
+  currency: advanced.currency.trim().toUpperCase() || 'USD',
+};
+
+// Trust badges: the short facts under the Home banner and in the footer. Empty ones are left out.
+export const trustBadges = [
+  years > 0 ? { icon: 'calendar', label: `${years}+ years in business`, detail: `Since ${since}` } : null,
+  businessJson.trust.licensed ? { icon: 'shield', label: 'Licensed and insured', detail: businessJson.trust.license.trim() } : null,
+  businessJson.trust.warranty.trim() ? { icon: 'check', label: businessJson.trust.warranty.trim(), detail: '' } : null,
+].filter((b): b is { icon: string; label: string; detail: string } => b !== null);
+const tile = (x: { name: string; logo: string; url?: string; detail?: string }) => ({ name: x.name.trim(), logo: x.logo, url: realLink(x.url), detail: (x.detail ?? '').trim() });
+export const certifications = businessJson.trust.certifications.filter((c) => c.name.trim()).map(tile);
+export const brands = businessJson.trust.brands.filter((b) => b.name.trim()).map(tile);
+
+// Review summary: the Google rating when the build can read it (googlePlaceId in advanced.json plus the
+// GOOGLE_PLACES_API_KEY secret), otherwise what's typed in Settings → Business info → Review summary.
+// One Place Details request per build (the Enterprise SKU: 1,000 free a month per Google Cloud account).
+const googleRating = async () => {
+  const id = advanced.googlePlaceId.trim();
+  if (!id || !GOOGLE_PLACES_API_KEY) return null;
+  try {
+    const res = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(id)}`, {
+      headers: { 'X-Goog-Api-Key': GOOGLE_PLACES_API_KEY, 'X-Goog-FieldMask': 'rating,userRatingCount,googleMapsUri' },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const place = (await res.json()) as { rating?: number; userRatingCount?: number; googleMapsUri?: string };
+    if (!place.rating) throw new Error('no rating yet');
+    return { rating: place.rating, count: place.userRatingCount ?? 0, source: 'Google', url: place.googleMapsUri ?? '' };
+  } catch (error) {
+    console.warn(`[reviews] Couldn't read the Google rating (${(error as Error).message}); using Settings → Business info → Review summary.`);
+    return null;
+  }
+};
+const typed = { rating: parseFloat(businessJson.reviews.rating), count: Number(businessJson.reviews.count) || 0, source: businessJson.reviews.source.trim(), url: realLink(businessJson.reviews.url) };
+const rated = (await googleRating()) ?? typed;
+export const reviewSummary = rated.rating > 0 ? { ...rated, rating: rated.rating.toFixed(1), url: rated.url || typed.url } : null;
+
+// ---------- Business hours: consecutive days with the same hours are joined ("Mon–Fri") ----------
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const tidyTime = (t: string) => t.trim().toUpperCase().replace(/\s*([AP]M)$/, ' $1').replace(/^(\d{1,2}) /, '$1:00 ');
+// '7:00 AM' → '07:00' for Google
+const to24 = (t: string) => {
+  const m = tidyTime(t).match(/^(\d{1,2}):(\d{2}) ([AP])M$/);
+  if (!m) return '';
+  const h = (Number(m[1]) % 12) + (m[3] === 'P' ? 12 : 0);
+  return `${String(h).padStart(2, '0')}:${m[2]}`;
+};
+const openDays = DAYS.map((day) => hoursJson.days.find((d) => d.day === day)).map((d, i) => (d ? { day: DAYS[i], opens: tidyTime(d.opens), closes: tidyTime(d.closes) } : null));
+const dayText = openDays.map((d) => (d ? `${d.opens} – ${d.closes}` : 'Closed'));
+const hourRows: { days: string; hours: string }[] = [];
+for (let i = 0; i < DAYS.length;) {
+  let j = i;
+  while (j + 1 < DAYS.length && dayText[j + 1] === dayText[i]) j++;
+  hourRows.push({ days: i === j ? DAYS[i].slice(0, 3) : `${DAYS[i].slice(0, 3)}–${DAYS[j].slice(0, 3)}`, hours: dayText[i] });
+  i = j + 1;
+}
+export const hours = {
+  rows: hoursJson.days.length ? hourRows : [],
+  byAppointment: hoursJson.byAppointment,
+  note: hoursJson.note.trim(),
+  // schema.org openingHoursSpecification for the LocalBusiness record
+  schema: openDays.filter((d): d is NonNullable<typeof d> => d !== null).map((d) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: d.day, opens: to24(d.opens), closes: to24(d.closes) })),
+};
+
+// ---------- Announcement bar: shown between its dates ----------
+const a = announcementJson;
+export const announcement = a.show && a.text.trim() && (!a.from || a.from <= today) && (!a.until || a.until >= today)
+  ? { text: a.text.trim(), linkLabel: a.linkLabel.trim(), linkUrl: realLink(a.linkUrl) }
+  : null;
+
+// ---------- Section order (locked layout) ----------
+// Each page has its fixed sections in a default order. On an open site the Advanced: section order list can
+// change it; sections it leaves out keep their default place at the end. Sections switched off are skipped.
+export const sectionOrder = <K extends string>(defaults: readonly K[], layout: string[] = []) => {
+  const chosen = layout.filter((k): k is K => (defaults as readonly string[]).includes(k));
+  return [...new Set([...chosen, ...defaults])];
+};
+// More sections (open sites only): blanks filled, hidden ones left out
+export const extraSections = (value: unknown): SectionsField => fillSectionsField(value).filter((s) => !s.hidden);
+
+// ---------- Services ----------
+const rawServices = (await getCollection('services')).filter((s) => !s.data.hidden);
+export const services = rawServices
+  .map((entry) => {
+    const s = entry.data;
+    const slug = s.slug || slugify(s.title);
+    return { ...s, id: entry.id, slug, url: `/services/${slug}/`, cardPhoto: s.cardPhoto || s.bannerPhoto, bannerPhoto: s.bannerPhoto || s.cardPhoto };
+  })
+  .sort(byOrder);
+export type Service = (typeof services)[number];
+const findService = (ref: string) => services.find((s) => s.id === refId(ref)) ?? null;
+export const featuredServices = services.some((s) => s.featured) ? services.filter((s) => s.featured) : services;
+
+// ---------- Service areas, grouped by region (regions in the order they're first used, A–Z within) ----------
+const rawAreas = (await getCollection('areas')).filter((a) => !a.data.hidden);
+export const areas = rawAreas
+  .map((entry) => {
+    const ar = entry.data;
+    const slug = ar.slug || slugify(ar.title);
+    const offered = ar.services.map(findService).filter((s): s is Service => s !== null);
+    return { ...ar, id: entry.id, slug, url: `/areas/${slug}/`, region: ar.region.trim(), services: offered.length ? offered : services };
+  })
+  .sort((x, y) => x.title.localeCompare(y.title));
+export type Area = (typeof areas)[number];
+const findArea = (ref: string) => areas.find((x) => x.id === refId(ref)) ?? null;
+export const areaGroups = (() => {
+  const names = [...new Set(areas.map((x) => x.region))].sort((x, y) => (x === '' ? 1 : y === '' ? -1 : x.localeCompare(y)));
+  return names.map((region) => ({ region, areas: areas.filter((x) => x.region === region) }));
+})();
+
+// ---------- Offers: shown until the day after their end date ----------
+export const offers = (await getCollection('offers'))
+  .filter((o) => !o.data.hidden && (!o.data.ends || o.data.ends >= today))
+  .map((entry) => {
+    const o = entry.data;
+    const slug = o.slug || slugify(o.title);
+    const url = `/offers/${slug}/`;
+    return {
+      ...o, id: entry.id, slug, url,
+      buttonLabel: o.buttonLabel.trim() || 'Claim this offer',
+      buttonUrl: realLink(o.buttonUrl) || url,
+      endsLabel: o.ends ? `Ends ${new Date(`${o.ends}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}` : '',
+      serviceIds: o.services.map(refId),
+    };
+  })
+  .sort(byOrder);
+export type Offer = (typeof offers)[number];
+export const featuredOffers = offers.filter((o) => o.featured);
+export const offersFor = (service: Service) => offers.filter((o) => o.serviceIds.includes(service.id));
+
+// ---------- Projects (newest first) ----------
+const longMonth = (iso: string) => {
+  const [y, m] = iso.split('-').map(Number);
+  return y && m ? new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+};
+export const projects = (await getCollection('projects'))
+  .filter((p) => !p.data.hidden)
+  .map((entry) => {
+    const p = entry.data;
+    return { ...p, id: entry.id, cover: p.photos[0] ?? '', dateLabel: longMonth(p.date), service: findService(p.service), area: findArea(p.area) };
+  })
+  .sort((x, y) => y.date.localeCompare(x.date));
+export type Project = (typeof projects)[number];
+export const projectsFor = (service: Service) => projects.filter((p) => p.service?.id === service.id);
+
+// ---------- Testimonials ----------
+export const testimonials = (await getCollection('testimonials'))
+  .filter((t) => !t.data.hidden && t.data.quote.trim())
+  .map((entry) => {
+    const t = entry.data;
+    return { ...t, id: entry.id, stars: Number(t.rating) || 0, service: findService(t.service) };
+  })
+  .sort(byOrder);
+export type Testimonial = (typeof testimonials)[number];
+export const featuredTestimonials = testimonials.some((t) => t.featured) ? testimonials.filter((t) => t.featured) : testimonials.slice(0, 3);
+export const testimonialsFor = (service: Service) => testimonials.filter((t) => t.service?.id === service.id);
+
+// ---------- Team ----------
+export const team = (await getCollection('team')).filter((p) => !p.data.hidden).map((p) => ({ id: p.id, ...p.data })).sort(byOrder);
+
+// ---------- Blog posts (newest first; drafts never reach the live site) ----------
+const longDate = (date: Date) => date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+export const posts = (await getCollection('posts'))
+  .filter((p) => !p.data.draft)
+  .map((entry) => {
+    const p = entry.data;
+    const slug = p.slug || slugify(p.title);
+    const words = (entry.body ?? '').split(/\s+/).filter(Boolean).length;
+    return {
+      ...p,
+      entry,
+      slug,
+      url: `/blog/${slug}/`,
+      author: p.author || site.fullName,
+      dateIso: p.date.toISOString().slice(0, 10),
+      dateLabel: longDate(p.date),
+      readingMinutes: Math.max(1, Math.round(words / 200)),
+      description: p.seoDescription || p.summary,
+    };
+  })
+  .sort((x, y) => y.date.getTime() - x.date.getTime());
+export type Post = (typeof posts)[number];
+
+// ---------- Forms (Formspree): CMS → Forms. Pages pick one with a "Form" field. ----------
+// Turns the CMS field list into what Form.astro renders: fills in missing labels, gives every field the
+// name Formspree receives (its label, so emails read naturally), and drops fields that can't work.
+const FIELD_FALLBACK: Record<string, string> = {
+  text: 'Your answer', email: 'Email', phone: 'Phone', number: 'Number', date: 'Date', paragraph: 'Message',
+  dropdown: 'Choose one', choice: 'Choose one', checkboxes: 'Choose all that apply', rating: 'Rating', agree: 'I agree', file: 'File',
+};
+const HALF_OK = ['text', 'email', 'phone', 'number', 'date', 'dropdown', 'file'];
+const FILE_TYPES: Record<string, string> = {
+  images: 'image/*', pdf: '.pdf', documents: '.pdf,.doc,.docx,.txt,.rtf,.odt', 'images-pdf': 'image/*,.pdf',
+};
+const formFieldName = (label: string) => label.replace(/[[\]]/g, '').replace(/\s+/g, ' ').trim().replace(/^_+/, '').slice(0, 100);
+
+type RawField = CollectionEntry<'forms'>['data']['fields'][number];
+// steps: the numbers of a rating scale; acceptTypes: the browser's file filter for a file upload
+export type FormField = RawField & { name: string; half: boolean; steps: string[]; acceptTypes?: string };
+const ratingSteps = (from?: number | null, to?: number | null) => {
+  let lo = Math.round(from ?? 1), hi = Math.round(to ?? 5);
+  if (hi < lo) [lo, hi] = [hi, lo];
+  hi = Math.min(hi, lo + 10); // at most 11 choices, like 0–10
+  return Array.from({ length: hi - lo + 1 }, (_, i) => String(lo + i));
+};
+
+export const forms = (await getCollection('forms')).map((f) => {
+  const names = new Set<string>();
+  let emailTaken = false;
+  const fields = f.data.fields.flatMap((field): FormField[] => {
+    if (field.type === 'heading') return field.label.trim() || field.text.trim() ? [{ ...field, name: '', half: false, steps: [] }] : [];
+    if ('options' in field && !field.options.length) return []; // a dropdown or choice with no options yet
+    const label = field.label.trim() || FIELD_FALLBACK[field.type];
+    // The first Email field is sent as "email", so Formspree's Reply goes to the visitor
+    let name = field.type === 'email' && !emailTaken ? 'email' : formFieldName(label);
+    // "subject" sets the email's subject line (Form.astro sends it), so a field labeled Subject is sent under another name
+    if (name.toLowerCase() === 'subject') name = `${name} (answer)`;
+    if (field.type === 'email') emailTaken = true;
+    if (names.has(name.toLowerCase())) {
+      throw new Error(`Forms → "${f.data.title}": two fields are both labeled "${label}". Give each field its own label, so their answers don't overwrite each other.`);
+    }
+    names.add(name.toLowerCase());
+    return [{
+      ...field, label, name,
+      half: 'width' in field && field.width === 'half' && HALF_OK.includes(field.type),
+      steps: field.type === 'rating' ? ratingSteps(field.from, field.to) : [],
+      acceptTypes: field.type === 'file' ? FILE_TYPES[field.accept] || undefined : undefined,
+    }];
+  });
+  return { id: f.id, ...f.data, formId: f.data.formId.trim(), fields, hasFiles: fields.some((x) => x.type === 'file') };
+});
+export type SiteForm = (typeof forms)[number];
+// A page's "Form" field holds the form file's path; an empty or missing form means "no form here"
+export const findForm = (ref: string) => (ref ? forms.find((f) => f.id === refId(ref)) ?? null : null);
+
+// ---------- Extra pages (CMS → Pages → Extra pages): simple pages at /<slug>/ ----------
+// Addresses the site already uses can't be taken by an extra page.
+const TAKEN = ['about', 'areas', 'blog', 'contact', 'offers', 'privacy', 'projects', 'services', '404', 'robots-txt', 'sitemap-index'];
+export const customPages = (await getCollection('customPages'))
+  .filter((p) => !p.data.hidden)
+  .map((entry) => {
+    const p = entry.data;
+    const slug = p.slug || slugify(p.title);
+    if (TAKEN.includes(slug)) throw new Error(`Pages → Extra pages → "${p.title}": the address /${slug}/ is already used by the site. Set a different Page address.`);
+    return { ...p, id: entry.id, slug, url: `/${slug}/`, extraSections: extraSections(p.extraSections) };
+  });
+export type CustomPage = (typeof customPages)[number];
+
+// ---------- Structured data: the LocalBusiness record on every page's Home ----------
+export const localBusiness = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': new URL('/#business', site.url).href,
+  name: site.fullName,
+  url: new URL('/', site.url).href,
+  telephone: site.phone || undefined,
+  email: site.email || undefined,
+  description: site.description || undefined,
+  address: { '@type': 'PostalAddress', streetAddress: site.street || undefined, addressLocality: site.city, addressRegion: site.state, postalCode: site.zip || undefined, addressCountry: site.country },
+  areaServed: areas.map((x) => ({ '@type': 'City', name: x.title })),
+  openingHoursSpecification: hours.schema.length ? hours.schema : undefined,
+  aggregateRating: reviewSummary && reviewSummary.count ? { '@type': 'AggregateRating', ratingValue: reviewSummary.rating, reviewCount: reviewSummary.count } : undefined,
+  sameAs: site.socialLinks.map((s) => s.url),
+});

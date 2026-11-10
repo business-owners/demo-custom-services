@@ -1,0 +1,56 @@
+---
+// SITE FOOTER — about text, trust badges and social links; services and service areas (automatic);
+// contact details and hours (Settings); the extra links from Settings → Look, menu & footer; and the
+// phone-sized Call / quote bar fixed to the bottom of the screen.
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import SocialLinks from './SocialLinks.astro';
+import HoursTable from './HoursTable.astro';
+import RatingLine from './RatingLine.astro';
+import { site, services, areas, trustBadges, certifications } from '../lib/data';
+const words = site.name.trim().split(/\s+/);
+---
+<footer class="site-footer" data-athlete-element="section">
+  <div data-athlete-element="container">
+    <div class="site-footer__grid">
+      <div>
+        <span class="site-header__wordmark">{words.length > 1 ? <Fragment>{words.slice(0, -1).join(' ')} <span>{words.at(-1)}</span></Fragment> : site.name}</span>
+        {site.footerAbout && <p class="site-footer__about">{site.footerAbout}</p>}
+        {(trustBadges.length > 0 || certifications.length > 0) && <div class="site-footer__badges">{[...trustBadges.map((b) => b.label), ...certifications.filter((c) => !c.logo).map((c) => c.name)].map((label) => <span>{label}</span>)}</div>}
+        <RatingLine class="site-footer__rating" />
+        {certifications.some((c) => c.logo) && <div class="site-footer__logos">{certifications.filter((c) => c.logo).map((c) => <Photo src={c.logo} alt={c.name} variant="media--logo" optional />)}</div>}
+        <SocialLinks compact />
+      </div>
+      {services.length > 0 && (
+        <nav aria-label="Services">
+          <h2 class="site-footer__title">Services</h2>
+          <ul class="site-footer__links">{services.map((s) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+        </nav>
+      )}
+      {(areas.length > 0 || site.footerLinks.length > 0) && (
+        <nav aria-label="More">
+          {areas.length > 0 && <Fragment>
+            <h2 class="site-footer__title">Areas we serve</h2>
+            <ul class="site-footer__links">{areas.slice(0, 8).map((x) => <li><a href={x.url}>{x.title}</a></li>)}{areas.length > 8 && <li><a href="/areas/">All areas →</a></li>}</ul>
+          </Fragment>}
+          {site.footerLinks.length > 0 && <ul class="site-footer__links" style={areas.length ? 'margin-top: 28px' : undefined}>{site.footerLinks.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>}
+        </nav>
+      )}
+      <div class="site-footer__contact">
+        <h2 class="site-footer__title">Contact</h2>
+        {site.phoneLink && <a href={site.phoneLink}>{site.phone}</a>}
+        {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+        <span>{[site.street, site.locality].filter(Boolean).join(', ')}</span>
+        <HoursTable />
+      </div>
+    </div>
+  </div>
+  <div class="site-footer__bottom" data-athlete-element="container">
+    <p>{site.copyright}{site.trust.license && ` · ${site.trust.license}`}</p>
+    <p><a href="/privacy/">Privacy</a></p>
+  </div>
+  <div class="mobile-bar">
+    {site.phoneLink && <a class="btn btn--outline" href={site.phoneLink}><Icon name="phone" /> Call</a>}
+    <a class="btn btn--primary" href={site.quote.url} style={site.phoneLink ? undefined : 'grid-column: 1 / -1'}>{site.quote.label}</a>
+  </div>
+</footer>

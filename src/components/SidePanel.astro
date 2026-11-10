@@ -1,0 +1,34 @@
+---
+// SIDE PANEL — the sticky column beside long pages (service areas): a quote form with the rating and
+// certifications under it, the first featured offer, and a featured review.
+import Form from './Form.astro';
+import RatingLine from './RatingLine.astro';
+import OfferCard from './OfferCard.astro';
+import Stars from './Stars.astro';
+import Buttons from './Buttons.astro';
+import { certifications, featuredOffers, offers, featuredTestimonials, findForm } from '../lib/data';
+interface Props { form: string; formTitle: string; formIntro: string; source: string }
+const { form, formTitle, formIntro, source } = Astro.props;
+const hasForm = Boolean(findForm(form)?.formId);
+const offer = featuredOffers[0] ?? offers[0];
+const review = featuredTestimonials[0];
+---
+<aside class="side-panel">
+  <div class="quote-card quote-card--side">
+    {formTitle && <h2 class="display display--s">{formTitle}</h2>}
+    {formIntro && <p>{formIntro}</p>}
+    {hasForm ? <Form form={form} source={source} /> : <Buttons fallback row />}
+    <div class="quote-card__proof">
+      <RatingLine />
+      {certifications.length > 0 && <ul>{certifications.slice(0, 3).map((c) => <li>{c.name}</li>)}</ul>}
+    </div>
+  </div>
+  {offer && <OfferCard offer={offer} compact />}
+  {review && (
+    <figure class="review review--side">
+      <Stars count={review.stars} />
+      <blockquote><p>“{review.quote.trim()}”</p></blockquote>
+      <figcaption><strong>{review.name}</strong>{review.detail && <span>{review.detail}</span>}</figcaption>
+    </figure>
+  )}
+</aside>

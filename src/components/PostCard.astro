@@ -1,0 +1,19 @@
+---
+// POST CARD — one blog post in a list. `level` sets the title's heading level (2 on /blog/, 3 under another heading).
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import type { Post } from '../lib/data';
+
+interface Props { post: Post; level?: 2 | 3 }
+const { post, level = 2 } = Astro.props;
+const Title = level === 3 ? 'h3' : 'h2';
+---
+<a class="post-card" href={post.url}>
+  <div class="post-card__media"><Photo src={post.cover} alt={post.coverAlt} label="Cover photo" variant="media--fill" sizes="(min-width: 1024px) 33vw, (min-width: 600px) 50vw, 100vw" /></div>
+  <div class="post-card__body">
+    <p class="post-card__meta"><time datetime={post.dateIso}>{post.dateLabel}</time> · {post.readingMinutes} min read</p>
+    <Title class="post-card__title">{post.title}</Title>
+    {post.summary && <p class="post-card__summary">{post.summary}</p>}
+    <span class="post-card__cta">Read more <Icon name="arrow" /></span>
+  </div>
+</a>

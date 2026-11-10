@@ -1,0 +1,25 @@
+{
+  "hero": {
+    "title": "Privacy",
+    "intro": "How this website handles your information."
+  },
+  "updated": "January 2027",
+  "sections": [
+    {
+      "title": "What this website collects",
+      "body": "This website has no accounts and no advertising, and it doesn't set tracking cookies.\n\nIf analytics are enabled, we use Cloudflare Web Analytics, which counts page visits without cookies and without identifying individual visitors."
+    },
+    {
+      "title": "Estimate and contact forms",
+      "body": "When you send a form, Formspree delivers what you wrote, and any photos you attach, to our email. We use it only to answer you and to prepare your estimate. We never sell or share it."
+    },
+    {
+      "title": "Questions",
+      "body": "Questions about this policy? Email us at {email}."
+    }
+  ],
+  "seo": {
+    "title": "Privacy",
+    "description": "How this website handles your information."
+  }
+}

@@ -1,0 +1,15 @@
+---
+// AREA GROUPS — service areas grouped by region, each linking to its page. `current` marks the page's own area.
+import Icon from './Icon.astro';
+import { areaGroups } from '../lib/data';
+interface Props { current?: string }
+const { current = '' } = Astro.props;
+---
+<div class="area-list">
+  {areaGroups.map((g) => (
+    <div class="area-group">
+      <h3><Icon name="pin" />{g.region || 'Also serving'}</h3>
+      <ul>{g.areas.map((x) => <li><a href={x.url} aria-current={x.id === current ? 'page' : undefined}>{x.title}</a></li>)}</ul>
+    </div>
+  ))}
+</div>

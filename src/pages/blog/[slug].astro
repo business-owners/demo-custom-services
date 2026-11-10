@@ -1,0 +1,66 @@
+---
+// BLOG POST TEMPLATE — one page per post in the Blog collection, at /blog/<slug>/.
+import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Photo from '../../components/Photo.astro';
+import PostCard from '../../components/PostCard.astro';
+import Icon from '../../components/Icon.astro';
+import { site, posts, type Post } from '../../lib/data';
+import { resolveImage } from '../../lib/images';
+
+export const getStaticPaths = () => posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { Content } = await render(post.entry);
+const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+
+// Structured data: tells search engines this is an article, who wrote it and when
+const coverImage = resolveImage(post.cover);
+const coverUrl = coverImage ? new URL((await getImage({ src: coverImage, width: 1200, format: 'jpg' })).src, site.url).href : undefined;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  datePublished: post.dateIso,
+  image: coverUrl,
+  author: post.author === site.fullName ? { '@id': new URL('/#business', site.url).href } : { '@type': 'Person', name: post.author },
+  publisher: { '@id': new URL('/#business', site.url).href },
+  mainEntityOfPage: new URL(post.url, site.url).href,
+};
+---
+<Base title={post.title} description={post.description} image={post.cover} ogType="article" jsonLd={jsonLd}>
+  <SiteHeader slot="header" />
+
+  <article class="section section--white post" data-athlete-element="section">
+    <div data-athlete-element="container">
+      <header class="post__header">
+        <a class="post__back" href="/blog/">← All posts</a>
+        <h1 class="display display--l">{post.title}</h1>
+        <p class="post__meta">
+          <time datetime={post.dateIso}>{post.dateLabel}</time> · {post.readingMinutes} min read · {post.author}
+        </p>
+      </header>
+      {post.cover && <Photo src={post.cover} alt={post.coverAlt} variant="media--lg" eager sizes="(min-width: 900px) 860px, 100vw" />}
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+
+  {more.length > 0 && (
+    <section class="section section--flush-top" data-athlete-element="section">
+      <div data-athlete-element="container">
+        <div class="section-head">
+          <div><h2 class="display display--m">More posts</h2></div>
+          <a class="text-link" href="/blog/">All posts <Icon name="arrow" /></a>
+        </div>
+        <div class="card-grid">{more.map((p) => <PostCard post={p} level={3} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <SiteFooter slot="footer" />
+</Base>

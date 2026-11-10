@@ -1,0 +1,19 @@
+---
+// CLOSING — the invitation at the bottom of a page. No buttons set → the quote button and phone number.
+import Section from './Section.astro';
+import Buttons from '../Buttons.astro';
+interface Props { s: { eyebrow: string; title: string; body: string; buttons: { label: string; url: string; style: string }[] } }
+const { s } = Astro.props;
+---
+{s.title && (
+  <Section tone="dark" class="closing">
+    <div class="closing__inner">
+      <div>
+        {s.eyebrow && <p class="eyebrow">{s.eyebrow}</p>}
+        <h2 class="display display--xl">{s.title}</h2>
+        {s.body && <p class="lead">{s.body}</p>}
+      </div>
+      <Buttons buttons={s.buttons} row fallback />
+    </div>
+  </Section>
+)}

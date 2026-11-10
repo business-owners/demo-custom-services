@@ -1,0 +1,11 @@
+{
+  "title": "Two-story re-roof with new vents",
+  "date": "2026-06-30",
+  "photos": [
+    "/src/assets/images/project-6.jpg"
+  ],
+  "summary": "Tear-off, new underlayment and architectural shingles, finished in two days with a full cleanup.",
+  "service": "src/content/services/roof-replacement.json",
+  "area": "src/content/areas/oak-hollow.json",
+  "hidden": false
+}

@@ -1,0 +1,43 @@
+---
+// SERVICE AREAS (/areas/). Wording and the side panel's form: CMS → Pages → Service areas page.
+// The towns come from Service areas in the CMS menu, grouped by Region.
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Banner from '../../components/Banner.astro';
+import RatingLine from '../../components/RatingLine.astro';
+import SidePanel from '../../components/SidePanel.astro';
+import AreaGroups from '../../components/AreaGroups.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import Section from '../../components/sections/Section.astro';
+import Proof from '../../components/sections/Proof.astro';
+import Reviews from '../../components/sections/Reviews.astro';
+import Closing from '../../components/sections/Closing.astro';
+import { areasPage as copy, home } from '../../content/cms';
+import { areas, services, featuredTestimonials, paras } from '../../lib/data';
+---
+<Base title={copy.seo.title || 'Service areas'} description={copy.seo.description || copy.hero.intro}>
+  <SiteHeader slot="header" />
+  <Banner {...copy.hero}><RatingLine class="banner__rating" /></Banner>
+  <Section tone="white">
+    <div class="with-aside">
+      <div class="long-copy">
+        {paras(copy.body).map((p) => <p class="copy">{p}</p>)}
+        {copy.list.show && areas.length > 0 && <Fragment>
+          {copy.list.title && <h2 class="display display--m">{copy.list.title}</h2>}
+          {copy.list.intro && <p class="copy">{copy.list.intro}</p>}
+          <AreaGroups />
+        </Fragment>}
+        {services.length > 0 && <Fragment>
+          <h2 class="display display--m">Our services</h2>
+          <ServiceList items={services} />
+        </Fragment>}
+      </div>
+      <SidePanel form={copy.form} formTitle={copy.formTitle} formIntro={copy.formIntro} source="Service areas page" />
+    </div>
+  </Section>
+  {home.proof.show && <Proof s={home.proof} tone="light" />}
+  <Reviews s={{ eyebrow: home.reviews.eyebrow, title: home.reviews.title }} items={featuredTestimonials} />
+  {copy.closing.show && <Closing s={copy.closing} />}
+  <SiteFooter slot="footer" />
+</Base>

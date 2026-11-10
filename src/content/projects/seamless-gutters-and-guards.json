@@ -1,0 +1,11 @@
+{
+  "title": "Seamless gutters and guards",
+  "date": "2026-09-03",
+  "photos": [
+    "/src/assets/images/project-5.jpg"
+  ],
+  "summary": "Tear-off, new underlayment and architectural shingles, finished in two days with a full cleanup.",
+  "service": "src/content/services/gutters.json",
+  "area": "src/content/areas/millbrook.json",
+  "hidden": false
+}

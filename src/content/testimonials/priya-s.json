@@ -1,0 +1,10 @@
+{
+  "quote": "Clear quote, no pressure, and the crew was polite and fast. Our new gutters look great and the basement is finally dry.",
+  "name": "Priya S.",
+  "detail": "Homeowner, Millbrook",
+  "rating": "5",
+  "service": "src/content/services/gutters.json",
+  "featured": true,
+  "order": 3,
+  "hidden": false
+}

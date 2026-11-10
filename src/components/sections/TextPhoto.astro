@@ -1,0 +1,22 @@
+---
+// TEXT AND PHOTO — heading, paragraphs and buttons beside a photo (with an accent offset frame).
+import Section from './Section.astro';
+import Photo from '../Photo.astro';
+import Buttons from '../Buttons.astro';
+import { paras } from '../../lib/data';
+interface Props { s: { eyebrow: string; title: string; body: string; photo: string; buttons: { label: string; url: string; style: string }[] }; tone?: 'light' | 'white' | 'dark'; reverse?: boolean }
+const { s, tone = 'white', reverse = false } = Astro.props;
+---
+{(s.title || s.body) && (
+  <Section tone={tone}>
+    <div class="split">
+      <div style={reverse ? 'order: 2' : undefined}>
+        {s.eyebrow && <p class="eyebrow">{s.eyebrow}</p>}
+        {s.title && <h2 class="display display--l">{s.title}</h2>}
+        {paras(s.body).map((p) => <p class="copy">{p}</p>)}
+        <Buttons buttons={s.buttons} row />
+      </div>
+      <div class="split__photo"><Photo src={s.photo} label="Photo" /></div>
+    </div>
+  </Section>
+)}

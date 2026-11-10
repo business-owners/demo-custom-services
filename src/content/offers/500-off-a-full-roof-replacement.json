@@ -1,0 +1,18 @@
+{
+  "title": "$500 off a full roof replacement",
+  "badge": "Save $500",
+  "summary": "Book a roof replacement this spring and take $500 off. Includes our 10-year workmanship warranty.",
+  "photo": "/src/assets/images/offer-1.jpg",
+  "details": "Mention this offer when you call or send the form, and we'll apply it to your written estimate.\n\nOffers can't be combined, and apply to new estimates only.",
+  "finePrint": "Valid on full replacements over $8,000. Must be mentioned when you request your estimate.",
+  "ends": "2027-05-31",
+  "buttonLabel": "Claim this offer",
+  "buttonUrl": "",
+  "services": [
+    "src/content/services/roof-replacement.json"
+  ],
+  "featured": true,
+  "order": 1,
+  "hidden": false,
+  "slug": ""
+}

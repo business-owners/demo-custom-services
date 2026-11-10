@@ -1,0 +1,14 @@
+/* BASE — page-wide defaults (body, links, focus ring).
+   Fonts (Barlow Condensed + Inter) are set in astro.config.mjs and self-hosted. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body { margin: 0; font-family: var(--font-body); background: var(--brand-light); color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.5; }
+img { max-width: 100%; display: block; }
+a { color: var(--accent-fg); }
+a:hover { color: var(--accent-fg-hover); }
+:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 3px; }
+.skip-link { position: absolute; z-index: 100; top: 8px; left: 8px; padding: 10px 16px; border-radius: var(--radius-btn); background: var(--white); color: var(--brand-dark); font-weight: 700; transform: translateY(-200%); &:focus { transform: none; } }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-athlete-element="section"] { padding-inline: var(--gutter); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }

@@ -1,0 +1,24 @@
+---
+// TEAM GRID — the people in Team (in the CMS menu).
+import Section from './Section.astro';
+import SectionHead from './SectionHead.astro';
+import Photo from '../Photo.astro';
+import { team } from '../../lib/data';
+interface Props { s: { eyebrow: string; title: string; intro: string }; tone?: 'light' | 'white' | 'dark' }
+const { s, tone = 'light' } = Astro.props;
+---
+{team.length > 0 && (
+  <Section tone={tone}>
+    <SectionHead eyebrow={s.eyebrow} title={s.title} intro={s.intro} />
+    <div class="team-grid">
+      {team.map((p) => (
+        <figure class="person">
+          <Photo src={p.photo} alt={p.name} label={p.name} sizes="(min-width: 900px) 25vw, 50vw" />
+          <h3>{p.name}</h3>
+          {p.role && <p class="person__role">{p.role}</p>}
+          {p.bio && <p>{p.bio}</p>}
+        </figure>
+      ))}
+    </div>
+  </Section>
+)}

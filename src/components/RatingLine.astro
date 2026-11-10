@@ -1,0 +1,13 @@
+---
+// RATING LINE — "★★★★★ 4.9 · 212 reviews on Google", linking to the reviews when there's a link.
+// From reviewSummary (the Google rating, or Settings → Business info → Review summary). Renders nothing without a rating.
+import Stars from './Stars.astro';
+import { reviewSummary as r } from '../lib/data';
+interface Props { class?: string }
+const Tag = r?.url ? 'a' : 'p';
+---
+{r && (
+  <Tag class:list={['rating-line', Astro.props.class]} href={r.url || undefined} target={r.url ? '_blank' : undefined} rel={r.url ? 'noopener' : undefined}>
+    <Stars count={5} /><strong>{r.rating}</strong><span>{r.count > 0 ? `${r.count.toLocaleString('en-US')} reviews` : 'average rating'}{r.source && ` on ${r.source}`}</span>
+  </Tag>
+)}

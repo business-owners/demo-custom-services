@@ -1,0 +1,30 @@
+---
+// EXTRA SECTIONS — the More sections list (open sites only; on locked sites it's hidden in the CMS, and empty).
+import TextPhoto from './TextPhoto.astro';
+import Reasons from './Reasons.astro';
+import ServiceCards from './ServiceCards.astro';
+import Reviews from './Reviews.astro';
+import ProjectGrid from './ProjectGrid.astro';
+import Faq from './Faq.astro';
+import CallBand from './CallBand.astro';
+import Closing from './Closing.astro';
+import OfferCards from './OfferCards.astro';
+import Proof from './Proof.astro';
+import { services, featuredTestimonials, featuredOffers, offers, projects, type Service } from '../../lib/data';
+import type { SectionsField } from '../../content/cms';
+interface Props { sections: SectionsField; service?: Service }
+const { sections } = Astro.props;
+---
+{sections.map((s) => (
+  s.type === 'textPhoto' ? <TextPhoto s={s} />
+  : s.type === 'reasons' ? <Reasons s={s} />
+  : s.type === 'services' ? <ServiceCards s={s} items={services} />
+  : s.type === 'offers' ? <OfferCards s={s} items={featuredOffers.length ? featuredOffers : offers} />
+  : s.type === 'proof' ? <Proof s={s} />
+  : s.type === 'reviews' ? <Reviews s={s} items={featuredTestimonials} />
+  : s.type === 'projects' ? <ProjectGrid s={s} items={projects} />
+  : s.type === 'faq' ? <Faq s={s} />
+  : s.type === 'callBand' ? <CallBand s={s} />
+  : s.type === 'closing' ? <Closing s={s} />
+  : null
+))}

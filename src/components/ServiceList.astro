@@ -1,0 +1,14 @@
+---
+// SERVICE LIST — services as a text list (name, short description, link), for long pages like service areas.
+import Icon from './Icon.astro';
+import type { Service } from '../lib/data';
+interface Props { items: Service[] }
+const { items } = Astro.props;
+---
+{items.length > 0 && (
+  <ul class="service-list">
+    {items.map((x) => (
+      <li><a href={x.url}><strong>{x.title}</strong>{x.price && <span class="service-list__price">{x.price}</span>}<span class="service-list__text">{x.summary}</span><span class="text-link">Learn more <Icon name="arrow" /></span></a></li>
+    ))}
+  </ul>
+)}

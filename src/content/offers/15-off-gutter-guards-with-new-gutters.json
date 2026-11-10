@@ -1,0 +1,18 @@
+{
+  "title": "15% off gutter guards with new gutters",
+  "badge": "Save 15%",
+  "summary": "Keep leaves out for good: add gutter guards to a new seamless gutter install and save 15% on the guards.",
+  "photo": "/src/assets/images/offer-4.jpg",
+  "details": "Mention this offer when you call or send the form, and we'll apply it to your written estimate.\n\nOffers can't be combined, and apply to new estimates only.",
+  "finePrint": "Not valid on guard-only installs.",
+  "ends": "2027-06-30",
+  "buttonLabel": "Claim this offer",
+  "buttonUrl": "",
+  "services": [
+    "src/content/services/gutters.json"
+  ],
+  "featured": true,
+  "order": 3,
+  "hidden": false,
+  "slug": ""
+}

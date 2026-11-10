@@ -1,0 +1,10 @@
+{
+  "quote": "After the hail storm they met our adjuster, handled the paperwork, and had a new roof on in two days. The yard was cleaner than before.",
+  "name": "Marcus T.",
+  "detail": "Homeowner, Lakeside",
+  "rating": "5",
+  "service": "src/content/services/storm-damage.json",
+  "featured": true,
+  "order": 2,
+  "hidden": false
+}

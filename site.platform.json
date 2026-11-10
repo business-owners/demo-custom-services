@@ -1,0 +1,5 @@
+{
+  "worker": "demo-custom-services",
+  "url": "https://demo-custom-services.businessowners.workers.dev",
+  "rebuild": "daily"
+}

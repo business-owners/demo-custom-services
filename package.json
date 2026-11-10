@@ -1,0 +1,19 @@
+{
+  "name": "demo-custom-services",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Custom services site (from services-01) on site-platform",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/check-cms.mjs --types-only && site-platform dev --port 4321",
+    "build": "node tools/check-cms.mjs && site-platform build",
+    "check:cms": "node tools/check-cms.mjs",
+    "sync": "site-platform sync"
+  },
+  "dependencies": {
+    "@business-owners/site-platform": "0.1.1"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

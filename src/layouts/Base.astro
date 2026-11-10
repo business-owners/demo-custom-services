@@ -1,0 +1,65 @@
+---
+// BASE LAYOUT — the HTML shell for every page: <head> (SEO, social cards, fonts, CSS) + header + <main> + footer.
+//   title        page title — the site name is appended automatically ('' → site name only)
+//   description  meta description (~160 characters); blank uses Site settings → Default Google description
+//   image        social share image path (defaults to Site settings → Social image)
+//   noindex      true to keep the page out of search engines (404; every page on the demo site and on branch previews)
+//   ogType       'website' (default) or 'article' (blog posts)
+//   jsonLd       optional schema.org structured data (an object, or a list of objects)
+// Put <SiteHeader> in slot="header" and <SiteFooter> in slot="footer".
+// The meta tags, social cards, canonical link, analytics and search-engine rules come from site-platform's
+// <BaseHead>; the fonts, styles and everything in <body> are this site's own.
+import { Font } from 'astro:assets';
+import { DEMO_SITE } from 'astro:env/server';
+import BaseHead from '@business-owners/site-platform/components/BaseHead.astro';
+import { site } from '../lib/data';
+import { resolveImage } from '../lib/images';
+import { brandPalette } from '../lib/brand-colors.mjs';
+import '../styles/01-reset.css';
+import '../styles/02-layout.css';
+import '../styles/03-tokens.css';
+import 'virtual:brand-colors.css';
+import '../styles/04-components.css';
+import '../styles/05-base.css';
+
+interface Props { title?: string; description?: string; image?: string; noindex?: boolean; ogType?: 'website' | 'article'; jsonLd?: Record<string, unknown> | Record<string, unknown>[] | null }
+const { title = '', description: pageDescription = '', image = '', noindex: noindexProp = false, ogType = 'website', jsonLd = null } = Astro.props;
+
+// A blank description in the CMS falls back to Site settings → Default Google description
+const description = pageDescription.trim() || site.description;
+const shareImage = resolveImage(image) ?? resolveImage(site.socialImage) ?? resolveImage(site.logo) ?? undefined;
+const favicon = resolveImage(site.logo) ?? (site.logo || undefined);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <BaseHead
+    siteName={site.fullName}
+    title={title}
+    description={description}
+    image={shareImage}
+    favicon={favicon}
+    noindex={noindexProp}
+    ogType={ogType}
+    jsonLd={jsonLd}
+    themeColor={brandPalette(site.colors).tokens['brand-dark']}
+    analytics={site.analyticsToken}
+    demoBanner={false}
+  />
+  {site.headCode.trim() && <Fragment set:html={site.headCode} />}
+  <link rel="alternate" type="application/rss+xml" title={`${site.fullName} Blog`} href="/blog/rss.xml" />
+  <Font cssVariable="--font-display" preload />
+  <Font cssVariable="--font-body" preload />
+</head>
+<body>
+  {site.bodyCode.trim() && <Fragment set:html={site.bodyCode} />}
+  <a class="skip-link" href="#main">Skip to content</a>
+  {DEMO_SITE && <p class="demo-banner">Demo site: sample content</p>}
+  <slot name="header" />
+  <main id="main">
+    <slot />
+  </main>
+  <slot name="footer" />
+  <script>import '../scripts/site.js';</script>
+</body>
+</html>

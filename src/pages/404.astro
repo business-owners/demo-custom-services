@@ -1,0 +1,16 @@
+---
+// 404 — served by Cloudflare for any address that doesn't exist.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Banner from '../components/Banner.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/data';
+---
+<Base title="Page not found" description="The page you were looking for could not be found." noindex>
+  <SiteHeader slot="header" />
+  <Banner eyebrow="Error 404" title="Page not" highlight="found" intro="That page has moved or never existed. Try the Home page, or give us a call.">
+    <div class="btn-row"><a class="btn btn--primary" href="/">Go to the Home page<Icon name="arrow" /></a>{site.phoneLink && <a class="btn btn--outline" href={site.phoneLink}><Icon name="phone" />{site.phone}</a>}</div>
+  </Banner>
+  <SiteFooter slot="footer" />
+</Base>

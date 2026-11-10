@@ -1,0 +1,35 @@
+---
+// BUTTONS — renders a list of CMS buttons: { label, url, style: primary | outline }.
+// {phone} in a button's text or link is the phone number from Settings → Business info (a tel: link dials it),
+// so call buttons follow the number when it changes. A link to a phone number gets the phone icon.
+// Set `row` to wrap them in .btn-row. With no buttons and `fallback`, shows the quote button and the phone number.
+import Icon from './Icon.astro';
+import { site, isExternal, realLink } from '../lib/data';
+
+interface Button { label: string; url: string; style?: string }
+interface Props { buttons?: Button[]; row?: boolean; fallback?: boolean }
+const { buttons = [], row = false, fallback = false } = Astro.props;
+// Buttons without a real URL ('' or '#') are left out.
+const digits = site.phoneLink.replace(/^tel:/, '');
+const fill = (text: string) => String(text ?? '').replaceAll('{phone}', site.phone);
+let items = buttons
+  .map((b) => {
+    const url = realLink(String(b.url ?? '').replaceAll('{phone}', digits));
+    return { ...b, label: fill(b.label).trim(), url, phone: url.startsWith('tel:') };
+  })
+  .filter((b) => b.label && b.url && !(b.phone && !digits));
+if (!items.length && fallback) {
+  items = [{ label: site.quote.label, url: site.quote.url, style: 'primary', phone: false }];
+  if (site.phoneLink) items.push({ label: site.phone, url: site.phoneLink, style: 'outline', phone: true });
+}
+const Wrap = row ? 'div' : Fragment;
+---
+{items.length > 0 && (
+  <Wrap class={row ? 'btn-row' : undefined}>
+    {items.map((b) => (
+      <a class={`btn btn--${b.style === 'outline' ? 'outline' : 'primary'}`} href={b.url} target={isExternal(b.url) ? '_blank' : undefined} rel={isExternal(b.url) ? 'noopener' : undefined}>
+        {b.phone && <Icon name="phone" />}{b.label}{!b.phone && b.style !== 'outline' && <Icon name="arrow" />}
+      </a>
+    ))}
+  </Wrap>
+)}

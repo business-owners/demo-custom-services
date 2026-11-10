@@ -1,0 +1,8 @@
+---
+// SECTION — one full-width band. tone: light (the page color) | white | dark (the main dark color).
+interface Props { tone?: 'light' | 'white' | 'dark'; id?: string; tight?: boolean; class?: string }
+const { tone = 'light', id, tight = false, class: cls = '' } = Astro.props;
+---
+<section id={id || undefined} class:list={['section', { 'section--white': tone === 'white', 'section--dark': tone === 'dark', 'section--tight': tight }, cls]} data-athlete-element="section">
+  <div data-athlete-element="container"><slot /></div>
+</section>

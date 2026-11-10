@@ -1,0 +1,15 @@
+---
+// TRUST BAR — the strip under the Home banner: years in business, licensed and insured, warranty, review rating.
+import Icon from '../Icon.astro';
+import Stars from '../Stars.astro';
+import { trustBadges, reviewSummary } from '../../lib/data';
+const r = reviewSummary;
+---
+{(trustBadges.length > 0 || r) && (
+  <div class="trust-bar" data-athlete-element="section">
+    <div class="trust-bar__inner" data-athlete-element="container">
+      {trustBadges.map((b) => <div class="trust-item"><Icon name={b.icon as 'calendar'} /><span><strong>{b.label}</strong>{b.detail && <small>{b.detail}</small>}</span></div>)}
+      {r && <div class="trust-item"><Icon name="star" /><span><strong>{r.rating} rating <Stars count={5} /></strong><small>{r.count > 0 ? `${r.count.toLocaleString('en-US')} reviews` : ''}{r.source && ` on ${r.source}`}</small></span></div>}
+    </div>
+  </div>
+)}

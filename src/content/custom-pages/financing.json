@@ -1,0 +1,26 @@
+{
+  "title": "Financing",
+  "slug": "financing",
+  "hidden": false,
+  "hero": {
+    "eyebrow": "Financing",
+    "title": "A new roof,",
+    "highlight": "paid over time",
+    "intro": "Simple monthly payments on roof replacements, with approval in minutes.",
+    "photo": "/src/assets/images/offer-2.jpg"
+  },
+  "body": "We partner with a local lender to offer financing on roof replacements over $5,000.\n\nAsk about it when we give you your quote, and we'll walk you through the options. There's no obligation and no effect on your quote.",
+  "photo": "",
+  "buttons": [
+    {
+      "label": "Ask about financing",
+      "url": "/contact/",
+      "style": "primary"
+    }
+  ],
+  "seo": {
+    "title": "",
+    "description": ""
+  },
+  "extraSections": []
+}

@@ -1,0 +1,18 @@
+---
+// OFFER CARD — one offer: badge, title, short description, end date and button. `compact` for side panels.
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import type { Offer } from '../lib/data';
+interface Props { offer: Offer; compact?: boolean }
+const { offer: o, compact = false } = Astro.props;
+---
+<article class:list={['offer-card', { 'offer-card--compact': compact }]}>
+  {o.photo && !compact && <div class="offer-card__photo"><Photo src={o.photo} alt="" variant="media--fill" sizes="(min-width: 900px) 33vw, 100vw" /></div>}
+  <div class="offer-card__body">
+    {o.badge && <span class="offer-card__badge">{o.badge}</span>}
+    <h3 class="offer-card__title"><a href={o.url}>{o.title}</a></h3>
+    <p class="offer-card__text">{o.summary}</p>
+    {o.endsLabel && <p class="offer-card__ends"><Icon name="clock" />{o.endsLabel}</p>}
+    <a class="btn btn--primary btn--block" href={o.buttonUrl}>{o.buttonLabel}<Icon name="arrow" /></a>
+  </div>
+</article>

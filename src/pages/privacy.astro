@@ -1,0 +1,27 @@
+---
+// PRIVACY PAGE (/privacy/). Wording: CMS → Pages → Privacy page. Linked from every footer.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site, paras } from '../lib/data';
+import { privacyPage as copy } from '../content/cms';
+---
+<Base title={copy.seo.title || copy.hero.title} description={copy.seo.description}>
+  <SiteHeader slot="header" />
+  <section class="section section--white" data-athlete-element="section">
+    <div data-athlete-element="container">
+      <div class="policy__inner">
+        <h1 class="display display--l">{copy.hero.title}</h1>
+        {copy.hero.intro && <p class="copy policy__intro">{copy.hero.intro}</p>}
+        {copy.updated && <p class="policy__updated">Last updated: {copy.updated}</p>}
+        {copy.sections.map((section) => (
+          <Fragment>
+            <h2 class="display display--s">{section.title}</h2>
+            {paras(section.body).map((para) => <p class="copy">{para.replaceAll('{email}', site.email)}</p>)}
+          </Fragment>
+        ))}
+      </div>
+    </div>
+  </section>
+  <SiteFooter slot="footer" />
+</Base>

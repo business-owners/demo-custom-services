@@ -1,0 +1,23 @@
+{
+  "hero": {
+    "eyebrow": "Contact",
+    "title": "Let's talk about",
+    "highlight": "your roof",
+    "intro": "Call, email or send the form. We answer within one business day, and after storms, around the clock.",
+    "photo": "/src/assets/images/contact.jpg"
+  },
+  "formTitle": "Request a free estimate",
+  "formIntro": "A few details help us come prepared.",
+  "form": "src/content/forms/contact.json",
+  "detailsTitle": "Reach us directly",
+  "areas": {
+    "show": true,
+    "eyebrow": "Service area",
+    "title": "Towns we serve",
+    "intro": ""
+  },
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

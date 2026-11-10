@@ -1,0 +1,35 @@
+---
+// QUOTE SECTION — a form (CMS → Forms) beside a dark panel with the phone, email and hours.
+// Without a form (or one with no Formspree address), the panel's buttons do the asking.
+import Section from './Section.astro';
+import Form from '../Form.astro';
+import Icon from '../Icon.astro';
+import Buttons from '../Buttons.astro';
+import HoursTable from '../HoursTable.astro';
+import { site, findForm } from '../../lib/data';
+interface Props { title: string; body?: string; form: string; source: string; detailsTitle?: string; id?: string; tone?: 'light' | 'white' }
+const { title, body = '', form, source, detailsTitle = 'Prefer to call?', id, tone = 'light' } = Astro.props;
+const hasForm = Boolean(findForm(form)?.formId);
+---
+<Section tone={tone} id={id}>
+  <div class:list={[{ 'contact-layout': hasForm }]}>
+    {hasForm && (
+      <div class="panel">
+        <h2 class="display display--m">{title}</h2>
+        {body && <p>{body}</p>}
+        <Form form={form} source={source} />
+      </div>
+    )}
+    <div class="panel panel--dark">
+      <h2 class:list={['display', hasForm ? 'display--s' : 'display--m']}>{hasForm ? detailsTitle : title}</h2>
+      {!hasForm && body && <p class="lead" style="margin: 12px 0 0">{body}</p>}
+      <ul class="detail-list">
+        {site.phoneLink && <li class="detail"><Icon name="phone" /><div><small>Call or text</small><a href={site.phoneLink}>{site.phone}</a></div></li>}
+        {site.email && <li class="detail"><Icon name="mail" /><div><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></div></li>}
+        {site.serviceArea && <li class="detail"><Icon name="pin" /><div><small>Where we work</small><span>{site.serviceArea}</span></div></li>}
+        <li class="detail"><Icon name="clock" /><div style="flex: 1"><small>Hours</small><HoursTable /></div></li>
+      </ul>
+      {!hasForm && <Buttons row fallback />}
+    </div>
+  </div>
+</Section>

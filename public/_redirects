@@ -1,0 +1,7 @@
+# Redirects (Cloudflare reads this file automatically).
+# Format:  /old-path  /new-path  301
+# Add the client's old website URLs here so existing links and search results keep working, e.g.
+# /old-teams-page/  /teams/  301
+
+# The sitemap is /sitemap-index.xml (Astro's name); this is where people and SEO tools usually look for it
+/sitemap.xml  /sitemap-index.xml  301

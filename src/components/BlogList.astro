@@ -1,0 +1,35 @@
+---
+// BLOG LIST — the post grid and page links, shared by /blog/ and /blog/page/<n>/.
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import Banner from './Banner.astro';
+import PostCard from './PostCard.astro';
+import { postPages } from '../lib/blog';
+import { blogPage as copy } from '../content/cms';
+
+interface Props { page: number }
+const { page } = Astro.props;
+const items = postPages[page - 1] ?? [];
+const total = postPages.length;
+const pageUrl = (n: number) => (n === 1 ? '/blog/' : `/blog/page/${n}/`);
+---
+<Base title={page > 1 ? `${copy.seo.title || 'Blog'}, page ${page}` : copy.seo.title || 'Blog'} description={copy.seo.description}>
+  <SiteHeader slot="header" />
+  <Banner {...copy.hero} />
+  <section class="section" data-athlete-element="section">
+    <div data-athlete-element="container">
+      {items.length > 0
+        ? <div class="card-grid">{items.map((post) => <PostCard post={post} />)}</div>
+        : <p class="empty-state">{copy.emptyMessage || 'No posts yet.'}</p>}
+      {total > 1 && (
+        <nav class="pagination" aria-label="Blog pages">
+          {page > 1 && <a class="pagination__link" href={pageUrl(page - 1)} rel="prev">← Newer posts</a>}
+          <span class="pagination__status">Page {page} of {total}</span>
+          {page < total && <a class="pagination__link" href={pageUrl(page + 1)} rel="next">Older posts →</a>}
+        </nav>
+      )}
+    </div>
+  </section>
+  <SiteFooter slot="footer" />
+</Base>

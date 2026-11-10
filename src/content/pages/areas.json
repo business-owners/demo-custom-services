@@ -1,0 +1,43 @@
+{
+  "hero": {
+    "eyebrow": "Service area",
+    "title": "Roofing and gutters",
+    "highlight": "across the county",
+    "intro": "Based in Hometown, our crews work in every town within about 30 miles.",
+    "photo": "/src/assets/images/areas.jpg"
+  },
+  "body": "Summit Ridge has served homeowners across North, South and West County since 2004. Whether you need a quick repair or a new roof, you'll get the same local crew, the same written quote and the same 10-year workmanship warranty, wherever you live.\n\nDon't see your town below? Give us a call. If we can get there, we'll be happy to help.",
+  "list": {
+    "show": true,
+    "eyebrow": "",
+    "title": "Towns we serve",
+    "intro": ""
+  },
+  "servicesTitle": "Our services in {area}",
+  "nearbyTitle": "Nearby areas we serve",
+  "form": "src/content/forms/free-estimate.json",
+  "formTitle": "Get a free estimate",
+  "formIntro": "We'll call you back within one business day.",
+  "closing": {
+    "show": true,
+    "eyebrow": "Free estimates",
+    "title": "Ready when you are",
+    "body": "Tell us about your roof and we'll come out, take a look and give you a written quote. No pressure, no surprises.",
+    "buttons": [
+      {
+        "label": "Get a free estimate",
+        "url": "/contact/",
+        "style": "primary"
+      },
+      {
+        "label": "{phone}",
+        "url": "tel:{phone}",
+        "style": "outline"
+      }
+    ]
+  },
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

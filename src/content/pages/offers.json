@@ -1,0 +1,34 @@
+{
+  "hero": {
+    "eyebrow": "Offers",
+    "title": "Current specials",
+    "highlight": "and savings",
+    "intro": "Limited-time offers on roofing, repairs and gutters. Mention an offer when you request your estimate.",
+    "photo": "/src/assets/images/offer-2.jpg"
+  },
+  "emptyMessage": "No offers right now. Check back soon, or call us for a free estimate.",
+  "form": "src/content/forms/free-estimate.json",
+  "formTitle": "Claim this offer",
+  "closing": {
+    "show": true,
+    "eyebrow": "Free estimates",
+    "title": "Ready when you are",
+    "body": "Tell us about your roof and we'll come out, take a look and give you a written quote. No pressure, no surprises.",
+    "buttons": [
+      {
+        "label": "Get a free estimate",
+        "url": "/contact/",
+        "style": "primary"
+      },
+      {
+        "label": "{phone}",
+        "url": "tel:{phone}",
+        "style": "outline"
+      }
+    ]
+  },
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

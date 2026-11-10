@@ -1,0 +1,14 @@
+---
+// CALL BAND — a slim dark band: a heading, small text, the phone number and the quote button.
+import Buttons from '../Buttons.astro';
+interface Props { s: { title: string; body: string }; tone?: 'light' | 'white' | 'dark' }
+const { s, tone = 'light' } = Astro.props;
+---
+{s.title && (
+  <section class:list={['section', 'call-band', { 'section--white': tone === 'white', 'section--dark': tone === 'dark' }]} data-athlete-element="section">
+    <div class="call-band__inner" data-athlete-element="container">
+      <div><h2>{s.title}</h2>{s.body && <p>{s.body}</p>}</div>
+      <Buttons row fallback />
+    </div>
+  </section>
+)}

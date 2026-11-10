@@ -1,0 +1,26 @@
+---
+// PROJECT GRID — photo tiles for projects, newest first. `limit` 0 shows all of them.
+import Section from './Section.astro';
+import SectionHead from './SectionHead.astro';
+import Photo from '../Photo.astro';
+import Icon from '../Icon.astro';
+import type { Project } from '../../lib/data';
+interface Props { s: { eyebrow: string; title: string; intro?: string }; items: Project[]; tone?: 'light' | 'white' | 'dark'; limit?: number; link?: boolean }
+const { s, items, tone = 'dark', limit = 6, link = true } = Astro.props;
+const shown = limit ? items.slice(0, limit) : items;
+---
+{shown.length > 0 && (
+  <Section tone={tone}>
+    <SectionHead eyebrow={s.eyebrow} title={s.title} intro={s.intro}>
+      {link && items.length > 0 && <a class="text-link" href="/projects/">All projects <Icon name="arrow" /></a>}
+    </SectionHead>
+    <div class="project-grid">
+      {shown.map((p) => (
+        <a class="project" href={`/projects/#${p.id}`} id={link ? undefined : p.id}>
+          <Photo src={p.cover} alt={p.title} variant="media--fill" label={p.title} sizes="(min-width: 900px) 33vw, 50vw" />
+          <span class="project__text"><strong>{p.title}</strong><small>{[p.area?.title, p.dateLabel].filter(Boolean).join(' · ')}</small></span>
+        </a>
+      ))}
+    </div>
+  </Section>
+)}

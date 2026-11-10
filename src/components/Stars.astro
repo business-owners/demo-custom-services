@@ -1,0 +1,7 @@
+---
+// STARS — a row of 1–5 filled stars (a review's rating). Renders nothing for 0.
+import Icon from './Icon.astro';
+interface Props { count: number }
+const count = Math.max(0, Math.min(5, Math.round(Astro.props.count)));
+---
+{count > 0 && <span class="stars" role="img" aria-label={`${count} out of 5 stars`}>{Array.from({ length: count }, () => <Icon name="star" />)}</span>}

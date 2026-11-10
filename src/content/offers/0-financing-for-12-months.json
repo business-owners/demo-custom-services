@@ -1,0 +1,18 @@
+{
+  "title": "0% financing for 12 months",
+  "badge": "0% APR",
+  "summary": "Spread the cost of a new roof over a year with no interest, on approved credit.",
+  "photo": "/src/assets/images/offer-2.jpg",
+  "details": "Mention this offer when you call or send the form, and we'll apply it to your written estimate.\n\nOffers can't be combined, and apply to new estimates only.",
+  "finePrint": "Subject to credit approval by our lending partner. Minimum project $5,000.",
+  "ends": "",
+  "buttonLabel": "Claim this offer",
+  "buttonUrl": "",
+  "services": [
+    "src/content/services/roof-replacement.json"
+  ],
+  "featured": false,
+  "order": 4,
+  "hidden": false,
+  "slug": ""
+}

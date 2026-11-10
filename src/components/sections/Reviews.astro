@@ -1,0 +1,30 @@
+---
+// REVIEWS — testimonial cards, with the review summary (Settings → Business info) beside the heading.
+import Section from './Section.astro';
+import SectionHead from './SectionHead.astro';
+import Stars from '../Stars.astro';
+import { reviewSummary, type Testimonial } from '../../lib/data';
+interface Props { s: { eyebrow: string; title: string }; items: Testimonial[]; tone?: 'light' | 'white' | 'dark' }
+const { s, items, tone = 'white' } = Astro.props;
+const r = reviewSummary;
+const Badge = r?.url ? 'a' : 'div';
+---
+{items.length > 0 && (
+  <Section tone={tone}>
+    <SectionHead eyebrow={s.eyebrow} title={s.title}>
+      {r && <Badge class="rating-badge" href={r.url || undefined} target={r.url ? '_blank' : undefined} rel={r.url ? 'noopener' : undefined}>
+        <span class="rating-badge__num">{r.rating}</span>
+        <span><Stars count={5} /><small>{r.count > 0 ? `${r.count.toLocaleString('en-US')} reviews` : 'Average rating'}{r.source && ` on ${r.source}`}</small></span>
+      </Badge>}
+    </SectionHead>
+    <div class="review-grid">
+      {items.slice(0, 6).map((t) => (
+        <figure class="review">
+          <Stars count={t.stars} />
+          <blockquote><p>“{t.quote.trim()}”</p></blockquote>
+          <figcaption><strong>{t.name}</strong>{t.detail && <span>{t.detail}</span>}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </Section>
+)}

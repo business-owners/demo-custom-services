@@ -1,0 +1,21 @@
+---
+// OFFERS (/offers/). Wording: CMS → Pages → Offers page. The offers come from Offers in the CMS menu; ended ones are left out.
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Banner from '../../components/Banner.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import Section from '../../components/sections/Section.astro';
+import Closing from '../../components/sections/Closing.astro';
+import { offersPage as copy } from '../../content/cms';
+import { offers } from '../../lib/data';
+---
+<Base title={copy.seo.title || 'Offers'} description={copy.seo.description || copy.hero.intro}>
+  <SiteHeader slot="header" />
+  <Banner {...copy.hero} />
+  <Section tone="light">
+    {offers.length > 0 ? <div class="offer-grid">{offers.map((o) => <OfferCard offer={o} />)}</div> : <p class="empty-state">{copy.emptyMessage || 'No offers right now.'}</p>}
+  </Section>
+  {copy.closing.show && <Closing s={copy.closing} />}
+  <SiteFooter slot="footer" />
+</Base>

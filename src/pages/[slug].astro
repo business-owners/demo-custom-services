@@ -1,0 +1,31 @@
+---
+// EXTRA PAGES — CMS → Pages → Extra pages, each at /<page address>/: a banner, text, a photo and buttons
+// (plus More sections on open sites).
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Banner from '../components/Banner.astro';
+import Photo from '../components/Photo.astro';
+import Buttons from '../components/Buttons.astro';
+import Section from '../components/sections/Section.astro';
+import ExtraSections from '../components/sections/ExtraSections.astro';
+import { customPages, paras, type CustomPage } from '../lib/data';
+
+export const getStaticPaths = () => customPages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+interface Props { page: CustomPage }
+const { page } = Astro.props;
+---
+<Base title={page.seo.title || page.title} description={page.seo.description || page.hero.intro}>
+  <SiteHeader slot="header" />
+  <Banner {...page.hero} title={page.hero.title || page.title} />
+  {(page.body || page.photo || page.buttons.length > 0) && (
+    <Section tone="white">
+      <div class:list={['page-body', { 'page-body--text': !page.photo }]}>
+        <div>{paras(page.body).map((p) => <p class="copy">{p}</p>)}<Buttons buttons={page.buttons} row /></div>
+        {page.photo && <Photo src={page.photo} />}
+      </div>
+    </Section>
+  )}
+  <ExtraSections sections={page.extraSections} />
+  <SiteFooter slot="footer" />
+</Base>

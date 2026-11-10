@@ -1,0 +1,181 @@
+// CMS CONFIG CHECK — npm run check:cms
+// Makes sure .pages.yml describes every key in every content file.
+// Pages CMS rewrites files from its schema, so an undeclared key could be lost on the next save.
+// Also checks that image/video paths and sponsor references point at real files, and generates
+// src/content/cms.ts (see below). `--types-only` just generates that file (used by `npm run dev`).
+import fs from 'node:fs';
+import path from 'node:path';
+import { parse } from 'yaml';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const config = parse(fs.readFileSync(path.join(root, '.pages.yml'), 'utf8'));
+const components = config.components || {};
+const problems = [];
+
+const resolve = (field) => (field.component ? { ...components[field.component], ...field, component: undefined } : field);
+
+const checkValue = (value, field, where) => {
+  field = resolve(field);
+  if (value === null || value === undefined || value === '') return;
+  if (field.list) {
+    if (!Array.isArray(value)) return problems.push(`${where}: expected a list`);
+    return value.forEach((v, i) => checkValue(v, { ...field, list: false }, `${where}[${i}]`));
+  }
+  // A block field (CMS → Forms → Fields): each item says which block it is in `blockKey`, then holds that block's fields
+  if (field.type === 'block') {
+    if (typeof value !== 'object' || Array.isArray(value)) return problems.push(`${where}: expected an object`);
+    const key = field.blockKey || '_block';
+    const block = (field.blocks || []).find((b) => b.name === value[key]);
+    if (!block) return problems.push(`${where}: "${value[key]}" isn't one of the block types ${(field.blocks || []).map((b) => b.name).join(', ')}`);
+    const { [key]: _, ...rest } = value;
+    return checkObject(rest, resolve(block).fields || [], `${where}(${block.name})`);
+  }
+  if (field.type === 'object') {
+    if (typeof value !== 'object' || Array.isArray(value)) return problems.push(`${where}: expected an object`);
+    checkObject(value, field.fields || [], where);
+  }
+  if (value instanceof Date) return;
+  if ((field.type === 'image' || field.type === 'file') && typeof value === 'string') {
+    const media = (config.media || []).find((m) => m.name === field.options?.media) || config.media?.[0];
+    const rel = value.startsWith(media.output) ? path.join(media.input, value.slice(media.output.length)) : null;
+    if (!rel || !fs.existsSync(path.join(root, rel))) problems.push(`${where}: file not found for "${value}"`);
+  }
+  if (field.type === 'rich-text' && typeof value === 'string') {
+    const media = (config.media || []).find((m) => m.name === field.options?.media);
+    for (const [, src] of value.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) {
+      if (!media || !src.startsWith(media.output)) continue;
+      if (!fs.existsSync(path.join(root, media.input, decodeURIComponent(src.slice(media.output.length))))) problems.push(`${where}: image "${src}" not found`);
+    }
+  }
+  if (field.type === 'reference' && typeof value === 'string' && !fs.existsSync(path.join(root, value))) {
+    problems.push(`${where}: reference "${value}" doesn't exist`);
+  }
+  if (field.type === 'select') {
+    const allowed = (field.options?.values || []).map((v) => (typeof v === 'object' ? v.name : v));
+    if (!allowed.includes(value)) problems.push(`${where}: "${value}" isn't one of ${allowed.join(', ')}`);
+  }
+};
+
+const checkObject = (obj, fields, where) => {
+  const byName = Object.fromEntries(fields.map((f) => [f.name, f]));
+  for (const [key, value] of Object.entries(obj)) {
+    if (!byName[key]) { problems.push(`${where}: key "${key}" is not declared in .pages.yml`); continue; }
+    checkValue(value, byName[key], `${where}.${key}`);
+  }
+  for (const f of fields.map(resolve)) {
+    if (f.required && (obj[f.name] === undefined || obj[f.name] === '')) problems.push(`${where}: required field "${f.name}" is empty`);
+  }
+};
+
+const entries = [];
+const walk = (items) => items.forEach((e) => (e.type === 'group' ? walk(e.items || []) : entries.push(e)));
+walk(config.content || []);
+
+let files = 0;
+// JSON files are data only. Markdown files (blog posts) keep their fields in the frontmatter at the top;
+// the text below it is the `body` field.
+const readContent = (rel) => {
+  const raw = fs.readFileSync(path.join(root, rel), 'utf8');
+  if (!rel.endsWith('.md')) return JSON.parse(raw);
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!match) { problems.push(`${rel}: missing the --- frontmatter block at the top`); return {}; }
+  return { ...(parse(match[1]) || {}), body: match[2] };
+};
+
+for (const entry of entries) {
+  const ext = entry.format === 'yaml-frontmatter' ? '.md' : '.json';
+  const targets = entry.type === 'collection'
+    ? (fs.existsSync(path.join(root, entry.path)) ? fs.readdirSync(path.join(root, entry.path)) : []).filter((f) => f.endsWith(ext)).map((f) => path.join(entry.path, f))
+    : [entry.path];
+  for (const rel of targets) {
+    files++;
+    checkObject(readContent(rel), entry.fields || [], rel);
+  }
+}
+
+// ---------- src/content/cms.ts: typed, blank-safe access to the Pages and Settings files ----------
+// Pages CMS deletes blank fields (empty text, lists and groups) when it saves. Templates import these files
+// through cms.ts, which puts the missing fields back as empty values and types them from .pages.yml,
+// so a blank field in the CMS can't break the build.
+const shapeOf = (field) => {
+  field = resolve(field);
+  let shape = field.type === 'object' ? Object.fromEntries((field.fields || []).map((f) => [f.name, shapeOf(f)]))
+    // A block item's shape depends on which block it is: fill() picks the shape by the item's block key
+    : field.type === 'block' ? { $block: field.blockKey || '_block', $shapes: Object.fromEntries((field.blocks || []).map((b) => [b.name, shapeOf({ ...resolve(b), type: 'object', list: false })])) }
+    : field.type === 'number' ? (field.default ?? 0)
+    : field.type === 'boolean' ? (field.default ?? false)
+    : (field.default ?? '');
+  return field.list ? [shape] : shape;
+};
+const typeOf = (field, indent) => {
+  field = resolve(field);
+  const objectType = (fields, extra = '') => `{\n${extra}${(fields || []).map((f) => `${indent}  ${f.name}: ${typeOf(f, indent + '  ')};`).join('\n')}\n${indent}}`;
+  const t = field.type === 'object' ? objectType(field.fields)
+    : field.type === 'block' ? `(${(field.blocks || []).map((b) => objectType(resolve(b).fields, `${indent}  ${field.blockKey || '_block'}: '${b.name}';\n`)).join(' | ')})`
+    : field.type === 'number' ? 'number' : field.type === 'boolean' ? 'boolean' : 'string';
+  return field.list ? `${t}[]` : t;
+};
+const singles = entries.filter((e) => e.type === 'file' && /^src\/content\/(pages|settings)\/.+\.json$/.test(e.path));
+const cmsTs = `// GENERATED by tools/check-cms.mjs from .pages.yml before every build and \`npm run dev\`. Don't edit by hand.
+// Pages CMS deletes blank fields when it saves. Each file below is loaded through fill(), which puts them back
+// as empty values, and is typed from .pages.yml rather than from whatever the file happens to contain.
+${singles.map((e) => `import ${e.name}Json from './${e.path.replace('src/content/', '')}';`).join('\n')}
+
+const fill = (value: any, shape: any): any => {
+  if (Array.isArray(shape)) return (Array.isArray(value) ? value : []).map((v) => fill(v, shape[0])).filter((v) => v !== null);
+  if (shape && typeof shape === 'object' && '$block' in shape) {
+    const shapes = shape.$shapes as Record<string, any>;
+    const kind = value && typeof value === 'object' ? value[shape.$block] : undefined;
+    return kind in shapes ? fill(value, shapes[kind]) : null; // an unknown block type is dropped
+  }
+  if (shape && typeof shape === 'object') {
+    const obj = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    return { ...obj, ...Object.fromEntries(Object.entries(shape).map(([k, s]) => [k, fill(obj[k], s)])) };
+  }
+  return value ?? shape;
+};
+${singles.map((e) => {
+  const type = e.name[0].toUpperCase() + e.name.slice(1);
+  const root = { type: 'object', fields: e.fields || [] };
+  return `\nexport interface ${type} ${typeOf(root, '')}\nexport const ${e.name}: ${type} = fill(${e.name}Json, ${JSON.stringify(shapeOf(root))});`;
+}).join('\n')}
+
+// Reusable fields (.pages.yml components) for collections, which don't load through this file:
+// fill<Name>Field() restores blank values the same way, and <Name>Field types it.
+${Object.keys(components).map((name) => {
+  const type = name[0].toUpperCase() + name.slice(1) + 'Field';
+  const field = { component: name };
+  return `export type ${type} = ${typeOf(field, '')};\nexport const fill${type} = (value: unknown): ${type} => fill(value, ${JSON.stringify(shapeOf(field))});`;
+}).join('\n')}
+`;
+const cmsPath = path.join(root, 'src/content/cms.ts');
+if (!fs.existsSync(cmsPath) || fs.readFileSync(cmsPath, 'utf8') !== cmsTs) fs.writeFileSync(cmsPath, cmsTs);
+if (process.argv.includes('--types-only')) process.exit(0);
+
+// Locked layout: every "# layout-control" line in .pages.yml must match layoutMode in settings/advanced.json
+// (hidden on a locked site, shown on an open one). A template update can bring in lines of the other mode.
+{
+  const advanced = JSON.parse(fs.readFileSync(path.join(root, 'src/content/settings/advanced.json'), 'utf8'));
+  const mode = advanced.layoutMode || 'locked';
+  const wrong = fs.readFileSync(path.join(root, '.pages.yml'), 'utf8').split('\n')
+    .map((line, i) => ({ line, n: i + 1 }))
+    .filter(({ line }) => /^\s*- \{.*# layout-control/.test(line) && !line.includes(`hidden: ${mode === 'locked'}`));
+  if (wrong.length) problems.push(`.pages.yml lines ${wrong.map((w) => w.n).join(', ')} don't match layout mode "${mode}". Run: node tools/layout-mode.mjs ${mode}`);
+}
+
+// Cloudflare won't deploy a single file over 25 MiB, so catch oversized uploads here with a clear message
+const MAX_BYTES = 25 * 1024 * 1024;
+const walkFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walkFiles(path.join(dir, d.name)) : [path.join(dir, d.name)]));
+for (const dir of ['public', 'src/assets']) {
+  for (const file of walkFiles(path.join(root, dir))) {
+    const size = fs.statSync(file).size;
+    if (size > MAX_BYTES) problems.push(`${path.relative(root, file)}: ${(size / 1048576).toFixed(1)} MB is over Cloudflare's 25 MB file limit. Compress it (hero videos: aim for under 5 MB).`);
+  }
+}
+
+if (problems.length) {
+  console.log(`✗ ${problems.length} problem(s) in ${files} content files:`);
+  problems.forEach((p) => console.log('  - ' + p));
+  process.exit(1);
+}
+console.log(`✓ .pages.yml covers all ${files} content files (${entries.length} CMS sections).`);

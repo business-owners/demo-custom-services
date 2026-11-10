@@ -1,0 +1,14 @@
+{
+  "hero": {
+    "eyebrow": "Blog",
+    "title": "Roof tips and",
+    "highlight": "news",
+    "intro": "Seasonal checklists, storm advice and what we're working on.",
+    "photo": "/src/assets/images/blog-3.jpg"
+  },
+  "emptyMessage": "No posts yet. Check back soon.",
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "quote": "Fair price, great communication, and they finished a day early. We've already recommended them to our neighbors.",
+  "name": "Jim and Carol B.",
+  "detail": "Homeowners, Cedar Ridge",
+  "rating": "5",
+  "service": "src/content/services/roof-replacement.json",
+  "featured": false,
+  "order": 4,
+  "hidden": false
+}

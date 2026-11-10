@@ -1,0 +1,142 @@
+{
+  "hero": {
+    "eyebrow": "Licensed roofers in Hometown",
+    "title": "Roofs built to",
+    "highlight": "ride out the storm",
+    "intro": "Replacement, repair and storm damage for homes across Hometown and nearby towns. Free written estimates, and a 10-year workmanship warranty on every job.",
+    "photo": "/src/assets/images/hero.jpg",
+    "buttons": [
+      {
+        "label": "Get a free estimate",
+        "url": "/contact/",
+        "style": "primary"
+      },
+      {
+        "label": "{phone}",
+        "url": "tel:{phone}",
+        "style": "outline"
+      }
+    ],
+    "form": "src/content/forms/free-estimate.json",
+    "formTitle": "Get a free estimate",
+    "formIntro": "Tell us what you need and we'll call you back within one business day."
+  },
+  "intro": {
+    "show": true,
+    "eyebrow": "Family-owned since 2004",
+    "title": "The roofer your neighbors already trust",
+    "body": "We're a local, family-run crew. We show up when we say we will, explain every option in plain words, and clean up like we were never there.\n\nFrom a single missing shingle to a full replacement, you get a written quote, photos of the work, and a project lead you can call by name.",
+    "photo": "/src/assets/images/about.jpg",
+    "buttons": [
+      {
+        "label": "About us",
+        "url": "/about/",
+        "style": "outline"
+      }
+    ]
+  },
+  "services": {
+    "show": true,
+    "eyebrow": "What we do",
+    "title": "Roofing, repairs and gutters",
+    "intro": "Everything your roof needs, from one crew that does it all."
+  },
+  "offers": {
+    "show": true,
+    "eyebrow": "Limited-time offers",
+    "title": "Save on your next project",
+    "intro": ""
+  },
+  "reasons": {
+    "show": true,
+    "eyebrow": "Why Summit Ridge",
+    "title": "No shortcuts. No surprises.",
+    "intro": "",
+    "items": [
+      {
+        "title": "Written quotes, fixed prices",
+        "body": "The price we quote is the price you pay. If we find something unexpected, we show you before we touch it."
+      },
+      {
+        "title": "Our own crews",
+        "body": "No day-labor subcontractors. The people on your roof are trained, insured and work for us."
+      },
+      {
+        "title": "Ten-year warranty",
+        "body": "Every job is covered by our workmanship warranty, on top of the manufacturer's."
+      }
+    ]
+  },
+  "callBand": {
+    "show": true,
+    "title": "Got a leak or storm damage?",
+    "body": "Free estimates · Calls answered 24/7 after storms"
+  },
+  "reviews": {
+    "show": true,
+    "eyebrow": "Reviews",
+    "title": "Homeowners say it best",
+    "intro": ""
+  },
+  "proof": {
+    "show": true,
+    "eyebrow": "Certified and trusted",
+    "title": "Certified, rated and trusted",
+    "intro": ""
+  },
+  "projects": {
+    "show": true,
+    "eyebrow": "Recent projects",
+    "title": "See our work",
+    "intro": ""
+  },
+  "areas": {
+    "show": true,
+    "eyebrow": "Service area",
+    "title": "Proudly serving the county",
+    "intro": "Based in Hometown, working in every town within about 30 miles."
+  },
+  "faq": {
+    "show": true,
+    "eyebrow": "Questions",
+    "title": "Answers before you ask",
+    "items": [
+      {
+        "q": "How do I know if I need a new roof or just a repair?",
+        "a": "We'll tell you honestly. Most roofs under 15 years old can be repaired. We'll show you photos and give you both prices when it's close."
+      },
+      {
+        "q": "Do you work with insurance companies?",
+        "a": "Yes. We document storm damage, meet your adjuster on site and help you through the claim."
+      },
+      {
+        "q": "Are you licensed and insured?",
+        "a": "Yes, fully licensed and insured. We're happy to send proof before we start."
+      }
+    ]
+  },
+  "closing": {
+    "show": true,
+    "eyebrow": "Free estimates",
+    "title": "Ready when you are",
+    "body": "Tell us about your roof and we'll come out, take a look and give you a written quote. No pressure, no surprises.",
+    "buttons": [
+      {
+        "label": "Get a free estimate",
+        "url": "/contact/",
+        "style": "primary"
+      },
+      {
+        "label": "{phone}",
+        "url": "tel:{phone}",
+        "style": "outline"
+      }
+    ]
+  },
+  "seo": {
+    "title": "",
+    "description": ""
+  },
+  "layout": [],
+  "extraSections": []
+}

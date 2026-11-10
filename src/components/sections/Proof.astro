@@ -1,0 +1,25 @@
+---
+// PROOF — certifications and awards, the review rating, and the brands the business installs
+// (Settings → Business info → Trust badges and Review summary).
+import Section from './Section.astro';
+import SectionHead from './SectionHead.astro';
+import BadgeTile from '../BadgeTile.astro';
+import RatingLine from '../RatingLine.astro';
+import { certifications, brands, reviewSummary } from '../../lib/data';
+interface Props { s: { eyebrow: string; title: string; intro?: string }; tone?: 'light' | 'white' | 'dark' }
+const { s, tone = 'white' } = Astro.props;
+---
+{(certifications.length > 0 || brands.length > 0) && (
+  <Section tone={tone} class="proof">
+    <SectionHead eyebrow={s.eyebrow} title={s.title} intro={s.intro}>
+      {reviewSummary && <RatingLine class="rating-line--big" />}
+    </SectionHead>
+    {certifications.length > 0 && <div class="badge-row">{certifications.map((c) => <BadgeTile item={c} />)}</div>}
+    {brands.length > 0 && (
+      <div class="brand-strip">
+        <p class="brand-strip__label">Brands we install</p>
+        <div class="brand-strip__row">{brands.map((b) => <BadgeTile item={b} kind="brand" />)}</div>
+      </div>
+    )}
+  </Section>
+)}

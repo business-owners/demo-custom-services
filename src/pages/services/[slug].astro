@@ -1,0 +1,53 @@
+---
+// SERVICE PAGE — one page per entry in Services, at /services/<slug>/. Its sections are groups on the service
+// in the CMS; projects and reviews linked to the service fill themselves in.
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Banner from '../../components/Banner.astro';
+import Icon from '../../components/Icon.astro';
+import TextPhoto from '../../components/sections/TextPhoto.astro';
+import Checklist from '../../components/sections/Checklist.astro';
+import ProjectGrid from '../../components/sections/ProjectGrid.astro';
+import Reviews from '../../components/sections/Reviews.astro';
+import Faq from '../../components/sections/Faq.astro';
+import QuoteSection from '../../components/sections/QuoteSection.astro';
+import ExtraSections from '../../components/sections/ExtraSections.astro';
+import OfferCards from '../../components/sections/OfferCards.astro';
+import RatingLine from '../../components/RatingLine.astro';
+import { site, services, offersFor, projectsFor, testimonialsFor, sectionOrder, extraSections, type Service } from '../../lib/data';
+
+export const getStaticPaths = () => services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+interface Props { service: Service }
+const { service: s } = Astro.props;
+const order = sectionOrder(['details', 'included', 'offers', 'projects', 'reviews', 'faq', 'quote'] as const, s.layout);
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Service', name: s.title, description: s.summary,
+  provider: { '@id': new URL('/#business', site.url).href }, areaServed: site.serviceArea || site.locality,
+};
+---
+<Base title={s.seo.title || s.title} description={s.seo.description || s.summary} image={s.bannerPhoto} jsonLd={jsonLd}>
+  <SiteHeader slot="header" />
+  <Banner eyebrow="Services" title={s.title} intro={s.summary} photo={s.bannerPhoto} crumbs={[{ label: 'Home', url: '/' }, { label: 'Services', url: '/services/' }]}>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={s.quote.show ? '#quote' : site.quote.url}>{site.quote.label}<Icon name="arrow" /></a>
+      {site.phoneLink && <a class="btn btn--outline" href={site.phoneLink}><Icon name="phone" />{site.phone}</a>}
+    </div>
+    {s.price && <p class="banner__price">{s.price}</p>}
+    <RatingLine class="banner__rating" />
+  </Banner>
+  {order.map((key) => {
+    if (!s[key].show) return null;
+    switch (key) {
+      case 'details': return <TextPhoto s={s.details} tone="white" />;
+      case 'included': return <Checklist s={s.included} />;
+      case 'offers': return <OfferCards s={s.offers} items={offersFor(s)} tone="white" />;
+      case 'projects': return <ProjectGrid s={s.projects} items={projectsFor(s)} />;
+      case 'reviews': return <Reviews s={s.reviews} items={testimonialsFor(s)} />;
+      case 'faq': return <Faq s={s.faq} tone="light" />;
+      case 'quote': return <QuoteSection id="quote" title={s.quote.title || `Get a free ${s.title.toLowerCase()} estimate`} body={s.quote.body} form={s.quote.form} source={s.title} tone="white" />;
+    }
+  })}
+  <ExtraSections sections={extraSections(s.extraSections)} />
+  <SiteFooter slot="footer" />
+</Base>

@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "eyebrow": "Our services",
+    "title": "From shingles to gutters.",
+    "highlight": "We handle it all.",
+    "intro": "Replacement, repair, storm damage and gutters, by one local crew.",
+    "photo": "/src/assets/images/services.jpg"
+  },
+  "cards": {
+    "show": true,
+    "eyebrow": "",
+    "title": "",
+    "intro": ""
+  },
+  "callBand": {
+    "show": true,
+    "title": "Not sure what you need?",
+    "body": "We'll take a look and tell you, for free."
+  },
+  "closing": {
+    "show": true,
+    "eyebrow": "Free estimates",
+    "title": "Ready when you are",
+    "body": "Tell us about your roof and we'll come out, take a look and give you a written quote. No pressure, no surprises.",
+    "buttons": [
+      {
+        "label": "Get a free estimate",
+        "url": "/contact/",
+        "style": "primary"
+      },
+      {
+        "label": "{phone}",
+        "url": "tel:{phone}",
+        "style": "outline"
+      }
+    ]
+  },
+  "seo": {
+    "title": "",
+    "description": ""
+  },
+  "layout": [],
+  "extraSections": []
+}

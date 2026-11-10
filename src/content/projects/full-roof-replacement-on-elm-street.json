@@ -1,0 +1,11 @@
+{
+  "title": "Full roof replacement on Elm Street",
+  "date": "2026-10-12",
+  "photos": [
+    "/src/assets/images/project-1.jpg"
+  ],
+  "summary": "Tear-off, new underlayment and architectural shingles, finished in two days with a full cleanup.",
+  "service": "src/content/services/roof-replacement.json",
+  "area": "src/content/areas/hometown.json",
+  "hidden": false
+}

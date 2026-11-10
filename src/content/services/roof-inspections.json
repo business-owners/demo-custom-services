@@ -1,0 +1,77 @@
+{
+  "title": "Roof Inspections",
+  "summary": "A full roof check with photos and a written report, for buyers, sellers and peace of mind.",
+  "price": "From $149",
+  "cardPhoto": "/src/assets/images/roof-inspections.jpg",
+  "bannerPhoto": "/src/assets/images/roof-inspections.jpg",
+  "featured": false,
+  "order": 5,
+  "hidden": false,
+  "details": {
+    "show": true,
+    "eyebrow": "How it works",
+    "title": "Roof Inspections, done right the first time",
+    "body": "Every roof inspections job starts with a visit: we look at the whole roof, show you photos of what we find, and give you a written quote with no surprises.\n\nOur own crews do the work. A project lead stays on site from start to finish and walks the job with you before we leave.",
+    "photo": "/src/assets/images/roof-inspections.jpg",
+    "buttons": []
+  },
+  "included": {
+    "show": true,
+    "title": "What's included",
+    "items": [
+      "Shingles, flashing, vents and gutters",
+      "Attic ventilation check",
+      "Written report with photos"
+    ]
+  },
+  "offers": {
+    "show": true,
+    "eyebrow": "Offers",
+    "title": "Current specials",
+    "intro": ""
+  },
+  "projects": {
+    "show": true,
+    "eyebrow": "Recent work",
+    "title": "Roof Inspections projects",
+    "intro": ""
+  },
+  "reviews": {
+    "show": true,
+    "eyebrow": "Reviews",
+    "title": "What customers say",
+    "intro": ""
+  },
+  "faq": {
+    "show": true,
+    "eyebrow": "Questions",
+    "title": "Good to know",
+    "items": [
+      {
+        "q": "How long does it take?",
+        "a": "Most jobs take one to two days. We'll give you a date and keep you posted if the weather moves it."
+      },
+      {
+        "q": "Do you clean up?",
+        "a": "Yes. We tarp your landscaping, haul away every shingle and run a magnet over the yard for nails."
+      },
+      {
+        "q": "Is the work guaranteed?",
+        "a": "Every job comes with our 10-year workmanship warranty, on top of the manufacturer's warranty."
+      }
+    ]
+  },
+  "quote": {
+    "show": true,
+    "title": "Get a free roof inspections estimate",
+    "body": "Tell us a little about your home and we'll call to set up a visit.",
+    "form": "src/content/forms/free-estimate.json"
+  },
+  "slug": "",
+  "seo": {
+    "title": "",
+    "description": ""
+  },
+  "layout": [],
+  "extraSections": []
+}

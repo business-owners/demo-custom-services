@@ -1,0 +1,9 @@
+---
+// BLOG — older posts, 9 per page (/blog/page/2/, /blog/page/3/, …).
+import BlogList from '../../../components/BlogList.astro';
+import { postPages } from '../../../lib/blog';
+
+export const getStaticPaths = () => postPages.slice(1).map((_, i) => ({ params: { page: String(i + 2) } }));
+const page = Number(Astro.params.page);
+---
+<BlogList page={page} />

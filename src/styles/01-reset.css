@@ -1,0 +1,23 @@
+/* RESET — the baseline applied to every page.
+   It lives in a cascade layer, so any rule elsewhere in the site wins over it. */
+
+@layer athlete-reset {
+  *, :before, :after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: none; -moz-text-size-adjust: none; text-size-adjust: none; scrollbar-gutter: stable; }
+  ul[role="list"], ol[role="list"] { list-style: none; }
+  ul[class]:not(.list, [class*="marker"]), ol[class]:not(.list, [class*="marker"]) { padding: 0; list-style: none; }
+  body { -webkit-font-smoothing: antialiased; flex-direction: column; min-block-size: 100svh; font-family: system-ui; line-height: 1.5; display: flex; }
+  body main { flex-grow: 1; }
+  a:not([class]) { text-decoration-skip-ink: auto; }
+  img, picture, video, canvas, svg,
+  a:not(p > a, span > a, h1 > a, h2 > a, h3 > a, h4 > a, h5 > a, h6 > a, li > a, em > a, q > a, label > a, strong > a, figcaption > a) {
+    max-inline-size: 100%; height: auto; display: block;
+  }
+  input, button, textarea, select { font: inherit; font-size: inherit; }
+  button { cursor: pointer; color: currentColor; background-color: #0000; border: none; }
+  textarea:not([rows]) { min-height: 10em; }
+  p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
+  figure > img { inline-size: 100%; }
+  img { block-size: auto; }
+}

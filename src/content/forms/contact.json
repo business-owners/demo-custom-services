@@ -1,0 +1,63 @@
+{
+  "title": "Contact",
+  "formId": "xkjjpqgz",
+  "subject": "",
+  "fields": [
+    {
+      "type": "text",
+      "label": "Name",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "type": "phone",
+      "label": "Phone",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "required": true,
+      "width": "full"
+    },
+    {
+      "type": "text",
+      "label": "Property address",
+      "required": false,
+      "width": "full"
+    },
+    {
+      "type": "dropdown",
+      "label": "What do you need?",
+      "options": [
+        "Roof replacement",
+        "Roof repair",
+        "Storm damage",
+        "Gutters",
+        "Inspection",
+        "Something else"
+      ],
+      "required": true,
+      "width": "full"
+    },
+    {
+      "type": "paragraph",
+      "label": "Tell us more",
+      "placeholder": "What you've noticed, how old the roof is, and when works for a visit",
+      "required": false
+    },
+    {
+      "type": "file",
+      "label": "Photos of the problem",
+      "accept": "images",
+      "multiple": true,
+      "help": "Optional. Photos help us quote faster.",
+      "required": false
+    }
+  ],
+  "buttonLabel": "Send request",
+  "successTitle": "Thanks! We got your request.",
+  "successMessage": "We'll call you within one business day.",
+  "errorMessage": "Sorry, your request didn't go through. Please call us, or email"
+}

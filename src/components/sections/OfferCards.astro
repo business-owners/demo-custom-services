@@ -1,0 +1,19 @@
+---
+// OFFER CARDS — offers from Offers in the CMS menu, with a link to /offers/ when there are more.
+import Section from './Section.astro';
+import SectionHead from './SectionHead.astro';
+import OfferCard from '../OfferCard.astro';
+import Icon from '../Icon.astro';
+import { offers, type Offer } from '../../lib/data';
+interface Props { s: { eyebrow: string; title: string; intro?: string }; items: Offer[]; tone?: 'light' | 'white' | 'dark' }
+const { s, items, tone = 'light' } = Astro.props;
+const shown = items.slice(0, 3);
+---
+{shown.length > 0 && (
+  <Section tone={tone} class="offers">
+    <SectionHead eyebrow={s.eyebrow} title={s.title} intro={s.intro}>
+      {offers.length > shown.length && <a class="text-link" href="/offers/">All offers <Icon name="arrow" /></a>}
+    </SectionHead>
+    <div class="offer-grid">{shown.map((o) => <OfferCard offer={o} />)}</div>
+  </Section>
+)}

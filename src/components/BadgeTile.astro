@@ -1,0 +1,12 @@
+---
+// BADGE TILE — a certification, award or brand: its logo, or its name as a badge when there's no logo.
+import Photo from './Photo.astro';
+interface Props { item: { name: string; logo: string; url: string; detail: string }; kind?: 'cert' | 'brand' }
+const { item, kind = 'cert' } = Astro.props;
+const Tag = item.url ? 'a' : 'div';
+---
+<Tag class:list={['badge-tile', `badge-tile--${kind}`, { 'badge-tile--logo': item.logo }]} href={item.url || undefined} target={item.url ? '_blank' : undefined} rel={item.url ? 'noopener' : undefined}>
+  {item.logo
+    ? <Photo src={item.logo} alt={item.name} variant="media--logo" optional />
+    : <Fragment>{kind === 'cert' && <span class="badge-tile__seal" aria-hidden="true">★</span>}<span class="badge-tile__name">{item.name}</span>{item.detail && <span class="badge-tile__detail">{item.detail}</span>}</Fragment>}
+</Tag>

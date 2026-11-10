@@ -1,0 +1,56 @@
+---
+// AREA PAGE — one page per entry in Service areas, at /areas/<slug>/: the area's own text, the services offered
+// there, why customers choose the business, nearby areas, and the side panel (quote form, rating, an offer, a review).
+// Projects show only when some are linked to the area. Shared wording: CMS → Pages → Service areas page.
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Banner from '../../components/Banner.astro';
+import Buttons from '../../components/Buttons.astro';
+import RatingLine from '../../components/RatingLine.astro';
+import SidePanel from '../../components/SidePanel.astro';
+import AreaGroups from '../../components/AreaGroups.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import Icon from '../../components/Icon.astro';
+import Section from '../../components/sections/Section.astro';
+import ProjectGrid from '../../components/sections/ProjectGrid.astro';
+import Proof from '../../components/sections/Proof.astro';
+import Reviews from '../../components/sections/Reviews.astro';
+import Closing from '../../components/sections/Closing.astro';
+import { areasPage as copy, home } from '../../content/cms';
+import { site, areas, projects, featuredTestimonials, paras, type Area } from '../../lib/data';
+
+export const getStaticPaths = () => areas.map((area) => ({ params: { slug: area.slug }, props: { area } }));
+interface Props { area: Area }
+const { area } = Astro.props;
+const here = projects.filter((p) => p.area?.id === area.id);
+const reasons = home.reasons.items.filter((r) => r.title.trim());
+const servicesTitle = (copy.servicesTitle || 'Our services in {area}').replaceAll('{area}', area.title);
+const jsonLd = { '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': new URL('/#business', site.url).href, name: site.fullName, areaServed: { '@type': 'City', name: area.title } };
+---
+<Base title={area.seo.title || area.headline || `${site.name} in ${area.title}`} description={area.seo.description || area.intro} jsonLd={jsonLd}>
+  <SiteHeader slot="header" />
+  <Banner eyebrow={area.region || 'Service area'} title={area.headline || site.fullName} highlight={area.headline ? '' : `in ${area.title}`} intro={area.intro} crumbs={[{ label: 'Home', url: '/' }, { label: 'Areas', url: '/areas/' }]} here={area.title}>
+    <Buttons row fallback />
+    <RatingLine class="banner__rating" />
+  </Banner>
+  <Section tone="white">
+    <div class="with-aside">
+      <div class="long-copy">
+        {paras(area.body).map((p) => <p class="copy">{p}</p>)}
+        {area.services.length > 0 && <Fragment><h2 class="display display--m">{servicesTitle}</h2><ServiceList items={area.services} /></Fragment>}
+        {reasons.length > 0 && <Fragment>
+          <h2 class="display display--m">{home.reasons.title || 'Why choose us'}</h2>
+          <ul class="reason-list">{reasons.map((r) => <li><Icon name="check" /><div><strong>{r.title}</strong>{r.body && <p>{r.body}</p>}</div></li>)}</ul>
+        </Fragment>}
+        {areas.length > 1 && <Fragment><h2 class="display display--m">{copy.nearbyTitle || 'Nearby areas we serve'}</h2><AreaGroups current={area.id} /></Fragment>}
+      </div>
+      <SidePanel form={copy.form} formTitle={copy.formTitle} formIntro={copy.formIntro} source={`${area.title} page`} />
+    </div>
+  </Section>
+  <ProjectGrid s={{ eyebrow: 'Recent work', title: `Projects in ${area.title}` }} items={here} />
+  {home.proof.show && <Proof s={home.proof} tone="light" />}
+  <Reviews s={{ eyebrow: home.reviews.eyebrow, title: home.reviews.title }} items={featuredTestimonials} />
+  {copy.closing.show && <Closing s={copy.closing} />}
+  <SiteFooter slot="footer" />
+</Base>

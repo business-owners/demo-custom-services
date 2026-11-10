@@ -1,0 +1,69 @@
+---
+// HOME PAGE (/). Wording: CMS → Home page, one group per section. Services, reviews, projects and areas
+// fill themselves from their collections. Section order: fixed (locked sites) or Advanced: section order (open sites).
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Banner from '../components/Banner.astro';
+import Buttons from '../components/Buttons.astro';
+import Form from '../components/Form.astro';
+import Icon from '../components/Icon.astro';
+import TrustBar from '../components/sections/TrustBar.astro';
+import TextPhoto from '../components/sections/TextPhoto.astro';
+import ServiceCards from '../components/sections/ServiceCards.astro';
+import Reasons from '../components/sections/Reasons.astro';
+import CallBand from '../components/sections/CallBand.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import ProjectGrid from '../components/sections/ProjectGrid.astro';
+import AreaList from '../components/sections/AreaList.astro';
+import Faq from '../components/sections/Faq.astro';
+import Closing from '../components/sections/Closing.astro';
+import ExtraSections from '../components/sections/ExtraSections.astro';
+import OfferCards from '../components/sections/OfferCards.astro';
+import Proof from '../components/sections/Proof.astro';
+import RatingLine from '../components/RatingLine.astro';
+import { home as copy } from '../content/cms';
+import { site, featuredServices, featuredTestimonials, featuredOffers, certifications, projects, sectionOrder, extraSections, findForm, localBusiness } from '../lib/data';
+
+const order = sectionOrder(['intro', 'services', 'offers', 'reasons', 'callBand', 'reviews', 'proof', 'projects', 'areas', 'faq', 'closing'] as const, copy.layout);
+const hero = copy.hero;
+const form = findForm(hero.form);
+const jsonLd = [localBusiness(), { '@context': 'https://schema.org', '@type': 'WebSite', name: site.fullName, url: new URL('/', site.url).href }];
+---
+<Base title={copy.seo.title} description={copy.seo.description} image={hero.photo} jsonLd={jsonLd}>
+  <SiteHeader slot="header" />
+  <Banner eyebrow={hero.eyebrow} title={hero.title} highlight={hero.highlight} intro={hero.intro} photo={hero.photo} home>
+    <Buttons buttons={hero.buttons} row fallback />
+    <div class="banner__meta">
+      <RatingLine class="banner__rating" />
+      {site.serviceArea && <p class="banner__area"><Icon name="pin" />{site.serviceArea}</p>}
+    </div>
+    {form?.formId && (
+      <div slot="aside" class="quote-card">
+        {hero.formTitle && <h2 class="display display--m">{hero.formTitle}</h2>}
+        {hero.formIntro && <p>{hero.formIntro}</p>}
+        <Form form={hero.form} source="Home page" />
+        <div class="quote-card__proof"><RatingLine />{certifications.length > 0 && <ul>{certifications.slice(0, 3).map((c) => <li>{c.name}</li>)}</ul>}</div>
+      </div>
+    )}
+  </Banner>
+  <TrustBar />
+  {order.map((key) => {
+    if (!copy[key].show) return null;
+    switch (key) {
+      case 'intro': return <TextPhoto s={copy.intro} tone="white" />;
+      case 'services': return <ServiceCards s={copy.services} items={featuredServices} />;
+      case 'offers': return <OfferCards s={copy.offers} items={featuredOffers} />;
+      case 'reasons': return <Reasons s={copy.reasons} />;
+      case 'callBand': return <CallBand s={copy.callBand} />;
+      case 'reviews': return <Reviews s={copy.reviews} items={featuredTestimonials} />;
+      case 'proof': return <Proof s={copy.proof} />;
+      case 'projects': return <ProjectGrid s={copy.projects} items={projects} />;
+      case 'areas': return <AreaList s={copy.areas} />;
+      case 'faq': return <Faq s={copy.faq} />;
+      case 'closing': return <Closing s={copy.closing} />;
+    }
+  })}
+  <ExtraSections sections={extraSections(copy.extraSections)} />
+  <SiteFooter slot="footer" />
+</Base>

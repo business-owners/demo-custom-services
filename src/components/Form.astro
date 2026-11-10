@@ -1,0 +1,112 @@
+---
+// FORM: one of the forms in CMS → Forms. The fields and their look belong to this site; sending goes through the
+// platform's forms adapter (site-platform <PlatformForm>), which holds the forms service's address, the spam trap,
+// the optional bot check and the send-without-leaving-the-page script. Renders nothing until the form has an ID.
+// The fields come from the form's field list (prepared in src/lib/data.ts).
+// With a bot check key (turnstileSiteKey in settings/advanced.json) it adds Cloudflare Turnstile.
+//   form      the page's "Form" field (a path like src/content/forms/contact.json)
+//   source    where the form is, added to the email subject (e.g. "Contact page")
+import PlatformForm from '@business-owners/site-platform/components/Form.astro';
+import { site, findForm, slugify } from '../lib/data';
+
+interface Props { form: string; source: string }
+const { source } = Astro.props;
+const form = findForm(Astro.props.form);
+const turnstileKey = site.turnstileSiteKey.trim();
+const uid = `form-${form?.id}-${slugify(source)}`;
+const help = (i: number, text: string) => (text.trim() ? `${uid}-${i}-help` : undefined);
+---
+{form?.formId && (
+  <PlatformForm
+    form={form.formId}
+    class="contact-form-wrap"
+    classes={{ form: 'contact-form', error: 'contact-form__error', success: 'contact-form__success', successTitle: 'contact-form__success-title', successMessage: 'copy', buttonRow: 'contact-form__footer', button: 'btn btn--primary' }}
+    subject={form.subject.trim() || `${site.name} website: ${form.title} (${source})`}
+    button={form.buttonLabel.trim() || 'Send'}
+    successTitle={form.successTitle.trim() || 'Thanks!'}
+    successMessage={form.successMessage.trim()}
+    errorMessage={form.errorMessage.trim() || 'Sorry, your message didn’t go through. Please try again, or email us at'}
+    email={site.email}
+    files={form.hasFiles}
+    turnstile={turnstileKey}
+  >
+      {form.fields.map((f, i) => {
+        if (f.type === 'heading') return (
+          <div class="contact-form__section">
+            {f.label.trim() && <h3 class="contact-form__heading">{f.label}</h3>}
+            {f.text.trim() && <p class="contact-form__intro">{f.text}</p>}
+          </div>
+        );
+        const id = `${uid}-${i}`;
+        const hint = 'help' in f ? f.help : '';
+        const helpId = help(i, hint);
+        const labelText = (
+          <Fragment>{f.label}{!f.required && f.type !== 'agree' && <span class="contact-form__optional"> (optional)</span>}</Fragment>
+        );
+        const helpText = helpId && <span class="contact-form__help" id={helpId}>{hint}</span>;
+        const wrap = ['contact-form__field', { 'contact-form__field--half': f.half }];
+
+        // Groups of choices: a fieldset with a legend
+        if (f.type === 'choice' || f.type === 'checkboxes' || f.type === 'rating') {
+          const options = f.type === 'rating' ? f.steps : f.options;
+          const kind = f.type === 'checkboxes' ? 'checkbox' : 'radio';
+          return (
+            <fieldset class:list={wrap} aria-describedby={helpId} data-required-group={f.type === 'checkboxes' && f.required ? '' : undefined}>
+              <legend class="contact-form__label">{labelText}</legend>
+              {helpText}
+              <div class:list={['contact-form__options', { 'contact-form__options--scale': f.type === 'rating' }]}>
+                {options.map((option, n) => (
+                  <label class="contact-form__option">
+                    <input type={kind} name={f.name} value={option} required={kind === 'radio' && f.required && n === 0} />
+                    <span>{option}</span>
+                  </label>
+                ))}
+              </div>
+              {f.type === 'rating' && (f.lowLabel.trim() || f.highLabel.trim()) && (
+                <div class="contact-form__scale-labels" aria-hidden="true"><span>{f.lowLabel}</span><span>{f.highLabel}</span></div>
+              )}
+            </fieldset>
+          );
+        }
+
+        if (f.type === 'agree') return (
+          <label class="contact-form__field contact-form__agree">
+            <input type="checkbox" name={f.name} value="Yes" required={f.required} />
+            <span>{f.label}</span>
+          </label>
+        );
+
+        return (
+          <div class:list={wrap}>
+            <label class="contact-form__label" for={id}>{labelText}</label>
+            {f.type === 'paragraph' ? (
+              <textarea class="contact-form__input" id={id} name={f.name} rows="6" placeholder={f.placeholder || undefined} required={f.required} aria-describedby={helpId}></textarea>
+            ) : f.type === 'dropdown' ? (
+              <select class="contact-form__input contact-form__select" id={id} name={f.name} required={f.required} aria-describedby={helpId}>
+                <option value="">{f.prompt.trim() || 'Choose one…'}</option>
+                {f.options.map((option) => <option>{option}</option>)}
+              </select>
+            ) : f.type === 'file' ? (
+              <input class="contact-form__input contact-form__file" type="file" id={id} name={f.name} accept={f.acceptTypes} multiple={f.multiple} required={f.required} aria-describedby={helpId} />
+            ) : f.type === 'date' ? (
+              <input class="contact-form__input" type="date" id={id} name={f.name} required={f.required} aria-describedby={helpId} />
+            ) : f.type === 'number' ? (
+              <input class="contact-form__input" type="number" id={id} name={f.name} min={f.min ?? undefined} max={f.max ?? undefined} step="any" inputmode="decimal" placeholder={f.placeholder || undefined} required={f.required} aria-describedby={helpId} />
+            ) : (
+              <input
+                class="contact-form__input"
+                type={f.type === 'phone' ? 'tel' : f.type}
+                id={id}
+                name={f.name}
+                autocomplete={f.type === 'email' ? 'email' : f.type === 'phone' ? 'tel' : undefined}
+                placeholder={f.placeholder || undefined}
+                required={f.required}
+                aria-describedby={helpId}
+              />
+            )}
+            {helpText}
+          </div>
+        );
+      })}
+  </PlatformForm>
+)}

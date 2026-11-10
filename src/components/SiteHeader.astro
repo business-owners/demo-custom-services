@@ -1,0 +1,39 @@
+---
+// SITE HEADER — announcement bar, logo, main menu (Settings → Look, menu & footer), emergency badge,
+// phone number and quote button, plus the phone-sized menu. The current page's menu item is highlighted
+// by its link, so /services/ stays highlighted on every service page.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { site, announcement } from '../lib/data';
+import { resolveImage } from '../lib/images';
+
+const logo = resolveImage(site.logo);
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const path = (url: string) => (url.startsWith('/') ? url.split(/[?#]/)[0].replace(/\/?$/, '/') : '');
+// The longest matching menu link wins
+const active = site.nav.map((item) => path(item.url)).filter((p) => p && (p === '/' ? here === '/' : here.startsWith(p))).sort((x, y) => y.length - x.length)[0];
+// Without a logo, the business name as a wordmark: the last word in the accent color
+const words = site.name.trim().split(/\s+/);
+---
+{announcement && (
+  <p class="announcement">{announcement.text}{announcement.linkLabel && announcement.linkUrl && <a href={announcement.linkUrl}>{announcement.linkLabel} →</a>}</p>
+)}
+<header class="site-header" data-athlete-element="section">
+  <div class="site-header__inner" data-athlete-element="container">
+    <a class="site-header__logo" href="/" aria-label={`${site.fullName} home`}>{logo
+      ? <Image src={logo} alt="" height={52} densities={[1, 2]} loading="eager" />
+      : <span class="site-header__wordmark">{words.length > 1 ? <Fragment>{words.slice(0, -1).join(' ')} <span>{words.at(-1)}</span></Fragment> : site.name}</span>}</a>
+    <nav class="site-nav" aria-label="Main" id="site-nav">
+      {site.nav.map((item) => {
+        const isActive = path(item.url) === active;
+        return <a class:list={['site-nav__link', { 'is-active': isActive }]} href={item.url} aria-current={isActive ? 'page' : undefined}>{item.label}</a>;
+      })}
+    </nav>
+    <div class="site-header__actions">
+      {site.emergency && <span class="emergency">{site.emergency}</span>}
+      {site.phoneLink && <a class="site-header__phone" href={site.phoneLink}><Icon name="phone" /><span><small>Call us</small><strong>{site.phone}</strong></span></a>}
+      <a class="btn btn--primary btn--sm site-header__cta" href={site.quote.url}>{site.quote.label}</a>
+      <button class="site-header__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>

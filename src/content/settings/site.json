@@ -1,0 +1,99 @@
+{
+  "fullName": "Summit Ridge Roofing",
+  "name": "Summit Ridge",
+  "phone": "(555) 555-0142",
+  "email": "hello@example.com",
+  "street": "",
+  "city": "Hometown",
+  "state": "ST",
+  "zip": "00000",
+  "serviceArea": "Hometown and towns within 30 miles",
+  "quoteButton": {
+    "label": "Get a free estimate",
+    "url": "/contact/"
+  },
+  "trust": {
+    "since": 2004,
+    "licensed": true,
+    "license": "Lic. #RC-000000",
+    "warranty": "10-year workmanship warranty",
+    "certifications": [
+      {
+        "name": "Master Installer",
+        "detail": "Certified by our shingle maker",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "A+ Rated",
+        "detail": "Better business rating",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "Top-Rated Local",
+        "detail": "2026 award",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "Storm Restoration",
+        "detail": "Certified contractor",
+        "logo": "",
+        "url": ""
+      }
+    ],
+    "brands": [
+      {
+        "name": "Northline Shingles",
+        "logo": ""
+      },
+      {
+        "name": "Crestwood Metal",
+        "logo": ""
+      },
+      {
+        "name": "TrueFlow Gutters",
+        "logo": ""
+      },
+      {
+        "name": "Summit Vent",
+        "logo": ""
+      },
+      {
+        "name": "Ironleaf Guards",
+        "logo": ""
+      },
+      {
+        "name": "Clearview Skylights",
+        "logo": ""
+      }
+    ]
+  },
+  "reviews": {
+    "rating": "4.9",
+    "count": 212,
+    "source": "Google",
+    "url": ""
+  },
+  "emergency": {
+    "show": true,
+    "label": "24/7 storm response"
+  },
+  "financing": {
+    "text": "Financing available on new roofs",
+    "url": "/financing/"
+  },
+  "socialLinks": [
+    {
+      "platform": "facebook",
+      "url": "https://www.facebook.com/"
+    },
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/"
+    }
+  ],
+  "description": "Summit Ridge Roofing replaces, repairs and inspects roofs and gutters in Hometown and nearby towns. Licensed, insured and family-owned since 2004.",
+  "socialImage": "/src/assets/images/hero.jpg"
+}

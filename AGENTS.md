@@ -1,0 +1,166 @@
+# AGENTS.md — instructions for AI coding assistants
+
+This file is read automatically by Codex and other agents that follow the AGENTS.md convention. Claude Code reads it through `CLAUDE.md`. It is the single source of truth for how to work on this repository. Keep it up to date when the project changes.
+
+## What this is
+
+A website for a local home-service business (HVAC, roofing, lawn care and similar), built from the Services Site Template (`services-01`). When the template is set up for a real business, replace this paragraph with the business's name, trade and service area (see SETUP.md).
+
+While the repository still contains the template's sample content (the fictional "Summit Ridge Roofing"), treat every name, review and address in `src/content/` as placeholder data.
+
+- **Astro** builds a fully static site (no server code, no database).
+- **Pages CMS** (app.pagescms.org) lets non-technical editors change content. It edits the JSON files in `src/content/` and commits them straight to `main`.
+- **Cloudflare Workers** hosts the site. **GitHub Actions** (`.github/workflows/deploy.yml`) builds and deploys every push to `main`, which goes live in about 2 minutes.
+
+The people asking you for changes are usually business owners, not developers. Explain what you changed in plain language, and say what they should check on the preview.
+
+## The platform (site-platform)
+
+This site runs on **site-platform** (`@business-owners/site-platform`), the shared stack under every custom BusinessOwners site. The site owns everything visible: layouts, components, styles, pages, the content model and `.pages.yml`. The platform owns what keeps it building and deploying, and updates it with one release for every site:
+
+- Astro, Wrangler and the sitemap plugin (don't add them to `package.json`; `site-platform check` fails if you do)
+- `.github/workflows/deploy.yml`, `wrangler.jsonc` and `.node-version`: **managed files**, written by `npm run sync`. Never edit them by hand; the build fails if they change.
+- `<BaseHead>` (meta tags, social cards, canonical link, analytics, noindex on previews), used in `src/layouts/Base.astro`
+- `<Form>` (sending forms), used in `src/components/Form.astro`. **Never write a Formspree address in the code or content**: forms store only the Formspree form ID.
+- The Content-Security-Policy, robots.txt, the sitemap and `/site-platform.json`
+- `site.platform.json`: the Worker name, the live address (`url`) and any extra sources the policy must allow (`csp`). A script from another site needs its origin in `csp.script`, or the check fails.
+
+Platform updates arrive as pull requests named "Update site-platform to …". Check the preview, then merge.
+
+## Commands
+
+Requires Node 24 (`.node-version`). Run `npm install` first.
+
+| Command | Use |
+|---|---|
+| `npm run dev` | Dev server at http://localhost:4321 with hot reload |
+| `npm run build` | **Run before every commit.** Runs the CMS check, the platform check (`site-platform check`), then the Astro build into `dist/`. The deploy workflow runs exactly this. If it fails here, the deploy fails and the previous version stays live. |
+| `npm run check:cms` | Just the `.pages.yml` ↔ content check (fast) |
+| `npm run sync` | After a site-platform update or a change to `site.platform.json`: rewrites the managed files |
+
+There is no test suite. Verify by building, then look at the affected pages in the dev server at desktop width and at 375px (phone).
+
+## Project map
+
+```
+.pages.yml               Pages CMS config: the editing forms for every content file (lines marked # layout-control: see Locked layout)
+src/content/             ALL CONTENT, as JSON (edited by people through the CMS)
+  services/*.json          one file per service → /services/<slug>/ (cards on /services/ and, when Featured, on Home)
+  offers/*.json            specials → /offers/<slug>/ and /offers/; Featured on Home, linked ones on their services, the first featured in the side panel; hidden the day after `ends`
+  projects/*.json          the photo gallery (/projects/), linked to a service and an area
+  testimonials/*.json      reviews; Featured ones on Home, linked ones on their service's page
+  areas/*.json             service areas → /areas/<slug>/ (a long text page with the sticky SidePanel), grouped by Region
+  team/*.json              people on the About page
+  posts/*.md               blog posts: YAML frontmatter + Markdown body (the CMS's `body` rich-text field)
+  forms/*.json             one file per form (Formspree); pages pick one with their Form field
+  custom-pages/*.json      Extra pages: simple pages at /<slug>/
+  pages/*.json             the fixed sections of each top-level page (Home, About, Services, Projects, Areas, Contact, Blog, Privacy)
+  settings/*.json          site.json (Business info: name, phone, address, quote button, trust badges with certifications and brands, review summary, emergency badge, financing, social), hours.json (Business hours), announcement.json (Announcement bar), look.json (logo, colors, menu, footer), tracking.json (tracking code), advanced.json (developer settings, NOT in the CMS: time zone, country, currency, bot check key, analytics, layoutMode, googlePlaceId), help.json (the read-only Start here guide). `site` in data.ts merges site, look, tracking and advanced.
+  cms.ts                   GENERATED from .pages.yml: typed, blank-safe access to pages/ and settings/ (import these from here)
+src/content.config.ts    Zod schema for the collections; validates content at build time
+src/lib/data.ts          Prepares content for templates: sorting, relationships (service ↔ projects, reviews, areas), hours rows and Google's opening hours, trust badges, review summary, the announcement's dates, section order (sectionOrder), LocalBusiness structured data
+src/lib/images.ts        Resolves CMS image paths to optimizable Astro images
+src/lib/blog.ts          Splits posts into list pages (/blog/, /blog/page/2/, …)
+src/lib/brand-colors.mjs Makes the color palette from Settings → Look, menu & footer → Brand colors (served as virtual:brand-colors.css)
+src/components/*.astro   SiteHeader (announcement bar, menu, phone, quote button), SiteFooter (+ the phone Call/quote bar), Banner (top of every page), Buttons, Icon, Stars, HoursTable, Photo, Form, PostCard, BlogList, SocialLinks
+src/components/sections/ One component per kind of section (TextPhoto, ServiceCards, Reasons, CallBand, Reviews, ProjectGrid, AreaList, Faq, Checklist, TeamGrid, QuoteSection, Closing, TrustBar) and ExtraSections, which renders a More sections list
+src/layouts/Base.astro   <head>, SEO and social tags, fonts, CSS imports, site script
+src/pages/               Page templates (robots.txt comes from the platform); services/, areas/[slug].astro and [slug].astro (Extra pages) generate one page per entry
+src/scripts/site.js      All browser JavaScript (vanilla): header menu, forms
+src/styles/              01-reset, 02-layout, 03-tokens, 04-components, 05-base
+src/assets/images/       Images uploaded through the CMS (Astro resizes them at build time)
+public/_redirects        Cloudflare redirects (old website URLs)
+public/_headers          Cloudflare response and cache headers
+tools/check-cms.mjs      The CMS consistency check run by `npm run build` (also checks the layout mode)
+tools/layout-mode.mjs    Locks or opens a site's page layouts in Pages CMS (see Locked layout)
+wrangler.jsonc           Cloudflare Worker config (static assets from ./dist)
+.github/workflows/deploy.yml  Builds and deploys to Cloudflare (main → live; any other branch → its own Worker Preview via `wrangler preview`, posted on its pull request; deleted with the branch)
+```
+
+## Rules that matter most
+
+### 1. Every content field lives in four places. Keep them in sync.
+
+Pages CMS **rewrites a whole JSON file from the field list in `.pages.yml`** whenever someone saves. A key in a JSON file that isn't declared in `.pages.yml` will be silently deleted on the next save. Adding or renaming a field therefore means changing all of these:
+
+1. The JSON content files in `src/content/…`
+2. `.pages.yml`: the field, with a clear `label` and, where useful, a `description` written for a non-technical editor
+3. `src/content.config.ts` (for collections: services, projects, testimonials, areas, team, custom pages, forms). Use the `text()` / `flag()` / `num()` / `list()` helpers so missing or empty values get safe defaults.
+4. The template that displays it (and `src/lib/data.ts` if it needs sorting, defaults or derived values)
+
+`npm run check:cms` (part of `npm run build`) fails if any JSON key is undeclared in `.pages.yml`, if a required field is empty, if a `select` value isn't allowed, or if an image path or reference points at a file that doesn't exist. Never weaken or skip this check to make a build pass; fix the content or the config instead.
+
+Templates must cope with empty fields. Editors leave fields blank, so render a sensible fallback or nothing at all.
+
+**Pages CMS deletes blank fields when it saves** (empty text, empty lists, empty groups). So never import a JSON file from `src/content/pages/` or `src/content/settings/` directly: import it from `src/content/cms.ts` (`import { home as copy } from '../content/cms';`). `tools/check-cms.mjs` generates that file from `.pages.yml` before every build and `npm run dev`. It restores deleted fields as empty values (`''`, `[]`, `0`/`false` or the field's `default`) and types each file from the CMS fields. A new `type: file` entry in `.pages.yml` under those folders appears there automatically. Don't edit `cms.ts` by hand. Collections (services, projects, …) get the same protection from the `text()` / `list()` defaults in `src/content.config.ts`.
+
+### 2. Content belongs in the CMS, not in templates. Write the CMS for business owners.
+
+Editors are business owners, not developers. In `.pages.yml`: every field has a plain-English `label` (no field names like eyebrow or slug); technical settings are labeled "Advanced: …" and sit at the end; the sidebar reads Start here → Home page → Services → Projects → Testimonials → Service areas → Pages → Team → Blog posts → Forms → Settings. `src/content/settings/help.json` is the read-only *Start here* guide: update it when the editing workflow changes. Build for every business, not this one.
+
+Wording, names, dates, links, photos and lists go in `src/content/` and are editable through `.pages.yml`. Don't hard-code content that an editor would expect to change. When you add a new page, add its JSON file under `src/content/pages/` and a `type: file` entry for it in `.pages.yml`.
+
+This code is a **template shared by many businesses** (different trades, sizes and service areas), and client sites pull template updates with `git merge upstream/main` (SETUP.md). So:
+- **No trade or business in code.** Wording that changes from business to business lives in the CMS. Generic words in templates (Services, Projects, Call us) are fine; "roof" or a town name is not.
+- **Zero, one or many.** Every list (services, projects, reviews, areas, team, questions, hours) must look intentional when it's empty: leave the section out, or show the page's empty-state message. Never render a heading over nothing.
+- **Locked layout (the default).** Every page is a fixed stack of named sections: a group per section in `.pages.yml` (components `textPhoto`, `heading`, `reasons`, `faq`, `callBand`, `closing`, each starting with the shared `show` switch). The page template renders them in `sectionOrder(defaults, copy.layout)` order and skips ones switched off. Two fields per page are layout controls, on lines ending in `# layout-control`: `layout` (Advanced: section order) and `extraSections` (More sections: the `sections` block component, rendered by `ExtraSections.astro`). On a locked site (`layoutMode: locked` in `settings/advanced.json`) they're `hidden: true`, so the client edits words, photos and Show switches but can't add, remove or reorder sections; Pages CMS keeps hidden values on save. `node tools/layout-mode.mjs locked|open` switches a site, and `check-cms` fails when the lines don't match the mode. Never edit those lines by hand, and keep each layout-control field on one line (`- { … }  # layout-control`).
+- **A new section on a page:** add its group to that page's fields in `.pages.yml`, add its key to the page's `layout` options and to the defaults in the page template, and render it in the template's `switch`. A new kind of More section: a block in the `sections` component (starting with `hidden`) plus a case in `ExtraSections.astro`. Collections load More sections through `extraSections()` in `data.ts`, so blanks are safe. Extra page addresses the site already uses are refused (`TAKEN` in `data.ts`).
+- **Business-specific features become generic ones.** If a client needs something only they use, do it in their content, or ask before adding code: code changes in a client repo make template updates harder to merge.
+
+### 3. Work on a branch, not on `main`.
+
+`main` is the live site. Make changes on a branch and open a pull request; the deploy workflow posts a preview link on it so the change can be checked before merging. Don't change the workflow or its secrets unless asked. Before you start, pull the latest `main`: editors commit content changes through the CMS at any time, and you must not overwrite them. Never force-push. Never rewrite history on `main`.
+
+### 4. Protect customers' information.
+
+Testimonials name real customers. Publish only what the business has permission to use (first name and last initial is the usual choice), and never copy form submissions or customer details into the repository, issues, logs or sample data.
+
+## Code conventions
+
+- **Plain stack.** Astro components, plain CSS, vanilla JavaScript. Do not add Tailwind, React/Vue/Svelte, CSS frameworks, UI libraries or analytics without being asked. Avoid new npm dependencies when a few lines of code will do.
+- **CSS:**
+  - **Colors come from the CMS.** Editors pick three brand colors (Settings → Look, menu & footer → Brand colors, `settings/look.json`), and `src/lib/brand-colors.mjs` generates every shade as custom properties: `--brand-dark` (+ `-raised`, `-hover`, `-lift`, `-deep`, `-rgb`), `--brand-light` (+ `-raised`), `--accent` (+ `-hover`, `-soft`, `-rgb`), `--ink`, `--line`, `--text-muted`, `--text-on-dark-*` and so on. Use these variables. Never write raw color values (except white and translucent white), or the site stops following the client's colors. For a translucent brand color use `rgb(var(--brand-dark-rgb) / 0.5)`. Spacing and radii are in `src/styles/03-tokens.css`.
+  - **Fonts** are set under `fonts` in `astro.config.mjs` and self-hosted: Astro downloads them at build time and `<Font>` in `Base.astro` loads and preloads them. Use `var(--font-display)` (headings) and `var(--font-body)`. Don't link Google Fonts or another font service directly.
+  - **Contrast (WCAG AA):** small text needs 4.5:1 against its background. The generated text colors are already checked; keep each one on the kind of background it's made for.
+    - For accent-colored text use `var(--accent-fg)`: `--accent-text` on light sections, `--accent-on-dark` inside dark ones (`.section--dark`, hero, CTA band and footer set it). Plain `--accent` is for lines, borders and large shapes.
+    - For accent fills (buttons, badges) use `background: var(--accent-strong); color: var(--on-accent);`. The text is white or dark depending on the accent.
+  - **Naming:** class names are BEM: `.block`, `.block__element`, `.block--modifier` (for example `.review`, `.review__name`, `.review--featured`).
+  - **Where styles go:** component styles live in `src/styles/04-components.css`, grouped under `/* ---------- name ---------- */` headings. Native CSS nesting and media queries (`@media (width < 960px)`) are used inside rules.
+- **Page structure:** every full-width band is
+  ```html
+  <section class="section" data-athlete-element="section">
+    <div data-athlete-element="container">…</div>
+  </section>
+  ```
+  `data-athlete-element="section|container"` provides the gutters and the max content width (`02-layout.css`). Section modifiers: `section--dark`, `section--tight`, `section--flush-top`.
+- **Images:** use the `Photo` component (or `resolveImage` from `src/lib/images.ts`) so images are resized and served responsively. CMS images live in `src/assets/images/`; don't put them in `public/`.
+  - An empty photo shows a labelled placeholder only in `npm run dev`. The live site shows a plain branded background, or nothing for `optional` photos and logos. Never let placeholder text reach the live site.
+- **Links from the CMS:** pass URLs through `realLink()` (`src/lib/data.ts`). An empty URL or `#` means "no link yet", and the button or link must not render. `Buttons.astro` already does this.
+- **Security policy:** `astro.config.mjs` sets a Content-Security-Policy that only allows this site plus Cloudflare Web Analytics, Cloudflare Turnstile and Formspree (the forms).
+  - When adding an embed, script, font or image from another domain, add that domain to the matching directive, or the browser will block it.
+  - Never add `'unsafe-inline'` or `'unsafe-eval'`. Never add inline event handlers (`onclick="…"`); use `src/scripts/site.js`.
+  - Response headers (frame blocking, HSTS, caching) are in `public/_headers`.
+  - **Custom code:** Settings → Advanced → *Tracking code* (`settings/tracking.json`: `headCode`, `bodyCode`) lets the client paste tag manager or tracking snippets, output as-is at the top of `<head>` and `<body>` in `Base.astro`. While either has code, `astro.config.mjs` leaves the Content-Security-Policy out entirely, because tag managers load scripts from anywhere. Tell the client when a request would rely on the policy. Don't move code the client controls into templates.
+- **Blog:** posts render through `render()` in `src/pages/blog/[slug].astro`, styled by `.prose`. Drafts (`draft: true`) must never be published, so filter them in `src/lib/data.ts`, not in templates. Images inside posts live in `public/images/blog/` and aren't optimized; cover photos go through `Photo`.
+- **Forms:** editors build forms in CMS → **Forms** (`src/content/forms/*.json`). Each form has a Formspree address, button and thank-you wording, and a `fields` list of Pages CMS **blocks** (`type: block`, `blockKey: type`): heading, text, email, phone, number, date, paragraph, dropdown, choice, checkboxes, rating, agree, file. A page shows a form through a `form` reference field (the `form` component in `.pages.yml`): the Home page banner (quote form card), the Contact page and each service's Quote request section have one. To put a form on another page, add `{ name: form, component: form }` to that page's fields and render `<Form form={copy.form} source="… page" />` inside `{findForm(copy.form)?.formUrl && …}`. `src/lib/data.ts` (`forms`) prepares the fields: missing labels get defaults, choice fields with no options are skipped, and each answer is sent under its label (the first email field as `email`, so Formspree's Reply works; a field labeled Subject as `Subject (answer)`, because the hidden `subject` input sets the email's subject line, per Formspree's special fields). Two fields with the same label stop the build with a plain message. `Form.astro` renders them; `site.js` sends with `fetch`, joins ticked checkboxes into one answer, enforces required checkbox groups and the 25 MB / 10 files limits, and swaps in the thank-you message; without JavaScript it still posts normally (multipart when there's a file field). To add a field type: a block in `.pages.yml`, a case in `formField` in `content.config.ts`, and its markup in `Form.astro`. File uploads need a paid Formspree plan. Keep the `_gotcha` spam trap. With `turnstileSiteKey` set in `settings/advanced.json`, the form also renders Cloudflare Turnstile (`.cf-turnstile`, script from challenges.cloudflare.com, allowed in the CSP), which adds a `cf-turnstile-response` token that Formspree verifies with the Secret Key. The Secret Key is configured only in Formspree and must never be committed.
+- **Demo switch:** the `DEMO_SITE` build variable (declared in `astro.config.mjs`, read from `astro:env/server`) is only set on the template's demo Worker. It adds `noindex` to every page, blocks crawlers in `robots.txt` and shows the demo banner. Never turn it on for a real organization's site.
+- **Structured data:** pages pass schema.org JSON-LD to `Base` via `jsonLd` (Home: LocalBusiness from `localBusiness()` in `data.ts`, with hours, service areas, the review summary and Social media as `sameAs`, plus WebSite; each service: Service; blog posts: BlogPosting). Keep it accurate to what's visible on the page.
+- **Hours:** Settings → Business hours stores one row per open day (`opens`/`closes` like 7:00 AM). `hours` in `data.ts` joins days with the same hours (Mon–Fri) for display and converts them to 24-hour times for Google. Show hours through `HoursTable.astro`.
+- **Announcement bar:** shown above the header while `show` is on and today (in the time zone in `advanced.json`) is between its optional `from` and `until` dates. Dates are checked at build time; if a site relies on them, keep `"rebuild": "daily"` in `site.platform.json` (the nightly rebuild).
+- **Social proof:** `reviewSummary` in `data.ts` is the Google rating and review count, read at build time from the Places API (New) when `googlePlaceId` is set in `settings/advanced.json` and the `GOOGLE_PLACES_API_KEY` secret is present (live builds only, see `deploy.yml`; one Enterprise-SKU request per build). Otherwise, or if the request fails, it's the typed Review summary. Show it with `RatingLine.astro`; never show Google review text without Google's attribution rules. Certifications and brands (`certifications`, `brands`) render through `BadgeTile.astro`: the logo, or the name as a badge.
+- **Offers:** `offers` in `data.ts` drops hidden ones and those whose `ends` date is before today, so the nightly rebuild retires them. `OfferCard.astro` is the one card used everywhere (the `compact` version in the side panel).
+- **Calls to action:** the phone number (`site.phoneLink`) and the quote button (`site.quote`) come from Settings → Business info. `Buttons.astro` with `fallback` shows both when a section's own buttons are empty; use it rather than hard-coding a button.
+- **Menu highlight:** `SiteHeader` highlights the menu item whose link matches the current address, so pages don't pass a label.
+- **Branch previews:** `deploy.yml` builds every branch except `main` with `PREVIEW_SITE=true`, which adds `noindex` and a blocking `robots.txt`, like `DEMO_SITE`.
+- **Links between pages** end in a trailing slash (`/services/`, `/services/roof-repair/`); the site is configured with `trailingSlash: 'always'`.
+- **Changing or removing a URL:** add a 301 to `public/_redirects` so old links keep working.
+- **Accessibility:** use real headings in order (no jumping from h1 to h3; use a `.visually-hidden` h2 if a section needs one), `alt` text on images, labels on controls, and a visible focus. Keep the skip link in `Base.astro` and `prefers-reduced-motion` respected.
+- **Comments:** match the existing style: a short header comment per file explaining its role, and brief comments only where the reason isn't obvious.
+- **Don't commit generated files:** `dist/`, `.astro/` and `node_modules/` are ignored. Don't hand-edit `package-lock.json`.
+
+## Before you finish
+
+1. `npm run build` passes with no errors.
+2. You've looked at every page you touched in the dev server, on desktop and at phone width (375px).
+3. Any new or renamed content field is in `.pages.yml`, with a label a volunteer would understand.
+4. You've summarised the change in plain language: what changed, which pages to check, and anything the editor now needs to do in the CMS.

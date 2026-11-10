@@ -1,0 +1,15 @@
+---
+// AREA LIST — service areas grouped by region, each linking to its page.
+import Section from './Section.astro';
+import SectionHead from './SectionHead.astro';
+import AreaGroups from '../AreaGroups.astro';
+import { areaGroups } from '../../lib/data';
+interface Props { s: { eyebrow: string; title: string; intro: string }; tone?: 'light' | 'white' | 'dark' }
+const { s, tone = 'light' } = Astro.props;
+---
+{areaGroups.length > 0 && (
+  <Section tone={tone}>
+    <SectionHead eyebrow={s.eyebrow} title={s.title} intro={s.intro} />
+    <AreaGroups />
+  </Section>
+)}

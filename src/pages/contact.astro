@@ -1,0 +1,17 @@
+---
+// CONTACT (/contact/). Wording and form: CMS → Pages → Contact page. Phone, email and hours: Settings.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Banner from '../components/Banner.astro';
+import QuoteSection from '../components/sections/QuoteSection.astro';
+import AreaList from '../components/sections/AreaList.astro';
+import { contactPage as copy } from '../content/cms';
+---
+<Base title={copy.seo.title || 'Contact'} description={copy.seo.description}>
+  <SiteHeader slot="header" />
+  <Banner {...copy.hero} />
+  <QuoteSection title={copy.formTitle || 'Send us a message'} body={copy.formIntro} form={copy.form} source="Contact page" detailsTitle={copy.detailsTitle || 'Reach us directly'} />
+  {copy.areas.show && <AreaList s={copy.areas} tone="white" />}
+  <SiteFooter slot="footer" />
+</Base>

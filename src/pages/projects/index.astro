@@ -1,0 +1,39 @@
+---
+// PROJECTS (/projects/). Wording: CMS → Pages → Projects page. The photos come from Projects in the CMS menu.
+// Each project is a tile; a project with several photos shows them all in its own row.
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Banner from '../../components/Banner.astro';
+import Photo from '../../components/Photo.astro';
+import Section from '../../components/sections/Section.astro';
+import Closing from '../../components/sections/Closing.astro';
+import { projectsPage as copy } from '../../content/cms';
+import { projects } from '../../lib/data';
+---
+<Base title={copy.seo.title || 'Projects'} description={copy.seo.description}>
+  <SiteHeader slot="header" />
+  <Banner {...copy.hero} />
+  <Section tone="light">
+    {projects.length === 0 ? <p class="empty-state">{copy.emptyMessage || 'Photos of our latest projects are coming soon.'}</p> : (
+      <div class="project-list">
+        {projects.map((p) => (
+          <article class="project-row" id={p.id}>
+            <div class="project-row__text">
+              <p class="eyebrow">{[p.service?.title, p.area?.title].filter(Boolean).join(' · ') || 'Project'}</p>
+              <h2 class="display display--s">{p.title}</h2>
+              {p.dateLabel && <p class="project-row__date">{p.dateLabel}</p>}
+              {p.summary && <p class="copy">{p.summary}</p>}
+              {p.service && <a class="text-link" href={p.service.url}>About {p.service.title.toLowerCase()} →</a>}
+            </div>
+            <div class:list={['project-row__photos', { 'project-row__photos--many': p.photos.length > 1 }]}>
+              {(p.photos.length ? p.photos : ['']).slice(0, 5).map((src, i) => <Photo src={src} alt={i === 0 ? p.title : ''} label="Project photo" variant="media--md" sizes="(min-width: 900px) 40vw, 100vw" />)}
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </Section>
+  {copy.closing.show && <Closing s={copy.closing} />}
+  <SiteFooter slot="footer" />
+</Base>

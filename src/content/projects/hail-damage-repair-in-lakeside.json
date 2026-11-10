@@ -1,0 +1,11 @@
+{
+  "title": "Hail damage repair in Lakeside",
+  "date": "2026-09-28",
+  "photos": [
+    "/src/assets/images/project-2.jpg"
+  ],
+  "summary": "Tear-off, new underlayment and architectural shingles, finished in two days with a full cleanup.",
+  "service": "src/content/services/storm-damage.json",
+  "area": "src/content/areas/lakeside.json",
+  "hidden": false
+}

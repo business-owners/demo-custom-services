@@ -1,0 +1,25 @@
+---
+// BANNER — the dark top of every page: heading (with an optional accent line), intro and photo.
+//   crumbs/here  breadcrumb links above the heading, and the current page's name (defaults to the heading)
+// Put buttons, a price or breadcrumbs in the default slot, and a form card in slot="aside" (Home).
+//   home   true for the Home page (taller, with the service-area line)
+import Photo from './Photo.astro';
+interface Props { eyebrow?: string; title: string; highlight?: string; intro?: string; photo?: string; home?: boolean; crumbs?: { label: string; url: string }[]; here?: string }
+const { eyebrow = '', title, highlight = '', intro = '', photo = '', home = false, crumbs = [], here = '' } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+<section class:list={['banner', { 'banner--home': home, 'banner--with-form': hasAside }]} data-athlete-element="section">
+  <Photo src={photo} variant="media--fill" eager sizes="100vw" label="Banner photo" />
+  <div data-athlete-element="container">
+    <div class="banner__grid">
+      <div>
+        {crumbs.length > 0 && <p class="banner__crumbs">{crumbs.map((c) => <Fragment><a href={c.url}>{c.label}</a> / </Fragment>)}<span>{here || title}</span></p>}
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1 class:list={['display', home ? 'display--xl' : 'display--l']}>{title}{highlight && <span class="display__hl">{highlight}</span>}</h1>
+        {intro && <p class="lead">{intro}</p>}
+        <slot />
+      </div>
+      {hasAside && <div><slot name="aside" /></div>}
+    </div>
+  </div>
+</section>

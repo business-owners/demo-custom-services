@@ -1,0 +1,18 @@
+---
+// SOCIAL LINKS — the icons from Settings → Organization & contact → Social media (footer). Renders nothing when there are none.
+import SocialIcon from './SocialIcon.astro';
+import { site } from '../lib/data';
+interface Props { compact?: boolean; label?: string }
+const { compact = false, label = '' } = Astro.props;
+const PLATFORM: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', x: 'X', youtube: 'YouTube', tiktok: 'TikTok', threads: 'Threads', linkedin: 'LinkedIn', other: 'the web' };
+---
+{site.socialLinks.length > 0 && (
+  <Fragment>
+    {label && <p class="site-footer__follow">{label}</p>}
+    <ul class:list={['social-links', { 'social-links--compact': compact }]}>
+      {site.socialLinks.map((s) => (
+        <li><a class="social-link" href={s.url} target="_blank" rel="noopener" aria-label={`${site.name} on ${PLATFORM[s.platform] ?? 'the web'} (opens in a new tab)`}><span class="social-link__icon"><SocialIcon platform={s.platform} size={compact ? 18 : 20} /></span></a></li>
+      ))}
+    </ul>
+  </Fragment>
+)}

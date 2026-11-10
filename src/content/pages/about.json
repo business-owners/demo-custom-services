@@ -1,0 +1,73 @@
+{
+  "hero": {
+    "eyebrow": "About us",
+    "title": "Family-owned.",
+    "highlight": "Built on our word.",
+    "intro": "Summit Ridge started with one truck in 2004. Twenty years later we're still local, still family-run, and still answering our own phone.",
+    "photo": "/src/assets/images/about.jpg"
+  },
+  "story": {
+    "show": true,
+    "eyebrow": "Our story",
+    "title": "Twenty years of roofs, one neighborhood at a time",
+    "body": "Mike Alvarez spent ten years on other people's crews before starting his own, with one rule: do every roof like it's on your own house.\n\nToday our crews have replaced and repaired thousands of roofs across the county, and most of our work still comes from neighbors telling neighbors.",
+    "photo": "/src/assets/images/project-1.jpg",
+    "buttons": []
+  },
+  "reasons": {
+    "show": true,
+    "eyebrow": "What we stand for",
+    "title": "How we work",
+    "intro": "",
+    "items": [
+      {
+        "title": "Show up on time",
+        "body": "If we're running late, you'll hear it from us first."
+      },
+      {
+        "title": "Explain everything",
+        "body": "Photos, plain words and written quotes. No jargon, no pressure."
+      },
+      {
+        "title": "Leave it cleaner",
+        "body": "Tarps on your plants, a magnet sweep for nails, every scrap hauled away."
+      }
+    ]
+  },
+  "team": {
+    "show": true,
+    "eyebrow": "Our team",
+    "title": "The people on your roof",
+    "intro": ""
+  },
+  "reviews": {
+    "show": true,
+    "eyebrow": "Reviews",
+    "title": "What customers say",
+    "intro": ""
+  },
+  "closing": {
+    "show": true,
+    "eyebrow": "Free estimates",
+    "title": "Ready when you are",
+    "body": "Tell us about your roof and we'll come out, take a look and give you a written quote. No pressure, no surprises.",
+    "buttons": [
+      {
+        "label": "Get a free estimate",
+        "url": "/contact/",
+        "style": "primary"
+      },
+      {
+        "label": "{phone}",
+        "url": "tel:{phone}",
+        "style": "outline"
+      }
+    ]
+  },
+  "seo": {
+    "title": "",
+    "description": ""
+  },
+  "layout": [],
+  "extraSections": []
+}

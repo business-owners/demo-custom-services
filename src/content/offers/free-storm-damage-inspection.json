@@ -1,0 +1,19 @@
+{
+  "title": "Free storm damage inspection",
+  "badge": "Free",
+  "summary": "Hail or wind? We'll inspect your roof, photograph any damage and meet your insurance adjuster, at no charge.",
+  "photo": "/src/assets/images/offer-3.jpg",
+  "details": "Mention this offer when you call or send the form, and we'll apply it to your written estimate.\n\nOffers can't be combined, and apply to new estimates only.",
+  "finePrint": "",
+  "ends": "",
+  "buttonLabel": "Claim this offer",
+  "buttonUrl": "",
+  "services": [
+    "src/content/services/storm-damage.json",
+    "src/content/services/roof-repair.json"
+  ],
+  "featured": true,
+  "order": 2,
+  "hidden": false,
+  "slug": ""
+}

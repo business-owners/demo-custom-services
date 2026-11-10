@@ -1,0 +1,36 @@
+{
+  "days": [
+    {
+      "day": "Monday",
+      "opens": "7:00 AM",
+      "closes": "6:00 PM"
+    },
+    {
+      "day": "Tuesday",
+      "opens": "7:00 AM",
+      "closes": "6:00 PM"
+    },
+    {
+      "day": "Wednesday",
+      "opens": "7:00 AM",
+      "closes": "6:00 PM"
+    },
+    {
+      "day": "Thursday",
+      "opens": "7:00 AM",
+      "closes": "6:00 PM"
+    },
+    {
+      "day": "Friday",
+      "opens": "7:00 AM",
+      "closes": "6:00 PM"
+    },
+    {
+      "day": "Saturday",
+      "opens": "8:00 AM",
+      "closes": "12:00 PM"
+    }
+  ],
+  "byAppointment": true,
+  "note": "Storm damage calls answered 24/7"
+}

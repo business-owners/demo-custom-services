@@ -1,0 +1,39 @@
+---
+// OFFER PAGE — one page per offer, at /offers/<slug>/: the details, fine print and the Offers page's form.
+// An offer's page disappears with the offer the day after it ends.
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Banner from '../../components/Banner.astro';
+import Icon from '../../components/Icon.astro';
+import RatingLine from '../../components/RatingLine.astro';
+import QuoteSection from '../../components/sections/QuoteSection.astro';
+import ServiceCards from '../../components/sections/ServiceCards.astro';
+import Section from '../../components/sections/Section.astro';
+import { offersPage as copy } from '../../content/cms';
+import { site, offers, services, paras, type Offer } from '../../lib/data';
+
+export const getStaticPaths = () => offers.map((offer) => ({ params: { slug: offer.slug }, props: { offer } }));
+interface Props { offer: Offer }
+const { offer: o } = Astro.props;
+const related = services.filter((s) => o.serviceIds.includes(s.id));
+const jsonLd = { '@context': 'https://schema.org', '@type': 'Offer', name: o.title, description: o.summary, validThrough: o.ends || undefined, seller: { '@id': new URL('/#business', site.url).href } };
+---
+<Base title={o.title} description={o.summary} image={o.photo} jsonLd={jsonLd}>
+  <SiteHeader slot="header" />
+  <Banner eyebrow={o.badge || 'Offer'} title={o.title} intro={o.summary} photo={o.photo} crumbs={[{ label: 'Home', url: '/' }, { label: 'Offers', url: '/offers/' }]}>
+    {o.endsLabel && <p class="banner__price"><Icon name="clock" /> {o.endsLabel}</p>}
+    <RatingLine class="banner__rating" />
+  </Banner>
+  {(o.details || o.finePrint) && (
+    <Section tone="white">
+      <div class="page-body page-body--text"><div>
+        {paras(o.details).map((p) => <p class="copy">{p}</p>)}
+        {o.finePrint && <p class="fine-print">{o.finePrint}</p>}
+      </div></div>
+    </Section>
+  )}
+  <QuoteSection id="claim" title={copy.formTitle || 'Claim this offer'} body={`Mention “${o.title}” and we'll apply it to your estimate.`} form={copy.form} source={`Offer: ${o.title}`} />
+  {related.length > 0 && <ServiceCards s={{ eyebrow: 'Applies to', title: related.length > 1 ? 'These services' : 'This service', intro: '' }} items={related} />}
+  <SiteFooter slot="footer" />
+</Base>

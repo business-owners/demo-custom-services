@@ -1,0 +1,30 @@
+/* Layout primitives.
+   Every top-level band is <section data-athlete-element="section"> with an inner
+   <div data-athlete-element="container"> that caps the content width (--content-width). */
+
+:where([data-athlete-element="section"]) {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+:where([data-athlete-element="container"]) {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  max-inline-size: var(--content-width, 1366px);
+  align-self: center; margin-inline: auto;
+}
+
+:where([data-athlete-element="flex-div"]) {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+:where([data-athlete-element="iframe"]) {
+  inline-size: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+}

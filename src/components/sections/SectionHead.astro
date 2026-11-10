@@ -1,0 +1,16 @@
+---
+// SECTION HEAD — small label, heading and optional text above a section's content. Renders nothing when all are empty.
+//   aside  something for the right-hand side instead of the text (a rating badge, a link)
+interface Props { eyebrow?: string; title?: string; intro?: string; center?: boolean }
+const { eyebrow = '', title = '', intro = '', center = false } = Astro.props;
+const hasAside = Astro.slots.has('default');
+---
+{(eyebrow || title || intro || hasAside) && (
+  <div class:list={['section-head', { center }]}>
+    <div>
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      {title && <h2 class="display display--l">{title}</h2>}
+    </div>
+    {hasAside ? <div><slot /></div> : intro && <p class="lead">{intro}</p>}
+  </div>
+)}
