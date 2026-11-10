@@ -88,7 +88,7 @@ components:
   form:
     type: reference
     label: Form
-    description: "Which form to show here (Forms in the menu). Leave empty for no form."
+    description: "Which form to show here (Collections → Forms). Leave empty for no form."
     options:
       collection: forms
       search: title
@@ -248,7 +248,7 @@ components:
           - { name: title, label: Heading, type: string }
           - { name: body, label: Text, type: text }
           - { name: buttons, component: buttons }
-  # ---- Form fields (Forms in the menu → Fields) ----
+  # ---- Form fields (Collections → Forms → Fields) ----
   formLabel: { type: string, label: Label, description: "The question, as visitors see it. Also how the answer is labeled in the email you receive, so each field needs its own label." }
   formHelp: { type: string, label: Help text, description: "Optional. A short hint shown under the label." }
   formRequired: { type: boolean, label: Required, default: false, description: "On: the form can't be sent without it. Off: the label says (optional)." }
@@ -277,205 +277,6 @@ content:
     fields:
       - { name: guide, label: How editing works, type: text, readonly: true }
 
-  - name: home
-    label: Home page
-    type: file
-    path: src/content/pages/home.json
-    format: json
-    description: "Your front page, section by section from the top. Change the words and photos in any section, or switch a section off. Saving publishes in about 2 minutes."
-    fields:
-      - name: hero
-        label: Top of the page (banner)
-        type: object
-        fields:
-          - { name: eyebrow, label: Small label above the heading, type: string, description: "Like Licensed roofers in Hometown" }
-          - { name: title, label: Heading, type: string, required: true }
-          - { name: highlight, label: "Last line of the heading, in your accent color (optional)", type: string }
-          - { name: intro, label: Intro text, type: text }
-          - { name: photo, component: photo, description: "Shown darkened behind the heading. A wide photo of your work looks best." }
-          - { name: buttons, component: buttons, description: "If you remove them all, the site shows your quote button and phone number anyway." }
-          - { name: form, component: form, label: "Quote form beside the heading (optional)", description: "Pick a form to show it in a card next to the heading. Leave empty for no form." }
-          - { name: formTitle, label: Form card heading, type: string }
-          - { name: formIntro, label: Form card text, type: text }
-      - { name: intro, component: textPhoto, label: Intro section }
-      - { name: services, component: heading, label: Services section, description: "Shows your services marked Featured on Home (Services in the menu)." }
-      - { name: offers, component: heading, label: Offers section, description: "Shows your offers marked Featured on Home (Offers in the menu). It hides itself when there are none." }
-      - { name: reasons, component: reasons, label: Why choose us section }
-      - { name: callBand, component: callBand, label: Call-us band }
-      - { name: reviews, component: heading, label: Reviews section, description: "Shows your testimonials marked Featured (Testimonials in the menu)." }
-      - { name: proof, component: heading, label: Certifications and brands section, description: "Shows the certifications and brands in Settings → Business info → Trust badges." }
-      - { name: projects, component: heading, label: Recent projects section, description: "Shows your 6 most recent projects (Projects in the menu)." }
-      - { name: areas, component: heading, label: Areas we serve section, description: "Lists your service areas, grouped by region (Service areas in the menu)." }
-      - { name: faq, component: faq, label: Questions and answers section }
-      - { name: closing, component: closing, label: Closing invitation (band at the bottom) }
-      - { name: seo, component: seo }
-      - { name: layout, label: "Advanced: section order", type: select, list: true, description: "Drag to change the order of the sections. Sections left out keep their usual place at the end.", options: { values: [intro, services, offers, reasons, callBand, reviews, proof, projects, areas, faq, closing] }, hidden: true }  # layout-control
-      - { name: extraSections, component: sections, hidden: true }  # layout-control
-
-  # -------------------------------------------------------------------------------------------
-  # SERVICES — each one becomes a page at /services/<name>/
-  # -------------------------------------------------------------------------------------------
-  - name: services
-    label: Services
-    type: collection
-    path: src/content/services
-    format: json
-    filename: "{fields.title}.json"
-    description: "Each service gets its own page, plus a card on the Services page (and on Home when Featured is on)."
-    view:
-      primary: title
-      fields: [title, featured, order, hidden]
-      sort: [order, title]
-      default: { sort: order, order: asc }
-    fields:
-      - { name: title, label: Service name, type: string, required: true }
-      - { name: summary, label: Short description, type: text, required: true, description: "One or two sentences for the service card and the top of its page." }
-      - { name: price, label: "Price (optional)", type: string, description: "Like From $199 or Free estimates. Leave empty to show no price." }
-      - { name: cardPhoto, component: photo, label: Card photo }
-      - { name: bannerPhoto, component: photo, label: Banner photo, description: "Top of the service page. Leave empty to use the card photo." }
-      - { name: featured, label: Featured on Home, type: boolean, default: false }
-      - { name: order, label: Sort order, type: number, description: Lowest first. }
-      - { name: hidden, label: Hide this service, type: boolean, default: false }
-      - { name: details, component: textPhoto, label: About this service section }
-      - name: included
-        label: What's included section
-        type: object
-        fields:
-          - { name: show, component: show }
-          - { name: title, label: Heading, type: string }
-          - { name: items, label: "Items (one per line)", type: string, list: true }
-      - { name: offers, component: heading, label: Offers section, description: "Shows offers linked to this service (Offers in the menu). It hides itself when there are none." }
-      - { name: projects, component: heading, label: Projects section, description: "Shows projects linked to this service (Projects in the menu)." }
-      - { name: reviews, component: heading, label: Reviews section, description: "Shows testimonials linked to this service (Testimonials in the menu)." }
-      - { name: faq, component: faq, label: Questions and answers section }
-      - name: quote
-        label: Quote request section
-        type: object
-        fields:
-          - { name: show, component: show }
-          - { name: title, label: Heading, type: string }
-          - { name: body, label: Text, type: text }
-          - { name: form, component: form, description: "Leave empty to show your quote button and phone number instead." }
-      - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the name, like /services/roof-repair/." }
-      - { name: seo, component: seo }
-      - { name: layout, label: "Advanced: section order", type: select, list: true, options: { values: [details, included, offers, projects, reviews, faq, quote] }, hidden: true }  # layout-control
-      - { name: extraSections, component: sections, hidden: true }  # layout-control
-
-  # -------------------------------------------------------------------------------------------
-  # OFFERS — promotions; each one gets a page at /offers/<name>/ and they're all listed at /offers/
-  # -------------------------------------------------------------------------------------------
-  - name: offers
-    label: Offers
-    type: collection
-    path: src/content/offers
-    format: json
-    filename: "{fields.title}.json"
-    description: "Specials and promotions. Featured ones appear on the Home page; linked ones on their service's page. An offer with an end date disappears by itself the day after it ends."
-    view:
-      primary: title
-      fields: [title, ends, featured, hidden]
-      sort: [order, title]
-      default: { sort: order, order: asc }
-    fields:
-      - { name: title, label: Offer, type: string, required: true, description: "Like $500 off a full roof replacement" }
-      - { name: badge, label: "Badge (optional)", type: string, description: "A few words on the card, like Save $500 or 0% financing" }
-      - { name: summary, label: Short description, type: text, required: true, description: "One or two sentences for the offer card." }
-      - { name: photo, component: photo }
-      - { name: details, label: "More details (optional)", type: text, description: "Shown on the offer's own page. Leave a blank line between paragraphs." }
-      - { name: finePrint, label: "Fine print (optional)", type: text, description: "Like Cannot be combined with other offers. Not valid on previous jobs." }
-      - { name: ends, label: "Ends on (optional)", type: string, description: "Like 2027-04-30. Leave empty for an offer that doesn't end.", pattern: { regex: '^$|^\d{4}-\d{2}-\d{2}$', message: "Write the date like 2027-04-30" } }
-      - { name: buttonLabel, label: Button text, type: string, default: Claim this offer }
-      - { name: buttonUrl, label: "Button link (optional)", type: string, description: "Leave empty to go to the offer's page, which has your quote form." }
-      - { name: services, label: "Show on these services (optional)", type: reference, list: true, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" } }
-      - { name: featured, label: Featured on Home, type: boolean, default: false }
-      - { name: order, label: Sort order, type: number }
-      - { name: hidden, label: Hide this offer, type: boolean, default: false }
-      - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the offer's name." }
-
-  # -------------------------------------------------------------------------------------------
-  # PROJECTS — the photo gallery
-  # -------------------------------------------------------------------------------------------
-  - name: projects
-    label: Projects
-    type: collection
-    path: src/content/projects
-    format: json
-    filename: "{fields.title}.json"
-    description: "Jobs you're proud of. They fill the Projects page, the Home page and the service they belong to."
-    view:
-      primary: title
-      fields: [title, date, hidden]
-      sort: [date, title]
-      default: { sort: date, order: desc }
-    fields:
-      - { name: title, label: Project name, type: string, required: true, description: "Like Full roof replacement on Elm Street" }
-      - { name: date, label: Finished on, type: date, required: true, options: { format: yyyy-MM-dd }, description: "Newest projects are shown first." }
-      - { name: photos, component: photo, label: "Photos (the first one is the cover)", list: true }
-      - { name: summary, label: Short description, type: text }
-      - { name: service, label: Service, type: reference, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the project on that service's page." }
-      - { name: area, label: Service area, type: reference, options: { collection: areas, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional." }
-      - { name: hidden, label: Hide this project, type: boolean, default: false }
-
-  # -------------------------------------------------------------------------------------------
-  # TESTIMONIALS
-  # -------------------------------------------------------------------------------------------
-  - name: testimonials
-    label: Testimonials
-    type: collection
-    path: src/content/testimonials
-    format: json
-    filename: "{fields.name}.json"
-    description: "What customers say. Featured ones appear on the Home page; linked ones on their service's page."
-    view:
-      primary: name
-      fields: [name, rating, featured, hidden]
-      sort: [order, name]
-      default: { sort: order, order: asc }
-    fields:
-      - { name: quote, label: What they said, type: text, required: true }
-      - { name: name, label: Customer name, type: string, required: true, description: "Ask first. First name and last initial is common, like Dana R." }
-      - { name: detail, label: "Detail (optional)", type: string, description: "Like Homeowner, Lakeside" }
-      - name: rating
-        label: Star rating
-        type: select
-        default: "5"
-        options:
-          values:
-            - { name: "5", label: 5 stars }
-            - { name: "4", label: 4 stars }
-            - { name: "3", label: 3 stars }
-            - { name: none, label: No stars }
-      - { name: service, label: Service, type: reference, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the review on that service's page." }
-      - { name: featured, label: Featured on Home, type: boolean, default: false }
-      - { name: order, label: Sort order, type: number }
-      - { name: hidden, label: Hide this testimonial, type: boolean, default: false }
-
-  # -------------------------------------------------------------------------------------------
-  # SERVICE AREAS — each one gets a page at /areas/<town>/
-  # -------------------------------------------------------------------------------------------
-  - name: areas
-    label: Service areas
-    type: collection
-    path: src/content/areas
-    format: json
-    filename: "{fields.title}.json"
-    description: "The towns or neighborhoods you serve. Each one gets its own page, which helps people find you on Google."
-    view:
-      primary: title
-      fields: [title, region, hidden]
-      sort: [region, title]
-      default: { sort: title, order: asc }
-    fields:
-      - { name: title, label: Town or area, type: string, required: true }
-      - { name: headline, label: "Page heading (optional)", type: string, description: "Like Roofing and gutters in Cedar Ridge. Leave empty for: Your business name in Cedar Ridge." }
-      - { name: region, label: "Region (optional)", type: string, description: "Like North County. Areas are grouped by region on the site." }
-      - { name: intro, label: Intro text, type: text, description: "A sentence or two about working in this area." }
-      - { name: body, label: More about this area (optional), type: text, description: Leave a blank line between paragraphs. }
-      - { name: services, label: "Services offered here (leave empty for all)", type: reference, list: true, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" } }
-      - { name: hidden, label: Hide this area, type: boolean, default: false }
-      - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the name, like /areas/lakeside/." }
-      - { name: seo, component: seo }
-
   # -------------------------------------------------------------------------------------------
   # PAGES — wording and photos for each top-level page
   # -------------------------------------------------------------------------------------------
@@ -483,6 +284,41 @@ content:
     label: Pages
     type: group
     items:
+      
+      - name: home
+        label: Home page
+        type: file
+        path: src/content/pages/home.json
+        format: json
+        description: "Your front page, section by section from the top. Change the words and photos in any section, or switch a section off. Saving publishes in about 2 minutes."
+        fields:
+          - name: hero
+            label: Top of the page (banner)
+            type: object
+            fields:
+              - { name: eyebrow, label: Small label above the heading, type: string, description: "Like Licensed roofers in Hometown" }
+              - { name: title, label: Heading, type: string, required: true }
+              - { name: highlight, label: "Last line of the heading, in your accent color (optional)", type: string }
+              - { name: intro, label: Intro text, type: text }
+              - { name: photo, component: photo, description: "Shown darkened behind the heading. A wide photo of your work looks best." }
+              - { name: buttons, component: buttons, description: "If you remove them all, the site shows your quote button and phone number anyway." }
+              - { name: form, component: form, label: "Quote form beside the heading (optional)", description: "Pick a form to show it in a card next to the heading. Leave empty for no form." }
+              - { name: formTitle, label: Form card heading, type: string }
+              - { name: formIntro, label: Form card text, type: text }
+          - { name: intro, component: textPhoto, label: Intro section }
+          - { name: services, component: heading, label: Services section, description: "Shows your services marked Featured on Home (Collections → Services)." }
+          - { name: offers, component: heading, label: Offers section, description: "Shows your offers marked Featured on Home (Collections → Offers). It hides itself when there are none." }
+          - { name: reasons, component: reasons, label: Why choose us section }
+          - { name: callBand, component: callBand, label: Call-us band }
+          - { name: reviews, component: heading, label: Reviews section, description: "Shows your testimonials marked Featured (Collections → Testimonials)." }
+          - { name: proof, component: heading, label: Certifications and brands section, description: "Shows the certifications and brands in Settings → Business info → Trust badges." }
+          - { name: projects, component: heading, label: Recent projects section, description: "Shows your 6 most recent projects (Collections → Projects)." }
+          - { name: areas, component: heading, label: Areas we serve section, description: "Lists your service areas, grouped by region (Collections → Service areas)." }
+          - { name: faq, component: faq, label: Questions and answers section }
+          - { name: closing, component: closing, label: Closing invitation (band at the bottom) }
+          - { name: seo, component: seo }
+          - { name: layout, label: "Advanced: section order", type: select, list: true, description: "Drag to change the order of the sections. Sections left out keep their usual place at the end.", options: { values: [ intro, services, offers, reasons, callBand, reviews, proof, projects, areas, faq, closing ] }, hidden: true } # layout-control
+          - { name: extraSections, component: sections, hidden: true } # layout-control
       - name: aboutPage
         label: About page
         type: file
@@ -492,34 +328,34 @@ content:
           - { name: hero, component: banner }
           - { name: story, component: textPhoto, label: Our story section }
           - { name: reasons, component: reasons, label: What we stand for section }
-          - { name: team, component: heading, label: Our team section, description: "Shows the people in Team (in the menu)." }
+          - { name: team, component: heading, label: Our team section, description: "Shows the people in Collections → Team." }
           - { name: reviews, component: heading, label: Reviews section }
           - { name: closing, component: closing }
           - { name: seo, component: seo }
-          - { name: layout, label: "Advanced: section order", type: select, list: true, options: { values: [story, reasons, team, reviews, closing] }, hidden: true }  # layout-control
-          - { name: extraSections, component: sections, hidden: true }  # layout-control
+          - { name: layout, label: "Advanced: section order", type: select, list: true, options: { values: [ story, reasons, team, reviews, closing ] }, hidden: true } # layout-control
+          - { name: extraSections, component: sections, hidden: true } # layout-control
 
       - name: servicesPage
         label: Services page
         type: file
         path: src/content/pages/services.json
         format: json
-        description: "The /services/ page. To add or edit a service, use Services in the menu."
+        description: "The /services/ page. To add or edit a service, use Collections → Services."
         fields:
           - { name: hero, component: banner }
           - { name: cards, component: heading, label: Service cards section }
           - { name: callBand, component: callBand }
           - { name: closing, component: closing }
           - { name: seo, component: seo }
-          - { name: layout, label: "Advanced: section order", type: select, list: true, options: { values: [cards, callBand, closing] }, hidden: true }  # layout-control
-          - { name: extraSections, component: sections, hidden: true }  # layout-control
+          - { name: layout, label: "Advanced: section order", type: select, list: true, options: { values: [ cards, callBand, closing ] }, hidden: true } # layout-control
+          - { name: extraSections, component: sections, hidden: true } # layout-control
 
       - name: projectsPage
         label: Projects page
         type: file
         path: src/content/pages/projects.json
         format: json
-        description: "The /projects/ gallery page. To add a project, use Projects in the menu."
+        description: "The /projects/ gallery page. To add a project, use Collections → Projects."
         fields:
           - { name: hero, component: banner }
           - { name: emptyMessage, label: Message when there are no projects yet, type: string }
@@ -531,7 +367,7 @@ content:
         type: file
         path: src/content/pages/offers.json
         format: json
-        description: "The /offers/ page. To add an offer, use Offers in the menu. Each offer's own page uses the form below."
+        description: "The /offers/ page. To add an offer, use Collections → Offers. Each offer's own page uses the form below."
         fields:
           - { name: hero, component: banner }
           - { name: emptyMessage, label: Message when there are no offers, type: string }
@@ -573,6 +409,17 @@ content:
           - { name: areas, component: heading, label: Areas we serve section }
           - { name: seo, component: seo }
 
+      - name: blogPage
+        label: Blog page
+        type: file
+        path: src/content/pages/blog.json
+        format: json
+        description: "The banner of the /blog/ page. To write a post, use Collections → Blog posts."
+        fields:
+          - { name: hero, component: banner }
+          - { name: emptyMessage, label: Message when there are no posts yet, type: string }
+          - { name: seo, component: seo }
+
       - name: customPages
         label: Extra pages
         type: collection
@@ -582,7 +429,7 @@ content:
         description: "Simple extra pages, like Financing or Warranty. Each one is at the address you set. Add a link to it in Settings → Look, menu & footer."
         view:
           primary: title
-          fields: [title, slug, hidden]
+          fields: [ title, slug, hidden ]
         fields:
           - { name: title, label: Page name, type: string, required: true }
           - { name: slug, label: Page address, type: string, required: true, pattern: { regex: "^[a-z0-9-]+$", message: "Lowercase letters, numbers and dashes only, like financing" }, description: "Like financing for /financing/." }
@@ -592,18 +439,7 @@ content:
           - { name: photo, component: photo }
           - { name: buttons, component: buttons }
           - { name: seo, component: seo }
-          - { name: extraSections, component: sections, hidden: true }  # layout-control
-
-      - name: blogPage
-        label: Blog page
-        type: file
-        path: src/content/pages/blog.json
-        format: json
-        description: "The banner of the /blog/ page. To write a post, use Blog posts in the menu."
-        fields:
-          - { name: hero, component: banner }
-          - { name: emptyMessage, label: Message when there are no posts yet, type: string }
-          - { name: seo, component: seo }
+          - { name: extraSections, component: sections, hidden: true } # layout-control
 
       - name: privacyPage
         label: Privacy page
@@ -629,199 +465,367 @@ content:
               - { name: title, label: Heading, type: string, required: true }
               - { name: body, label: Text, type: text, description: Leave a blank line between paragraphs. }
           - { name: seo, component: seo }
+  - name: collections
+    label: Collections
+    type: group
+    items:
+      
+      # -------------------------------------------------------------------------------------------
+      # SERVICES — each one becomes a page at /services/<name>/
+      # -------------------------------------------------------------------------------------------
+      - name: services
+        label: Services
+        type: collection
+        path: src/content/services
+        format: json
+        filename: "{fields.title}.json"
+        description: "Each service gets its own page, plus a card on the Services page (and on Home when Featured is on)."
+        view:
+          primary: title
+          fields: [ title, featured, order, hidden ]
+          sort: [ order, title ]
+          default: { sort: order, order: asc }
+        fields:
+          - { name: title, label: Service name, type: string, required: true }
+          - { name: summary, label: Short description, type: text, required: true, description: "One or two sentences for the service card and the top of its page." }
+          - { name: price, label: "Price (optional)", type: string, description: "Like From $199 or Free estimates. Leave empty to show no price." }
+          - { name: cardPhoto, component: photo, label: Card photo }
+          - { name: bannerPhoto, component: photo, label: Banner photo, description: "Top of the service page. Leave empty to use the card photo." }
+          - { name: featured, label: Featured on Home, type: boolean, default: false }
+          - { name: order, label: Sort order, type: number, description: Lowest first. }
+          - { name: hidden, label: Hide this service, type: boolean, default: false }
+          - { name: details, component: textPhoto, label: About this service section }
+          - name: included
+            label: What's included section
+            type: object
+            fields:
+              - { name: show, component: show }
+              - { name: title, label: Heading, type: string }
+              - { name: items, label: "Items (one per line)", type: string, list: true }
+          - { name: offers, component: heading, label: Offers section, description: "Shows offers linked to this service (Collections → Offers). It hides itself when there are none." }
+          - { name: projects, component: heading, label: Projects section, description: "Shows projects linked to this service (Collections → Projects)." }
+          - { name: reviews, component: heading, label: Reviews section, description: "Shows testimonials linked to this service (Collections → Testimonials)." }
+          - { name: faq, component: faq, label: Questions and answers section }
+          - name: quote
+            label: Quote request section
+            type: object
+            fields:
+              - { name: show, component: show }
+              - { name: title, label: Heading, type: string }
+              - { name: body, label: Text, type: text }
+              - { name: form, component: form, description: "Leave empty to show your quote button and phone number instead." }
+          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the name, like /services/roof-repair/." }
+          - { name: seo, component: seo }
+          - { name: layout, label: "Advanced: section order", type: select, list: true, options: { values: [ details, included, offers, projects, reviews, faq, quote ] }, hidden: true } # layout-control
+          - { name: extraSections, component: sections, hidden: true } # layout-control
 
-  # -------------------------------------------------------------------------------------------
-  # TEAM and BLOG
-  # -------------------------------------------------------------------------------------------
-  - name: team
-    label: Team
-    type: collection
-    path: src/content/team
-    format: json
-    filename: "{fields.name}.json"
-    description: "The people shown on the About page."
-    view:
-      primary: name
-      fields: [name, role, order, hidden]
-      sort: [order, name]
-      default: { sort: order, order: asc }
-    fields:
-      - { name: name, label: Name, type: string, required: true }
-      - { name: role, label: Role, type: string, description: "Like Owner or Lead installer" }
-      - { name: photo, component: photo, description: "Optional. A square head-and-shoulders photo works best." }
-      - { name: bio, label: Short bio, type: text }
-      - { name: order, label: Sort order, type: number }
-      - { name: hidden, label: Hide this person, type: boolean, default: false }
+      # -------------------------------------------------------------------------------------------
+      # OFFERS — promotions; each one gets a page at /offers/<name>/ and they're all listed at /offers/
+      # -------------------------------------------------------------------------------------------
+      - name: offers
+        label: Offers
+        type: collection
+        path: src/content/offers
+        format: json
+        filename: "{fields.title}.json"
+        description: "Specials and promotions. Featured ones appear on the Home page; linked ones on their service's page. An offer with an end date disappears by itself the day after it ends."
+        view:
+          primary: title
+          fields: [ title, ends, featured, hidden ]
+          sort: [ order, title ]
+          default: { sort: order, order: asc }
+        fields:
+          - { name: title, label: Offer, type: string, required: true, description: "Like $500 off a full roof replacement" }
+          - { name: badge, label: "Badge (optional)", type: string, description: "A few words on the card, like Save $500 or 0% financing" }
+          - { name: summary, label: Short description, type: text, required: true, description: "One or two sentences for the offer card." }
+          - { name: photo, component: photo }
+          - { name: details, label: "More details (optional)", type: text, description: "Shown on the offer's own page. Leave a blank line between paragraphs." }
+          - { name: finePrint, label: "Fine print (optional)", type: text, description: "Like Cannot be combined with other offers. Not valid on previous jobs." }
+          - { name: ends, label: "Ends on (optional)", type: string, description: "Like 2027-04-30. Leave empty for an offer that doesn't end.", pattern: { regex: '^$|^\d{4}-\d{2}-\d{2}$', message: "Write the date like 2027-04-30" } }
+          - { name: buttonLabel, label: Button text, type: string, default: Claim this offer }
+          - { name: buttonUrl, label: "Button link (optional)", type: string, description: "Leave empty to go to the offer's page, which has your quote form." }
+          - { name: services, label: "Show on these services (optional)", type: reference, list: true, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" } }
+          - { name: featured, label: Featured on Home, type: boolean, default: false }
+          - { name: order, label: Sort order, type: number }
+          - { name: hidden, label: Hide this offer, type: boolean, default: false }
+          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the offer's name." }
 
-  - name: posts
-    label: Blog posts
-    type: collection
-    path: src/content/posts
-    format: yaml-frontmatter
-    filename: "{year}-{month}-{day}-{fields.title}.md"
-    view:
-      primary: title
-      fields: [title, date, draft]
-      sort: [date, title]
-      default: { sort: date, order: desc }
-    fields:
-      - { name: title, label: Post title, type: string, required: true }
-      - { name: date, label: Publish date, type: date, required: true, options: { format: yyyy-MM-dd }, description: Posts are listed newest first. }
-      - { name: draft, label: Draft (not published), type: boolean, default: false, description: "Turn on to save your work without publishing it. Turn off and save to publish." }
-      - { name: summary, label: Summary, type: text, description: "One or two sentences shown on the blog list and in Google results." }
-      - { name: cover, component: photo, label: Cover photo }
-      - { name: coverAlt, label: Cover photo description, type: string, description: "Describe the photo for people using screen readers, like \"New shingle roof on a two-story house\"." }
-      - { name: author, label: Author, type: string, description: Leave empty to show the business name. }
-      - name: body
-        label: Post
-        type: rich-text
-        options:
-          format: markdown
-          media: blogImages
-          rename: safe
-      - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the title, like /blog/spring-roof-checklist/." }
-      - { name: seoDescription, label: Google description, type: text, description: Optional. Overrides the summary in search results. }
+      # -------------------------------------------------------------------------------------------
+      # PROJECTS — the photo gallery
+      # -------------------------------------------------------------------------------------------
+      - name: projects
+        label: Projects
+        type: collection
+        path: src/content/projects
+        format: json
+        filename: "{fields.title}.json"
+        description: "Jobs you're proud of. They fill the Projects page, the Home page and the service they belong to."
+        view:
+          primary: title
+          fields: [ title, date, hidden ]
+          sort: [ date, title ]
+          default: { sort: date, order: desc }
+        fields:
+          - { name: title, label: Project name, type: string, required: true, description: "Like Full roof replacement on Elm Street" }
+          - { name: date, label: Finished on, type: date, required: true, options: { format: yyyy-MM-dd }, description: "Newest projects are shown first." }
+          - { name: photos, component: photo, label: "Photos (the first one is the cover)", list: true }
+          - { name: summary, label: Short description, type: text }
+          - { name: service, label: Service, type: reference, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the project on that service's page." }
+          - { name: area, label: Service area, type: reference, options: { collection: areas, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional." }
+          - { name: hidden, label: Hide this project, type: boolean, default: false }
 
-  # -------------------------------------------------------------------------------------------
-  # FORMS — sent by Formspree (formspree.io), which emails each answer to the business.
-  # -------------------------------------------------------------------------------------------
-  - name: forms
-    label: Forms
-    type: collection
-    path: src/content/forms
-    format: json
-    filename: "{fields.title}.json"
-    description: "Each form is sent by Formspree to the email address in your Formspree account. In Fields, click Add an item and pick a field type, drag fields into order, or delete them. To show a form, pick it in a Form field: the Home page banner, the Contact page, or a service's Quote request section."
-    view:
-      primary: title
-      fields: [title, formId]
-      sort: [title]
-    fields:
-      - { name: title, label: Form name, type: string, required: true, description: "For you; it's also in the subject of the emails you receive." }
-      - { name: formId, label: Formspree form ID, type: string, pattern: { regex: '^([A-Za-z0-9]{4,20})?$', message: "Just the ID: the letters and numbers at the end of the Formspree form endpoint, like abcd1234" }, description: "Formspree → your form → Integration → Form endpoint ends in /f/ and the form ID, like abcd1234. Paste only the ID. Leave empty to hide the form." }
-      - name: fields
-        label: Fields
-        type: block
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{fields.label}"
-        blockKey: type
-        blocks:
-          - name: heading
-            label: Section heading
-            fields:
-              - { name: label, label: Heading, type: string, description: "Starts a new section of the form, like Your home." }
-              - { name: text, label: Text under the heading, type: text, description: Optional. }
-          - name: text
-            label: Short answer
-            fields:
-              - { name: label, component: formLabel }
-              - { name: placeholder, component: formPlaceholder }
-              - { name: help, component: formHelp }
-              - { name: required, component: formRequired }
-              - { name: width, component: formWidth }
-          - name: email
-            label: Email address
-            fields:
-              - { name: label, component: formLabel }
-              - { name: placeholder, component: formPlaceholder }
-              - { name: help, component: formHelp }
-              - { name: required, component: formRequired }
-              - { name: width, component: formWidth }
-          - name: phone
-            label: Phone number
-            fields:
-              - { name: label, component: formLabel }
-              - { name: placeholder, component: formPlaceholder }
-              - { name: help, component: formHelp }
-              - { name: required, component: formRequired }
-              - { name: width, component: formWidth }
-          - name: number
-            label: Number
-            fields:
-              - { name: label, component: formLabel }
-              - { name: placeholder, component: formPlaceholder }
-              - { name: min, label: Lowest allowed, type: number }
-              - { name: max, label: Highest allowed, type: number }
-              - { name: help, component: formHelp }
-              - { name: required, component: formRequired }
-              - { name: width, component: formWidth }
-          - name: date
-            label: Date
-            fields:
-              - { name: label, component: formLabel }
-              - { name: help, component: formHelp }
-              - { name: required, component: formRequired }
-              - { name: width, component: formWidth }
-          - name: paragraph
-            label: Long answer
-            fields:
-              - { name: label, component: formLabel }
-              - { name: placeholder, component: formPlaceholder }
-              - { name: help, component: formHelp }
-              - { name: required, component: formRequired }
-          - name: dropdown
-            label: Dropdown (pick one)
-            fields:
-              - { name: label, component: formLabel }
-              - { name: options, component: formOptions }
-              - { name: prompt, label: Text before a choice is made, type: string, description: "Optional, like Choose a service…" }
-              - { name: help, component: formHelp }
-              - { name: required, component: formRequired }
-              - { name: width, component: formWidth }
-          - name: choice
-            label: Choose one (round buttons)
-            fields:
-              - { name: label, component: formLabel }
-              - { name: options, component: formOptions }
-              - { name: help, component: formHelp }
-              - { name: required, component: formRequired }
-          - name: checkboxes
-            label: Choose any (checkboxes)
-            fields:
-              - { name: label, component: formLabel }
-              - { name: options, component: formOptions }
-              - { name: help, component: formHelp }
-              - { name: required, component: formRequired, description: "On: at least one box must be ticked." }
+      # -------------------------------------------------------------------------------------------
+      # TESTIMONIALS
+      # -------------------------------------------------------------------------------------------
+      - name: testimonials
+        label: Testimonials
+        type: collection
+        path: src/content/testimonials
+        format: json
+        filename: "{fields.name}.json"
+        description: "What customers say. Featured ones appear on the Home page; linked ones on their service's page."
+        view:
+          primary: name
+          fields: [ name, rating, featured, hidden ]
+          sort: [ order, name ]
+          default: { sort: order, order: asc }
+        fields:
+          - { name: quote, label: What they said, type: text, required: true }
+          - { name: name, label: Customer name, type: string, required: true, description: "Ask first. First name and last initial is common, like Dana R." }
+          - { name: detail, label: "Detail (optional)", type: string, description: "Like Homeowner, Lakeside" }
           - name: rating
-            label: Rating scale
-            fields:
-              - { name: label, component: formLabel }
-              - { name: from, label: Lowest number, type: number, default: 1 }
-              - { name: to, label: Highest number, type: number, default: 5 }
-              - { name: lowLabel, label: Words under the lowest number, type: string }
-              - { name: highLabel, label: Words under the highest number, type: string }
-              - { name: help, component: formHelp }
-              - { name: required, component: formRequired }
-          - name: agree
-            label: Checkbox to agree
-            fields:
-              - { name: label, label: What they agree to, type: string, description: "Like I agree to be contacted about my quote." }
-              - { name: required, component: formRequired }
-          - name: file
-            label: File upload
-            fields:
-              - { name: label, component: formLabel }
-              - name: accept
-                label: Allowed files
-                type: select
-                default: images
-                options:
-                  values:
-                    - { name: images, label: Photos only }
-                    - { name: pdf, label: PDF only }
-                    - { name: images-pdf, label: Photos and PDFs }
-                    - { name: documents, label: Documents (PDF, Word, text) }
-                    - { name: any, label: Any file }
-              - { name: multiple, label: Allow several files, type: boolean, default: false }
-              - { name: help, component: formHelp }
-              - { name: required, component: formRequired }
-      - { name: subject, label: "Advanced: email subject", type: string, description: "Optional. Leave empty for: Business name website: Form name (where it was sent from)." }
-      - { name: buttonLabel, label: Send button text, type: string, default: Send }
-      - { name: successTitle, label: Thank-you heading, type: string }
-      - { name: successMessage, label: Thank-you message, type: text }
-      - { name: errorMessage, label: Message if sending fails, type: string, description: "Your email address is added after it." }
+            label: Star rating
+            type: select
+            default: "5"
+            options:
+              values:
+                - { name: "5", label: 5 stars }
+                - { name: "4", label: 4 stars }
+                - { name: "3", label: 3 stars }
+                - { name: none, label: No stars }
+          - { name: service, label: Service, type: reference, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the review on that service's page." }
+          - { name: featured, label: Featured on Home, type: boolean, default: false }
+          - { name: order, label: Sort order, type: number }
+          - { name: hidden, label: Hide this testimonial, type: boolean, default: false }
+
+      # -------------------------------------------------------------------------------------------
+      # SERVICE AREAS — each one gets a page at /areas/<town>/
+      # -------------------------------------------------------------------------------------------
+      - name: areas
+        label: Service areas
+        type: collection
+        path: src/content/areas
+        format: json
+        filename: "{fields.title}.json"
+        description: "The towns or neighborhoods you serve. Each one gets its own page, which helps people find you on Google."
+        view:
+          primary: title
+          fields: [ title, region, hidden ]
+          sort: [ region, title ]
+          default: { sort: title, order: asc }
+        fields:
+          - { name: title, label: Town or area, type: string, required: true }
+          - { name: headline, label: "Page heading (optional)", type: string, description: "Like Roofing and gutters in Cedar Ridge. Leave empty for: Your business name in Cedar Ridge." }
+          - { name: region, label: "Region (optional)", type: string, description: "Like North County. Areas are grouped by region on the site." }
+          - { name: intro, label: Intro text, type: text, description: "A sentence or two about working in this area." }
+          - { name: body, label: More about this area (optional), type: text, description: Leave a blank line between paragraphs. }
+          - { name: services, label: "Services offered here (leave empty for all)", type: reference, list: true, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" } }
+          - { name: hidden, label: Hide this area, type: boolean, default: false }
+          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the name, like /areas/lakeside/." }
+          - { name: seo, component: seo }
+
+      # -------------------------------------------------------------------------------------------
+      # TEAM and BLOG
+      # -------------------------------------------------------------------------------------------
+      - name: team
+        label: Team
+        type: collection
+        path: src/content/team
+        format: json
+        filename: "{fields.name}.json"
+        description: "The people shown on the About page."
+        view:
+          primary: name
+          fields: [ name, role, order, hidden ]
+          sort: [ order, name ]
+          default: { sort: order, order: asc }
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: role, label: Role, type: string, description: "Like Owner or Lead installer" }
+          - { name: photo, component: photo, description: "Optional. A square head-and-shoulders photo works best." }
+          - { name: bio, label: Short bio, type: text }
+          - { name: order, label: Sort order, type: number }
+          - { name: hidden, label: Hide this person, type: boolean, default: false }
+
+      - name: posts
+        label: Blog posts
+        type: collection
+        path: src/content/posts
+        format: yaml-frontmatter
+        filename: "{year}-{month}-{day}-{fields.title}.md"
+        view:
+          primary: title
+          fields: [ title, date, draft ]
+          sort: [ date, title ]
+          default: { sort: date, order: desc }
+        fields:
+          - { name: title, label: Post title, type: string, required: true }
+          - { name: date, label: Publish date, type: date, required: true, options: { format: yyyy-MM-dd }, description: Posts are listed newest first. }
+          - { name: draft, label: Draft (not published), type: boolean, default: false, description: "Turn on to save your work without publishing it. Turn off and save to publish." }
+          - { name: summary, label: Summary, type: text, description: "One or two sentences shown on the blog list and in Google results." }
+          - { name: cover, component: photo, label: Cover photo }
+          - { name: coverAlt, label: Cover photo description, type: string, description: "Describe the photo for people using screen readers, like \"New shingle roof on a two-story house\"." }
+          - { name: author, label: Author, type: string, description: Leave empty to show the business name. }
+          - name: body
+            label: Post
+            type: rich-text
+            options:
+              format: markdown
+              media: blogImages
+              rename: safe
+          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the title, like /blog/spring-roof-checklist/." }
+          - { name: seoDescription, label: Google description, type: text, description: Optional. Overrides the summary in search results. }
+
+      # -------------------------------------------------------------------------------------------
+      # FORMS — sent by Formspree (formspree.io), which emails each answer to the business.
+      # -------------------------------------------------------------------------------------------
+      - name: forms
+        label: Forms
+        type: collection
+        path: src/content/forms
+        format: json
+        filename: "{fields.title}.json"
+        description: "Each form is sent by Formspree to the email address in your Formspree account. In Fields, click Add an item and pick a field type, drag fields into order, or delete them. To show a form, pick it in a Form field: the Home page banner, the Contact page, or a service's Quote request section."
+        view:
+          primary: title
+          fields: [ title, formId ]
+          sort: [ title ]
+        fields:
+          - { name: title, label: Form name, type: string, required: true, description: "For you; it's also in the subject of the emails you receive." }
+          - { name: formId, label: Formspree form ID, type: string, pattern: { regex: '^([A-Za-z0-9]{4,20})?$', message: "Just the ID: the letters and numbers at the end of the Formspree form endpoint, like abcd1234" }, description: "Formspree → your form → Integration → Form endpoint ends in /f/ and the form ID, like abcd1234. Paste only the ID. Leave empty to hide the form." }
+          - name: fields
+            label: Fields
+            type: block
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.label}"
+            blockKey: type
+            blocks:
+              - name: heading
+                label: Section heading
+                fields:
+                  - { name: label, label: Heading, type: string, description: "Starts a new section of the form, like Your home." }
+                  - { name: text, label: Text under the heading, type: text, description: Optional. }
+              - name: text
+                label: Short answer
+                fields:
+                  - { name: label, component: formLabel }
+                  - { name: placeholder, component: formPlaceholder }
+                  - { name: help, component: formHelp }
+                  - { name: required, component: formRequired }
+                  - { name: width, component: formWidth }
+              - name: email
+                label: Email address
+                fields:
+                  - { name: label, component: formLabel }
+                  - { name: placeholder, component: formPlaceholder }
+                  - { name: help, component: formHelp }
+                  - { name: required, component: formRequired }
+                  - { name: width, component: formWidth }
+              - name: phone
+                label: Phone number
+                fields:
+                  - { name: label, component: formLabel }
+                  - { name: placeholder, component: formPlaceholder }
+                  - { name: help, component: formHelp }
+                  - { name: required, component: formRequired }
+                  - { name: width, component: formWidth }
+              - name: number
+                label: Number
+                fields:
+                  - { name: label, component: formLabel }
+                  - { name: placeholder, component: formPlaceholder }
+                  - { name: min, label: Lowest allowed, type: number }
+                  - { name: max, label: Highest allowed, type: number }
+                  - { name: help, component: formHelp }
+                  - { name: required, component: formRequired }
+                  - { name: width, component: formWidth }
+              - name: date
+                label: Date
+                fields:
+                  - { name: label, component: formLabel }
+                  - { name: help, component: formHelp }
+                  - { name: required, component: formRequired }
+                  - { name: width, component: formWidth }
+              - name: paragraph
+                label: Long answer
+                fields:
+                  - { name: label, component: formLabel }
+                  - { name: placeholder, component: formPlaceholder }
+                  - { name: help, component: formHelp }
+                  - { name: required, component: formRequired }
+              - name: dropdown
+                label: Dropdown (pick one)
+                fields:
+                  - { name: label, component: formLabel }
+                  - { name: options, component: formOptions }
+                  - { name: prompt, label: Text before a choice is made, type: string, description: "Optional, like Choose a service…" }
+                  - { name: help, component: formHelp }
+                  - { name: required, component: formRequired }
+                  - { name: width, component: formWidth }
+              - name: choice
+                label: Choose one (round buttons)
+                fields:
+                  - { name: label, component: formLabel }
+                  - { name: options, component: formOptions }
+                  - { name: help, component: formHelp }
+                  - { name: required, component: formRequired }
+              - name: checkboxes
+                label: Choose any (checkboxes)
+                fields:
+                  - { name: label, component: formLabel }
+                  - { name: options, component: formOptions }
+                  - { name: help, component: formHelp }
+                  - { name: required, component: formRequired, description: "On: at least one box must be ticked." }
+              - name: rating
+                label: Rating scale
+                fields:
+                  - { name: label, component: formLabel }
+                  - { name: from, label: Lowest number, type: number, default: 1 }
+                  - { name: to, label: Highest number, type: number, default: 5 }
+                  - { name: lowLabel, label: Words under the lowest number, type: string }
+                  - { name: highLabel, label: Words under the highest number, type: string }
+                  - { name: help, component: formHelp }
+                  - { name: required, component: formRequired }
+              - name: agree
+                label: Checkbox to agree
+                fields:
+                  - { name: label, label: What they agree to, type: string, description: "Like I agree to be contacted about my quote." }
+                  - { name: required, component: formRequired }
+              - name: file
+                label: File upload
+                fields:
+                  - { name: label, component: formLabel }
+                  - name: accept
+                    label: Allowed files
+                    type: select
+                    default: images
+                    options:
+                      values:
+                        - { name: images, label: Photos only }
+                        - { name: pdf, label: PDF only }
+                        - { name: images-pdf, label: Photos and PDFs }
+                        - { name: documents, label: Documents (PDF, Word, text) }
+                        - { name: any, label: Any file }
+                  - { name: multiple, label: Allow several files, type: boolean, default: false }
+                  - { name: help, component: formHelp }
+                  - { name: required, component: formRequired }
+          - { name: subject, label: "Advanced: email subject", type: string, description: "Optional. Leave empty for: Business name website: Form name (where it was sent from)." }
+          - { name: buttonLabel, label: Send button text, type: string, default: Send }
+          - { name: successTitle, label: Thank-you heading, type: string }
+          - { name: successMessage, label: Thank-you message, type: text }
+          - { name: errorMessage, label: Message if sending fails, type: string, description: "Your email address is added after it." }
 
   # -------------------------------------------------------------------------------------------
   # SETTINGS
@@ -939,7 +943,7 @@ content:
                 label: Day
                 type: select
                 required: true
-                options: { values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] }
+                options: { values: [ Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday ] }
               - { name: opens, label: Opens, type: string, required: true, description: "Like 7:00 AM", pattern: { regex: '^\d{1,2}(:\d{2})?\s?([AaPp][Mm])$', message: "Write it like 7:00 AM or 5 PM" } }
               - { name: closes, label: Closes, type: string, required: true, description: "Like 6:00 PM", pattern: { regex: '^\d{1,2}(:\d{2})?\s?([AaPp][Mm])$', message: "Write it like 7:00 AM or 5 PM" } }
           - { name: byAppointment, label: Also by appointment, type: boolean, default: false }
