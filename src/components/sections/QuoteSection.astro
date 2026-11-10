@@ -22,12 +22,12 @@ const hasForm = Boolean(findForm(form)?.formId);
     )}
     <div class="panel panel--dark">
       <h2 class:list={['display', hasForm ? 'display--s' : 'display--m']}>{hasForm ? detailsTitle : title}</h2>
-      {!hasForm && body && <p class="lead" style="margin: 12px 0 0">{body}</p>}
+      {!hasForm && body && <p class="lead lead--after-heading">{body}</p>}
       <ul class="detail-list">
         {site.phoneLink && <li class="detail"><Icon name="phone" /><div><small>Call or text</small><a href={site.phoneLink}>{site.phone}</a></div></li>}
         {site.email && <li class="detail"><Icon name="mail" /><div><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></div></li>}
         {site.serviceArea && <li class="detail"><Icon name="pin" /><div><small>Where we work</small><span>{site.serviceArea}</span></div></li>}
-        <li class="detail"><Icon name="clock" /><div style="flex: 1"><small>Hours</small><HoursTable /></div></li>
+        <li class="detail"><Icon name="clock" /><div class="detail__grow"><small>Hours</small><HoursTable /></div></li>
       </ul>
       {!hasForm && <Buttons row fallback />}
     </div>

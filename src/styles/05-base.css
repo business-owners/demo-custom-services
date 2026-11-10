@@ -12,3 +12,10 @@ a:hover { color: var(--accent-fg-hover); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-athlete-element="section"] { padding-inline: var(--gutter); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Small layout helpers (inline style="…" attributes are blocked by the live site's security policy) */
+.site-footer__links--after-areas { margin-top: 28px; }
+.btn--full-row { grid-column: 1 / -1; }
+.lead--after-heading { margin: 12px 0 0; }
+.detail__grow { flex: 1; }
+.split__second { order: 2; }

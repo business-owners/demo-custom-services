@@ -33,7 +33,7 @@ const words = site.name.trim().split(/\s+/);
             <h2 class="site-footer__title">Areas we serve</h2>
             <ul class="site-footer__links">{areas.slice(0, 8).map((x) => <li><a href={x.url}>{x.title}</a></li>)}{areas.length > 8 && <li><a href="/areas/">All areas →</a></li>}</ul>
           </Fragment>}
-          {site.footerLinks.length > 0 && <ul class="site-footer__links" style={areas.length ? 'margin-top: 28px' : undefined}>{site.footerLinks.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>}
+          {site.footerLinks.length > 0 && <ul class:list={['site-footer__links', { 'site-footer__links--after-areas': areas.length }]}>{site.footerLinks.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>}
         </nav>
       )}
       <div class="site-footer__contact">
@@ -51,6 +51,6 @@ const words = site.name.trim().split(/\s+/);
   </div>
   <div class="mobile-bar">
     {site.phoneLink && <a class="btn btn--outline" href={site.phoneLink}><Icon name="phone" /> Call</a>}
-    <a class="btn btn--primary" href={site.quote.url} style={site.phoneLink ? undefined : 'grid-column: 1 / -1'}>{site.quote.label}</a>
+    <a class:list={['btn btn--primary', { 'btn--full-row': !site.phoneLink }]} href={site.quote.url}>{site.quote.label}</a>
   </div>
 </footer>
