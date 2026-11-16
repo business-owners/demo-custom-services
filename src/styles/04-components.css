@@ -110,8 +110,9 @@
   & .icon { width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: rgb(var(--accent-rgb) / 0.15); color: var(--accent-on-dark); }
   & small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-on-dark); }
   & strong { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: 0.03em; white-space: nowrap; }
-  @media (width < 1440px) { .site-header:has(.emergency) & > span { display: none; } }
-  @media (width < 1240px) { & > span { display: none; } }
+  /* Narrower: only the icon shows, but the words stay for screen readers (hidden like .visually-hidden) */
+  @media (width < 1440px) { .site-header:has(.emergency) & > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+  @media (width < 1240px) { & > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
   @media (width < 700px) { display: none; }
 }
 .site-header__cta { @media (width < 560px) { display: none; } }

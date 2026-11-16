@@ -20,8 +20,9 @@ const words = site.name.trim().split(/\s+/);
 )}
 <header class="site-header" data-athlete-element="section">
   <div class="site-header__inner" data-athlete-element="container">
-    <a class="site-header__logo" href="/" aria-label={`${site.fullName} home`}>{logo
-      ? <Image src={logo} alt="" height={52} densities={[1, 2]} loading="eager" />
+    {/* The link's name is what it shows (the logo's alt text, or the wordmark), so voice control users can say it */}
+    <a class="site-header__logo" href="/">{logo
+      ? <Image src={logo} alt={site.fullName} height={52} densities={[1, 2]} loading="eager" />
       : <span class="site-header__wordmark">{words.length > 1 ? <Fragment>{words.slice(0, -1).join(' ')} <span>{words.at(-1)}</span></Fragment> : site.name}</span>}</a>
     <nav class="site-nav" aria-label="Main" id="site-nav">
       {site.nav.map((item) => {
