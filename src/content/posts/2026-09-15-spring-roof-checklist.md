@@ -6,7 +6,7 @@ summary: Five things to look at after a long winter, and when to call a roofer.
 cover: "/src/assets/images/blog-3.jpg"
 coverAlt: "Blue two-story house with black shutters"
 author: ""
-slug: ""
+slug: your-spring-roof-checklist
 seoDescription: ""
 ---
 Winter is hard on roofs. Ice, wind and freeze-thaw cycles loosen shingles and open small gaps that turn into leaks by summer.

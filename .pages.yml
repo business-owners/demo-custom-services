@@ -41,12 +41,67 @@ media:
 # Reusable field groups
 # ---------------------------------------------------------------------------------------------
 components:
+  # BEGIN site-platform components: written by `npx site-platform sync`. Don't edit between these lines.
+  seo:
+    label: Google and social sharing
+    type: object
+    fields:
+      - { name: title, label: Page title, type: string, options: { maxlength: 50 }, description: "Shown in Google and the browser tab, before your name. Up to 50 characters. Leave empty for the default." }
+      - { name: description, label: Google description, type: text, required: true, options: { minlength: 70, maxlength: 160 }, description: "One or two sentences about this page, 70 to 160 characters, shown under the title in Google. Each page needs its own." }
   photo:
-    type: image
     label: Photo
-    description: Optional. Without a photo the live site shows a plain branded background. Large photos are resized automatically.
-    options:
-      media: images
+    type: image
+    description: "JPG, PNG or WebP. The site resizes it, so upload the best quality you have."
+  photoAlt:
+    label: Photo description
+    type: string
+    description: "What the photo shows, for visitors who use screen readers and for Google, like \"A team member greeting a visitor at the front desk\". Fill it in whenever there's a photo."
+  link:
+    label: Link
+    type: string
+    pattern: { regex: '^((/|https://|mailto:|tel:|sms:|#)\S*)?$', message: "A page on this site starting with /, like /contact/, or a full address starting with https://" }
+    description: "A page on this site like /contact/, or a full address like https://…"
+  webAddress:
+    label: Web address
+    type: string
+    pattern: { regex: '^(https://\S+)?$', message: "The full address, starting with https://" }
+    description: "The full address, starting with https://"
+  email:
+    label: Email
+    type: string
+    pattern: { regex: '^([^@\s]+@[^@\s]+\.[^@\s]+)?$', message: "An email address, like hello@yoursite.com" }
+  address:
+    label: Address
+    type: object
+    description: "Leave it empty if visitors don't come to you."
+    fields:
+      - { name: street, label: Street, type: string }
+      - { name: city, label: City, type: string }
+      - { name: region, label: State, type: string, description: "Like IL" }
+      - { name: postalCode, label: ZIP code, type: string }
+      - { name: country, label: Country, type: string, description: "Leave empty for the United States. Otherwise a two-letter code, like CA." }
+  hours:
+    label: Hours
+    type: object
+    list: true
+    description: "One line for each set of days with the same hours."
+    fields:
+      - { name: days, label: Days, type: select, options: { multiple: true, values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] } }
+      - { name: opens, label: Opens, type: string, pattern: { regex: '^(([01]?\d|2[0-3]):[0-5]\d)?$', message: "A 24-hour time, like 07:00 or 18:30" }, description: "24-hour time, like 07:00" }
+      - { name: closes, label: Closes, type: string, pattern: { regex: '^(([01]?\d|2[0-3]):[0-5]\d)?$', message: "A 24-hour time, like 07:00 or 18:30" }, description: "24-hour time, like 18:00" }
+  social:
+    label: Social profiles
+    type: object
+    list: true
+    fields:
+      - { name: label, label: Name, type: string, required: true, description: "Like Facebook" }
+      - { name: url, label: Address, type: string, required: true, pattern: { regex: '^https://\S+$', message: "The full address, starting with https://" }, description: "The full address, starting with https://" }
+  timeZone:
+    label: Time zone
+    type: select
+    options: { values: [America/New_York, America/Chicago, America/Denver, America/Phoenix, America/Los_Angeles, America/Anchorage, Pacific/Honolulu] }
+    description: "Where you are, so dated announcements and offers start and end on your day."
+  # END site-platform components
   buttons:
     type: object
     label: Buttons (optional)
@@ -57,8 +112,8 @@ components:
     fields:
       - { name: label, label: Button text, type: string, required: true }
       - name: url
+        component: link
         label: Button link
-        type: string
         required: true
         description: "A page on this site, like /contact/, a full web address starting with https://, or tel:{phone} to call your number from Business info. In the button text, {phone} shows that number."
       - name: style
@@ -69,12 +124,14 @@ components:
           values:
             - { name: primary, label: "Filled, accent color (most important button)" }
             - { name: outline, label: "Outline (second button)" }
-  seo:
+  # Google fields for pages a client adds (services, areas, Extra pages): the same limits as the platform's `seo`, but
+  # optional, because a new page falls back to its own name and summary
+  seoOptional:
     type: object
     label: How this page appears in Google (optional)
     fields:
-      - { name: title, label: Page title in Google, type: string, description: "Shown in the browser tab and in Google. Keep it short; your business name is added automatically.", options: { maxlength: 60 } }
-      - { name: description, label: Description in Google, type: text, description: "One or two sentences shown under the title in Google results (120–160 characters).", options: { maxlength: 200 } }
+      - { name: title, label: Page title in Google, type: string, options: { maxlength: 50 }, description: "Shown in the browser tab and in Google, before your business name. Up to 50 characters. Leave empty to use the page's name." }
+      - { name: description, label: Description in Google, type: text, options: { maxlength: 160 }, description: "One or two sentences shown under the title in Google, 70 to 160 characters. Leave empty to use the page's summary." }
   banner:
     type: object
     label: Top of the page (banner)
@@ -104,6 +161,7 @@ components:
       - { name: title, label: Heading, type: string }
       - { name: body, label: Text, type: text, description: Leave a blank line between paragraphs. }
       - { name: photo, component: photo }
+      - { name: photoAlt, component: photoAlt }
       - { name: buttons, component: buttons }
   heading:
     type: object
@@ -184,6 +242,7 @@ components:
           - { name: title, label: Heading, type: string }
           - { name: body, label: Text, type: text, description: Leave a blank line between paragraphs. }
           - { name: photo, component: photo }
+          - { name: photoAlt, component: photoAlt }
           - { name: buttons, component: buttons }
       - name: reasons
         label: Numbered cards
@@ -459,8 +518,9 @@ content:
           - { name: hero, component: banner }
           - { name: body, label: Text, type: text, description: Leave a blank line between paragraphs. }
           - { name: photo, component: photo }
+          - { name: photoAlt, component: photoAlt }
           - { name: buttons, component: buttons }
-          - { name: seo, component: seo }
+          - { name: seo, component: seoOptional }
           - { name: extraSections, component: sections, hidden: true } # layout-control
 
       - name: privacyPage
@@ -536,8 +596,8 @@ content:
               - { name: title, label: Heading, type: string }
               - { name: body, label: Text, type: text }
               - { name: form, component: form, description: "Leave empty to use your main form (Settings → Business info → Main form)." }
-          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the name, like /services/your-service/." }
-          - { name: seo, component: seo }
+          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty and the page keeps the address it was given when you added it, like /services/your-service/, even if you change its name later. Changing this moves the page, so ask BusinessOwners.com first: they make sure the old address keeps working." }
+          - { name: seo, component: seoOptional }
           - { name: layout, label: "Advanced: section order", type: select, list: true, options: { values: [ details, included, offers, projects, reviews, faq, quote ] }, hidden: true } # layout-control
           - { name: extraSections, component: sections, hidden: true } # layout-control
 
@@ -565,12 +625,12 @@ content:
           - { name: finePrint, label: "Fine print (optional)", type: text, description: "Like Cannot be combined with other offers. Not valid on previous jobs." }
           - { name: ends, label: "Ends on (optional)", type: string, description: "Like 2027-04-30. Leave empty for an offer that doesn't end.", pattern: { regex: '^$|^\d{4}-\d{2}-\d{2}$', message: "Write the date like 2027-04-30" } }
           - { name: buttonLabel, label: Button text, type: string, default: Claim this offer }
-          - { name: buttonUrl, label: "Button link (optional)", type: string, description: "Leave empty to go to the offer's page, which has your quote form." }
+          - { name: buttonUrl, component: link, label: "Button link (optional)", description: "Leave empty to go to the offer's page, which has your quote form." }
           - { name: services, label: "Show on these services (optional)", type: reference, list: true, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" } }
           - { name: featured, label: Featured on Home, type: boolean, default: false, description: "On: shown on the Home page (the first three featured offers) and in the side panel of area pages." }
           - { name: order, label: Position in lists, type: number, description: "1 shows first. Use 10, 20, 30 so you can fit one in later. Empty counts as 0 and comes first." }
           - { name: hidden, label: Hide this offer, type: boolean, default: false }
-          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the offer's name." }
+          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty and the offer keeps the address it was given when you added it, even if you change its name later." }
 
       # -------------------------------------------------------------------------------------------
       # PROJECTS — the photo gallery
@@ -654,8 +714,8 @@ content:
           - { name: body, label: More about this area (optional), type: text, description: Leave a blank line between paragraphs. }
           - { name: services, label: "Services offered here (leave empty for all)", type: reference, list: true, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" } }
           - { name: hidden, label: "Hide this area (use this instead of deleting)", type: boolean, default: false, description: "On: the area comes off the site, and the projects linked to it stay safe. Turn it off to bring it back." }
-          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the name, like /areas/lakeside/." }
-          - { name: seo, component: seo }
+          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty and the page keeps the address it was given when you added it, like /areas/lakeside/, even if you change its name later. Changing this moves the page, so ask BusinessOwners.com first: they make sure the old address keeps working." }
+          - { name: seo, component: seoOptional }
 
       # -------------------------------------------------------------------------------------------
       # TEAM and BLOG
@@ -697,7 +757,7 @@ content:
           - { name: draft, label: Draft (not published), type: boolean, default: false, description: "Turn on to save your work without publishing it. Turn off and save to publish." }
           - { name: summary, label: Summary, type: text, description: "One or two sentences shown on the blog list and in Google results." }
           - { name: cover, component: photo, label: Cover photo }
-          - { name: coverAlt, label: Cover photo description, type: string, description: "Describe the photo for people using screen readers, like \"Two team members beside the company van\"." }
+          - { name: coverAlt, component: photoAlt, label: Cover photo description }
           - { name: author, label: Author, type: string, description: Leave empty to show the business name. }
           - name: body
             label: Post
@@ -706,7 +766,7 @@ content:
               format: markdown
               media: blogImages
               rename: safe
-          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the title, like /blog/spring-checklist/." }
+          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty and the post keeps the address it was given when you added it, like /blog/spring-checklist/, even if you change its title later." }
           - { name: seoDescription, label: Google description, type: text, description: Optional. Overrides the summary in search results. }
 
       # -------------------------------------------------------------------------------------------
@@ -877,7 +937,7 @@ content:
           - { name: name, label: Short name, type: string, required: true, description: "The short version of your name, the way people say it. Used in headings and the footer." }
           - { name: titleName, label: "Name in browser tabs and Google (optional)", type: string, description: "Added after each page's title, like About | Your Business. Leave empty to use your business name. If your name is long, put a shorter one here: Google shows about 60 characters of a title." }
           - { name: phone, label: Phone number, type: string, required: true, description: "Like (555) 555-0100. Shown in the header, footer and every call button." }
-          - { name: email, label: Email address, type: string, required: true }
+          - { name: email, component: email, label: Email address, required: true }
           - { name: street, label: "Street address (optional)", type: string, description: "Only if customers visit you. Leave empty if you go to them." }
           - { name: city, label: City, type: string, required: true }
           - { name: state, label: State, type: string, required: true, description: "Like MN" }
@@ -888,7 +948,7 @@ content:
             type: object
             fields:
               - { name: label, label: Button text, type: string, default: Contact us, description: "Like Get a free estimate, Book a visit or Request service." }
-              - { name: url, label: Button link, type: string, default: /contact/ }
+              - { name: url, component: link, label: Button link, default: /contact/ }
           - { name: mainForm, component: form, label: Main form, description: "The form on a service's page when that service has none picked (Collections → Forms). Leave empty for no form there." }
           - name: trust
             label: Trust badges
@@ -916,7 +976,7 @@ content:
                   - { name: name, label: Name, type: string, required: true }
                   - { name: detail, label: "Small text (optional)", type: string, description: "Like Since 2015 or Top 2% nationwide" }
                   - { name: logo, component: photo, label: "Logo (optional)" }
-                  - { name: url, label: "Link (optional)", type: string }
+                  - { name: url, component: link, label: "Link (optional)" }
               - name: brands
                 label: "Brands you use or carry"
                 type: object
@@ -933,7 +993,7 @@ content:
               - { name: rating, label: "Average rating (like 4.9)", type: string }
               - { name: count, label: Number of reviews, type: number }
               - { name: source, label: Where the reviews are, type: string, default: Google }
-              - { name: url, label: "Link to your reviews (optional)", type: string }
+              - { name: url, component: link, label: "Link to your reviews (optional)" }
           - name: emergency
             label: 24/7 emergency service
             type: object
@@ -945,7 +1005,7 @@ content:
             type: object
             fields:
               - { name: text, label: "Financing line (optional)", type: string, description: "Like Financing available, as low as $99/month" }
-              - { name: url, label: "Link (optional)", type: string }
+              - { name: url, component: link, label: "Link (optional)" }
           - name: socialLinks
             label: "Social media links (shown as icons in the footer)"
             type: object
@@ -965,7 +1025,7 @@ content:
                     - { name: linkedin, label: LinkedIn }
                     - { name: x, label: X (Twitter) }
                     - { name: other, label: Other website }
-              - { name: url, label: Profile link, type: string, required: true, description: "The full address, like https://www.facebook.com/yourbusiness" }
+              - { name: url, component: webAddress, label: Profile link, required: true, description: "The full address, like https://www.facebook.com/yourbusiness" }
           - { name: description, label: Google description, type: text, description: "A sentence or two about the business, shown in Google for pages that don't have their own. Aim for 120–160 characters.", options: { maxlength: 300 } }
           - { name: socialImage, component: photo, label: Picture for shared links, description: "Shown when a page without its own photo is shared on Facebook or in a text message." }
 
@@ -1001,7 +1061,7 @@ content:
           - { name: show, label: Show the announcement bar, type: boolean, default: false }
           - { name: text, label: Announcement, type: string, description: "Like Spring special: $50 off through April 30" }
           - { name: linkLabel, label: "Link text (optional)", type: string }
-          - { name: linkUrl, label: "Link (optional)", type: string }
+          - { name: linkUrl, component: link, label: "Link (optional)" }
           - { name: from, label: "Show from (optional)", type: string, description: "Like 2027-03-01. Leave empty to show it now.", pattern: { regex: '^$|^\d{4}-\d{2}-\d{2}$', message: "Write the date like 2027-03-01" } }
           - { name: until, label: "Show until (optional)", type: string, description: "Like 2027-04-30. Leave empty to keep showing it.", pattern: { regex: '^$|^\d{4}-\d{2}-\d{2}$', message: "Write the date like 2027-04-30" } }
 
@@ -1041,7 +1101,7 @@ content:
                     - { name: about, label: About }
                     - { name: contact, label: Contact }
                     - { name: blog, label: Blog }
-              - { name: url, label: "Or another link", type: string, description: "Only when the page isn't in the list above: an Extra page, like /financing/, or a full web address. Leave Page empty to use this." }
+              - { name: url, component: link, label: "Or another link", description: "Only when the page isn't in the list above: an Extra page, like /financing/, or a full web address. Leave Page empty to use this." }
           - { name: footerAbout, label: Footer text, type: text, description: "A sentence or two about the business, shown in the footer." }
           - name: footerLinks
             label: "Extra footer links (optional)"
@@ -1050,7 +1110,7 @@ content:
             list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
             fields:
               - { name: label, label: Link text, type: string, required: true }
-              - { name: url, label: Link, type: string, required: true }
+              - { name: url, component: link, label: Link, required: true }
           - { name: copyright, label: Copyright line, type: string, description: "Like © 2027 Your Business Name. Leave empty to build it from the year and your business name." }
 
       - name: wording

@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { site as businessJson, look as lookJson, tracking as trackingJson, hours as hoursJson, announcement as announcementJson, wording, fillSectionsField, type SectionsField } from '../content/cms';
+import { site as businessJson, look as lookJson, tracking as trackingJson, hours as hoursJson, announcement as announcementJson, wording, fillBusiness, fillSectionsField, type SectionsField } from '../content/cms';
 // Developer settings (not in the CMS): live address, time zone, country, currency, bot check key, analytics, layout mode,
 // and the kind of business for Google (a schema.org type such as RoofingContractor or Plumber; empty means LocalBusiness)
 import advancedJson from '../content/settings/advanced.json';
@@ -28,10 +28,18 @@ const uniqueAddresses = (where: string, items: { title: string; url: string }[])
   const seen = new Map<string, string>();
   for (const x of items) {
     const first = seen.get(x.url);
-    if (first !== undefined) throw new Error(`${where}: "${first}" and "${x.title}" would both be at ${x.url}. Rename one of them, or give it its own address under Advanced: page address.`);
+    if (first !== undefined) throw new Error(`${where}: "${first}" and "${x.title}" would both be at ${x.url}. Give one of them a different address under Advanced: page address.`);
     seen.set(x.url, x.title);
   }
 };
+// An entry's file name without its ending: 'roof-repair' for src/content/services/roof-repair.json. Pages CMS names the
+// file when the entry is created and keeps it when the title changes, so the page's address and the links other
+// entries hold to it (saved as file paths) are both built from it: retitling a service doesn't move its page.
+const fileName = (entry: { id: string; filePath?: string }) => (entry.filePath ? path.basename(entry.filePath).replace(/\.[^.]+$/, '') : entry.id);
+// A collection's entries, with {name}, {phone}, {city} and {email} in their text filled from Business info (cms.ts).
+// A blog post's article text is the one place they aren't: it's Markdown, rendered straight from the file.
+type CollectionName = Parameters<typeof getCollection>[0];
+const load = async <C extends CollectionName>(name: C) => (await getCollection(name)).map((entry) => ({ ...entry, data: fillBusiness(entry.data) }));
 // A reference saved by the CMS may be a path ("src/content/services/gutters.json") or an id ("gutters")
 const refId = (ref: string) => (ref || '').split('/').pop()!.replace(/\.json$/, '');
 
@@ -145,12 +153,12 @@ export const sectionOrder = <K extends string>(defaults: readonly K[], layout: s
 export const extraSections = (value: unknown): SectionsField => fillSectionsField(value).filter((s) => !s.hidden);
 
 // ---------- Services ----------
-const rawServices = (await getCollection('services')).filter((s) => !s.data.hidden);
+const rawServices = (await load('services')).filter((s) => !s.data.hidden);
 export const services = rawServices
   .map((entry) => {
     const s = entry.data;
-    const slug = s.slug || slugify(s.title);
-    return { ...s, id: entry.id, slug, url: `/services/${slug}/`, cardPhoto: s.cardPhoto || s.bannerPhoto, bannerPhoto: s.bannerPhoto || s.cardPhoto };
+    const slug = s.slug || slugify(fileName(entry));
+    return { ...s, id: fileName(entry), slug, url: `/services/${slug}/`, cardPhoto: s.cardPhoto || s.bannerPhoto, bannerPhoto: s.bannerPhoto || s.cardPhoto };
   })
   .sort(byOrder);
 uniqueAddresses('Collections → Services', services);
@@ -159,13 +167,13 @@ const findService = (ref: string) => services.find((s) => s.id === refId(ref)) ?
 export const featuredServices = services.some((s) => s.featured) ? services.filter((s) => s.featured) : services;
 
 // ---------- Service areas, grouped by region (regions in the order they're first used, A–Z within) ----------
-const rawAreas = (await getCollection('areas')).filter((a) => !a.data.hidden);
+const rawAreas = (await load('areas')).filter((a) => !a.data.hidden);
 export const areas = rawAreas
   .map((entry) => {
     const ar = entry.data;
-    const slug = ar.slug || slugify(ar.title);
+    const slug = ar.slug || slugify(fileName(entry));
     const offered = ar.services.map(findService).filter((s): s is Service => s !== null);
-    return { ...ar, id: entry.id, slug, url: `/areas/${slug}/`, region: ar.region.trim(), services: offered.length ? offered : services };
+    return { ...ar, id: fileName(entry), slug, url: `/areas/${slug}/`, region: ar.region.trim(), services: offered.length ? offered : services };
   })
   .sort((x, y) => x.title.localeCompare(y.title));
 uniqueAddresses('Collections → Service areas', areas);
@@ -177,14 +185,14 @@ export const areaGroups = (() => {
 })();
 
 // ---------- Offers: shown until the day after their end date ----------
-export const offers = (await getCollection('offers'))
+export const offers = (await load('offers'))
   .filter((o) => !o.data.hidden && (!o.data.ends || o.data.ends >= today))
   .map((entry) => {
     const o = entry.data;
-    const slug = o.slug || slugify(o.title);
+    const slug = o.slug || slugify(fileName(entry));
     const url = `/offers/${slug}/`;
     return {
-      ...o, id: entry.id, slug, url,
+      ...o, id: fileName(entry), slug, url,
       buttonLabel: o.buttonLabel.trim() || wording.work.offerButton,
       buttonUrl: realLink(o.buttonUrl) || url,
       endsLabel: o.ends ? `Ends ${new Date(`${o.ends}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}` : '',
@@ -202,22 +210,22 @@ const longMonth = (iso: string) => {
   const [y, m] = iso.split('-').map(Number);
   return y && m ? new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
 };
-export const projects = (await getCollection('projects'))
+export const projects = (await load('projects'))
   .filter((p) => !p.data.hidden)
   .map((entry) => {
     const p = entry.data;
-    return { ...p, id: entry.id, cover: p.photos[0] ?? '', dateLabel: longMonth(p.date), service: findService(p.service), area: findArea(p.area) };
+    return { ...p, id: fileName(entry), cover: p.photos[0] ?? '', dateLabel: longMonth(p.date), service: findService(p.service), area: findArea(p.area) };
   })
   .sort((x, y) => y.date.localeCompare(x.date));
 export type Project = (typeof projects)[number];
 export const projectsFor = (service: Service) => projects.filter((p) => p.service?.id === service.id);
 
 // ---------- Testimonials ----------
-export const testimonials = (await getCollection('testimonials'))
+export const testimonials = (await load('testimonials'))
   .filter((t) => !t.data.hidden && t.data.quote.trim())
   .map((entry) => {
     const t = entry.data;
-    return { ...t, id: entry.id, stars: Number(t.rating) || 0, service: findService(t.service), area: findArea(t.area) };
+    return { ...t, id: fileName(entry), stars: Number(t.rating) || 0, service: findService(t.service), area: findArea(t.area) };
   })
   .sort(byOrder);
 export type Testimonial = (typeof testimonials)[number];
@@ -230,15 +238,16 @@ export const testimonialsForArea = (area: Area) => {
 };
 
 // ---------- Team ----------
-export const team = (await getCollection('team')).filter((p) => !p.data.hidden).map((p) => ({ id: p.id, ...p.data })).sort(byOrder);
+export const team = (await load('team')).filter((p) => !p.data.hidden).map((p) => ({ id: fileName(p), ...p.data })).sort(byOrder);
 
 // ---------- Blog posts (newest first; drafts never reach the live site) ----------
 const longDate = (date: Date) => date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-export const posts = (await getCollection('posts'))
+export const posts = (await load('posts'))
   .filter((p) => !p.data.draft)
   .map((entry) => {
     const p = entry.data;
-    const slug = p.slug || slugify(p.title);
+    // Post files start with the day they were written (2026-03-01-spring-checklist.md), which stays out of the address
+    const slug = p.slug || slugify(fileName(entry).replace(/^\d{4}-\d{2}-\d{2}-/, ''));
     const words = (entry.body ?? '').split(/\s+/).filter(Boolean).length;
     return {
       ...p,
@@ -279,7 +288,7 @@ const ratingSteps = (from?: number | null, to?: number | null) => {
   return Array.from({ length: hi - lo + 1 }, (_, i) => String(lo + i));
 };
 
-export const forms = (await getCollection('forms')).map((f) => {
+export const forms = (await load('forms')).map((f) => {
   const names = new Set<string>();
   let emailTaken = false;
   const fields = f.data.fields.flatMap((raw): FormField[] => {
@@ -308,7 +317,7 @@ export const forms = (await getCollection('forms')).map((f) => {
       acceptTypes: field.type === 'file' ? FILE_TYPES[field.accept] || undefined : undefined,
     }];
   });
-  return { id: f.id, ...f.data, formId: f.data.formId.trim(), fields, hasFiles: fields.some((x) => x.type === 'file') };
+  return { id: fileName(f), ...f.data, formId: f.data.formId.trim(), fields, hasFiles: fields.some((x) => x.type === 'file') };
 });
 export type SiteForm = (typeof forms)[number];
 // A page's "Form" field holds the form file's path; an empty or missing form means "no form here"
@@ -317,13 +326,13 @@ export const findForm = (ref: string) => (ref ? forms.find((f) => f.id === refId
 // ---------- Extra pages (CMS → Pages → Extra pages): simple pages at /<slug>/ ----------
 // Addresses the site already uses can't be taken by an extra page.
 const TAKEN = ['about', 'areas', 'blog', 'contact', 'offers', 'privacy', 'projects', 'services', '404', 'robots-txt', 'sitemap-index'];
-export const customPages = (await getCollection('customPages'))
+export const customPages = (await load('customPages'))
   .filter((p) => !p.data.hidden)
   .map((entry) => {
     const p = entry.data;
-    const slug = p.slug || slugify(p.title);
+    const slug = p.slug || slugify(fileName(entry));
     if (TAKEN.includes(slug)) throw new Error(`Pages → Extra pages → "${p.title}": the address /${slug}/ is already used by the site. Set a different Page address.`);
-    return { ...p, id: entry.id, slug, url: `/${slug}/`, extraSections: extraSections(p.extraSections) };
+    return { ...p, id: fileName(entry), slug, url: `/${slug}/`, extraSections: extraSections(p.extraSections) };
   });
 uniqueAddresses('Pages → Extra pages', customPages);
 export type CustomPage = (typeof customPages)[number];

@@ -6,7 +6,7 @@ summary: How to protect your home, document the damage and start an insurance cl
 cover: "/src/assets/images/blog-2.jpg"
 coverAlt: "Two roofers inspecting a roof"
 author: ""
-slug: ""
+slug: hail-damage-do-these-three-things-first
 seoDescription: ""
 ---
 Hail damage isn't always visible from the ground, but it can shorten a roof's life by years.

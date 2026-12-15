@@ -175,7 +175,8 @@ git merge upstream/main
 
 Then:
 1. **Conflicts** are almost always in `src/content/`, which belongs to the client: keep the client's version (`git checkout --ours src/content/<file>`). Code conflicts mean the client's code was changed; keep those changes to a minimum so updates stay easy.
-2. If the release notes mention a content migration, run `node tools/migrate-content.mjs` (safe to run more than once).
+2. Run `node tools/migrate-content.mjs` (safe to run more than once). It makes the one-time content changes a template update needs and says what it changed. Today that is one thing: page addresses now come from each entry's file name rather than its title, so it writes the address a page has today into its *Advanced: page address* box wherever the two differ (every blog post, and any service, area or offer that was renamed after it was added). Nothing moves.
+   - Also check the Google description of each fixed page (Home, About, Services…): it is now required, 70 to 160 characters. `npm run build` names any that is empty.
 3. `npm run build`, push the branch, check its preview, and merge the pull request.
 
 **A client created with GitHub's *Use this template* button** (no shared history) can be connected once: add the remote, then `git merge upstream/main --allow-unrelated-histories` and resolve every conflict by keeping the client's content and the template's code. After that, normal updates work. For a test site, it's usually simpler to recreate it from step 1.

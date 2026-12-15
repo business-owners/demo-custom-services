@@ -6,7 +6,7 @@ summary: The age of your roof, the size of the damage and your plans for the hou
 cover: "/src/assets/images/blog-1.jpg"
 coverAlt: "Roofer working on a roof with a safety rope"
 author: ""
-slug: ""
+slug: repair-or-replace-how-to-decide
 seoDescription: ""
 ---
 Most roofs last 20 to 25 years. If yours is younger than 15 and the damage is in one area, a repair is usually the smart choice.

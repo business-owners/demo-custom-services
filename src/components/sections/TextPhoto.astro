@@ -16,7 +16,7 @@ const { s, tone = 'white', reverse = false } = Astro.props;
         {paras(s.body).map((p) => <p class="copy">{p}</p>)}
         <Buttons buttons={s.buttons} row />
       </div>
-      <div class="split__photo"><Photo src={s.photo} label="Photo" /></div>
+      <div class="split__photo"><Photo src={s.photo} alt={s.photoAlt} label="Photo" /></div>
     </div>
   </Section>
 )}

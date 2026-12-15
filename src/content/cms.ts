@@ -17,6 +17,7 @@ import announcementJson from './settings/announcement.json';
 import lookJson from './settings/look.json';
 import wordingJson from './settings/wording.json';
 import trackingJson from './settings/tracking.json';
+import { fillTokens } from '@business-owners/site-platform/links';
 
 const fill = (value: any, shape: any): any => {
   if (Array.isArray(shape)) return (Array.isArray(value) ? value : []).map((v) => fill(v, shape[0])).filter((v) => v !== null);
@@ -30,6 +31,18 @@ const fill = (value: any, shape: any): any => {
     return { ...obj, ...Object.fromEntries(Object.entries(shape).map(([k, s]) => [k, fill(obj[k], s)])) };
   }
   return value ?? shape;
+};
+
+// {name}, {phone}, {city} and {email} in any text become the business's details (Settings → Business info). Links are
+// left as typed (a button's tel:{phone} is filled by Buttons.astro, which needs the digits), and so is a token
+// whose detail is empty or that isn't one of these, like {service} in Site wording.
+const business = siteJson as Record<string, unknown>;
+const tokens = Object.fromEntries(Object.entries({"name":"fullName","phone":"phone","city":"city","email":"email"}).map(([token, key]) => [token, String(business[key] ?? '').trim()]));
+export const fillBusiness = <T>(value: T): T => {
+  if (typeof value === 'string') return (/^(\/|#|https?:|tel:|sms:|mailto:)/i.test(value) ? value : fillTokens(value, tokens)) as T;
+  if (Array.isArray(value)) return value.map((v) => fillBusiness(v)) as T;
+  if (value && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype) return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fillBusiness(v)])) as T;
+  return value;
 };
 
 export interface Help {
@@ -59,6 +72,7 @@ export interface Home {
     title: string;
     body: string;
     photo: string;
+    photoAlt: string;
     buttons: {
       label: string;
       url: string;
@@ -144,6 +158,7 @@ export interface Home {
     title: string;
     body: string;
     photo: string;
+    photoAlt: string;
     buttons: {
       label: string;
       url: string;
@@ -212,7 +227,7 @@ export interface Home {
     }[];
   })[];
 }
-export const home: Home = fill(homeJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}],"form":"","formTitle":"","formIntro":""},"intro":{"show":true,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"services":{"show":true,"eyebrow":"","title":"","intro":""},"offers":{"show":true,"eyebrow":"","title":""},"reasons":{"show":true,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"callBand":{"show":true,"title":"","body":""},"reviews":{"show":true,"eyebrow":"","title":""},"proof":{"show":true,"eyebrow":"","title":""},"projects":{"show":true,"eyebrow":"","title":""},"areas":{"show":true,"eyebrow":"","title":"","intro":""},"faq":{"show":true,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""},"layout":[""],"extraSections":[{"$block":"type","$shapes":{"textPhoto":{"hidden":false,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"hidden":false,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"services":{"hidden":false,"eyebrow":"","title":"","intro":""},"offers":{"hidden":false,"eyebrow":"","title":""},"proof":{"hidden":false,"eyebrow":"","title":""},"reviews":{"hidden":false,"eyebrow":"","title":""},"projects":{"hidden":false,"eyebrow":"","title":""},"faq":{"hidden":false,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"callBand":{"hidden":false,"title":"","body":""},"closing":{"hidden":false,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]}}}]});
+export const home: Home = fillBusiness(fill(homeJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}],"form":"","formTitle":"","formIntro":""},"intro":{"show":true,"eyebrow":"","title":"","body":"","photo":"","photoAlt":"","buttons":[{"label":"","url":"","style":"primary"}]},"services":{"show":true,"eyebrow":"","title":"","intro":""},"offers":{"show":true,"eyebrow":"","title":""},"reasons":{"show":true,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"callBand":{"show":true,"title":"","body":""},"reviews":{"show":true,"eyebrow":"","title":""},"proof":{"show":true,"eyebrow":"","title":""},"projects":{"show":true,"eyebrow":"","title":""},"areas":{"show":true,"eyebrow":"","title":"","intro":""},"faq":{"show":true,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""},"layout":[""],"extraSections":[{"$block":"type","$shapes":{"textPhoto":{"hidden":false,"eyebrow":"","title":"","body":"","photo":"","photoAlt":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"hidden":false,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"services":{"hidden":false,"eyebrow":"","title":"","intro":""},"offers":{"hidden":false,"eyebrow":"","title":""},"proof":{"hidden":false,"eyebrow":"","title":""},"reviews":{"hidden":false,"eyebrow":"","title":""},"projects":{"hidden":false,"eyebrow":"","title":""},"faq":{"hidden":false,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"callBand":{"hidden":false,"title":"","body":""},"closing":{"hidden":false,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]}}}]}));
 
 export interface AboutPage {
   hero: {
@@ -228,6 +243,7 @@ export interface AboutPage {
     title: string;
     body: string;
     photo: string;
+    photoAlt: string;
     buttons: {
       label: string;
       url: string;
@@ -278,6 +294,7 @@ export interface AboutPage {
     title: string;
     body: string;
     photo: string;
+    photoAlt: string;
     buttons: {
       label: string;
       url: string;
@@ -346,7 +363,7 @@ export interface AboutPage {
     }[];
   })[];
 }
-export const aboutPage: AboutPage = fill(aboutPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"story":{"show":true,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"show":true,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"team":{"show":true,"eyebrow":"","title":"","intro":""},"reviews":{"show":true,"eyebrow":"","title":""},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""},"layout":[""],"extraSections":[{"$block":"type","$shapes":{"textPhoto":{"hidden":false,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"hidden":false,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"services":{"hidden":false,"eyebrow":"","title":"","intro":""},"offers":{"hidden":false,"eyebrow":"","title":""},"proof":{"hidden":false,"eyebrow":"","title":""},"reviews":{"hidden":false,"eyebrow":"","title":""},"projects":{"hidden":false,"eyebrow":"","title":""},"faq":{"hidden":false,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"callBand":{"hidden":false,"title":"","body":""},"closing":{"hidden":false,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]}}}]});
+export const aboutPage: AboutPage = fillBusiness(fill(aboutPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"story":{"show":true,"eyebrow":"","title":"","body":"","photo":"","photoAlt":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"show":true,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"team":{"show":true,"eyebrow":"","title":"","intro":""},"reviews":{"show":true,"eyebrow":"","title":""},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""},"layout":[""],"extraSections":[{"$block":"type","$shapes":{"textPhoto":{"hidden":false,"eyebrow":"","title":"","body":"","photo":"","photoAlt":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"hidden":false,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"services":{"hidden":false,"eyebrow":"","title":"","intro":""},"offers":{"hidden":false,"eyebrow":"","title":""},"proof":{"hidden":false,"eyebrow":"","title":""},"reviews":{"hidden":false,"eyebrow":"","title":""},"projects":{"hidden":false,"eyebrow":"","title":""},"faq":{"hidden":false,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"callBand":{"hidden":false,"title":"","body":""},"closing":{"hidden":false,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]}}}]}));
 
 export interface ServicesPage {
   hero: {
@@ -391,6 +408,7 @@ export interface ServicesPage {
     title: string;
     body: string;
     photo: string;
+    photoAlt: string;
     buttons: {
       label: string;
       url: string;
@@ -459,7 +477,7 @@ export interface ServicesPage {
     }[];
   })[];
 }
-export const servicesPage: ServicesPage = fill(servicesPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"cards":{"show":true,"eyebrow":"","title":"","intro":""},"emptyMessage":"","callBand":{"show":true,"title":"","body":""},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""},"layout":[""],"extraSections":[{"$block":"type","$shapes":{"textPhoto":{"hidden":false,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"hidden":false,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"services":{"hidden":false,"eyebrow":"","title":"","intro":""},"offers":{"hidden":false,"eyebrow":"","title":""},"proof":{"hidden":false,"eyebrow":"","title":""},"reviews":{"hidden":false,"eyebrow":"","title":""},"projects":{"hidden":false,"eyebrow":"","title":""},"faq":{"hidden":false,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"callBand":{"hidden":false,"title":"","body":""},"closing":{"hidden":false,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]}}}]});
+export const servicesPage: ServicesPage = fillBusiness(fill(servicesPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"cards":{"show":true,"eyebrow":"","title":"","intro":""},"emptyMessage":"","callBand":{"show":true,"title":"","body":""},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""},"layout":[""],"extraSections":[{"$block":"type","$shapes":{"textPhoto":{"hidden":false,"eyebrow":"","title":"","body":"","photo":"","photoAlt":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"hidden":false,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"services":{"hidden":false,"eyebrow":"","title":"","intro":""},"offers":{"hidden":false,"eyebrow":"","title":""},"proof":{"hidden":false,"eyebrow":"","title":""},"reviews":{"hidden":false,"eyebrow":"","title":""},"projects":{"hidden":false,"eyebrow":"","title":""},"faq":{"hidden":false,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"callBand":{"hidden":false,"title":"","body":""},"closing":{"hidden":false,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]}}}]}));
 
 export interface ProjectsPage {
   hero: {
@@ -486,7 +504,7 @@ export interface ProjectsPage {
     description: string;
   };
 }
-export const projectsPage: ProjectsPage = fill(projectsPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"emptyMessage":"","closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""}});
+export const projectsPage: ProjectsPage = fillBusiness(fill(projectsPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"emptyMessage":"","closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""}}));
 
 export interface OffersPage {
   hero: {
@@ -516,7 +534,7 @@ export interface OffersPage {
     description: string;
   };
 }
-export const offersPage: OffersPage = fill(offersPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"emptyMessage":"","form":"","formTitle":"","formIntro":"Mention “{offer}” when you get in touch.","closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""}});
+export const offersPage: OffersPage = fillBusiness(fill(offersPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"emptyMessage":"","form":"","formTitle":"","formIntro":"Mention “{offer}” when you get in touch.","closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""}}));
 
 export interface AreasPage {
   hero: {
@@ -569,7 +587,7 @@ export interface AreasPage {
     description: string;
   };
 }
-export const areasPage: AreasPage = fill(areasPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"body":"","list":{"show":true,"title":"","intro":""},"allServicesTitle":"","servicesTitle":"","nearbyTitle":"","form":"","formTitle":"","formIntro":"","projects":{"show":true,"eyebrow":"","title":""},"proof":{"show":true,"eyebrow":"","title":""},"reviews":{"show":true,"eyebrow":"","title":""},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""}});
+export const areasPage: AreasPage = fillBusiness(fill(areasPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"body":"","list":{"show":true,"title":"","intro":""},"allServicesTitle":"","servicesTitle":"","nearbyTitle":"","form":"","formTitle":"","formIntro":"","projects":{"show":true,"eyebrow":"","title":""},"proof":{"show":true,"eyebrow":"","title":""},"reviews":{"show":true,"eyebrow":"","title":""},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""}}));
 
 export interface ContactPage {
   hero: {
@@ -594,7 +612,7 @@ export interface ContactPage {
     description: string;
   };
 }
-export const contactPage: ContactPage = fill(contactPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"formTitle":"","formIntro":"","form":"","detailsTitle":"","areas":{"show":true,"eyebrow":"","title":"","intro":""},"seo":{"title":"","description":""}});
+export const contactPage: ContactPage = fillBusiness(fill(contactPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"formTitle":"","formIntro":"","form":"","detailsTitle":"","areas":{"show":true,"eyebrow":"","title":"","intro":""},"seo":{"title":"","description":""}}));
 
 export interface BlogPage {
   hero: {
@@ -610,7 +628,7 @@ export interface BlogPage {
     description: string;
   };
 }
-export const blogPage: BlogPage = fill(blogPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"emptyMessage":"","seo":{"title":"","description":""}});
+export const blogPage: BlogPage = fillBusiness(fill(blogPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"emptyMessage":"","seo":{"title":"","description":""}}));
 
 export interface PrivacyPage {
   hero: {
@@ -627,7 +645,7 @@ export interface PrivacyPage {
     description: string;
   };
 }
-export const privacyPage: PrivacyPage = fill(privacyPageJson, {"hero":{"title":"","intro":""},"updated":"","sections":[{"title":"","body":""}],"seo":{"title":"","description":""}});
+export const privacyPage: PrivacyPage = fillBusiness(fill(privacyPageJson, {"hero":{"title":"","intro":""},"updated":"","sections":[{"title":"","body":""}],"seo":{"title":"","description":""}}));
 
 export interface Site {
   fullName: string;
@@ -697,7 +715,7 @@ export interface Hours {
   byAppointment: boolean;
   note: string;
 }
-export const hours: Hours = fill(hoursJson, {"days":[{"day":"","opens":"","closes":""}],"byAppointment":false,"note":""});
+export const hours: Hours = fillBusiness(fill(hoursJson, {"days":[{"day":"","opens":"","closes":""}],"byAppointment":false,"note":""}));
 
 export interface Announcement {
   show: boolean;
@@ -707,7 +725,7 @@ export interface Announcement {
   from: string;
   until: string;
 }
-export const announcement: Announcement = fill(announcementJson, {"show":false,"text":"","linkLabel":"","linkUrl":"","from":"","until":""});
+export const announcement: Announcement = fillBusiness(fill(announcementJson, {"show":false,"text":"","linkLabel":"","linkUrl":"","from":"","until":""}));
 
 export interface Look {
   logo: string;
@@ -728,7 +746,7 @@ export interface Look {
   }[];
   copyright: string;
 }
-export const look: Look = fill(lookJson, {"logo":"","colors":{"dark":"","accent":"","light":""},"nav":[{"label":"","page":"","url":""}],"footerAbout":"","footerLinks":[{"label":"","url":""}],"copyright":""});
+export const look: Look = fillBusiness(fill(lookJson, {"logo":"","colors":{"dark":"","accent":"","light":""},"nav":[{"label":"","page":"","url":""}],"footerAbout":"","footerLinks":[{"label":"","url":""}],"copyright":""}));
 
 export interface Wording {
   header: {
@@ -773,7 +791,7 @@ export interface Wording {
     button: string;
   };
 }
-export const wording: Wording = fill(wordingJson, {"header":{"call":"Call us","callShort":"Call","services":"Services","areas":"Areas we serve","contact":"Contact","allServices":"All services","allAreas":"All areas"},"trust":{"years":"{years}+ years in business","since":"Since {year}","brands":"Brands we use","detailsTitle":"Prefer to call?","phone":"Call us"},"services":{"cardLink":"View service","listLink":"Learn more","formTitle":"Ask about {service}"},"areas":{"label":"Service area","otherRegion":"Also serving"},"work":{"allProjects":"All projects","projectLink":"About {service}","allOffers":"All offers","offerButton":"Claim this offer"},"blog":{"readMore":"Read more","morePosts":"More posts","allPosts":"All posts"},"notFound":{"title":"Page not found","text":"That page has moved or never existed. Try the Home page, or give us a call.","button":"Go to the Home page"}});
+export const wording: Wording = fillBusiness(fill(wordingJson, {"header":{"call":"Call us","callShort":"Call","services":"Services","areas":"Areas we serve","contact":"Contact","allServices":"All services","allAreas":"All areas"},"trust":{"years":"{years}+ years in business","since":"Since {year}","brands":"Brands we use","detailsTitle":"Prefer to call?","phone":"Call us"},"services":{"cardLink":"View service","listLink":"Learn more","formTitle":"Ask about {service}"},"areas":{"label":"Service area","otherRegion":"Also serving"},"work":{"allProjects":"All projects","projectLink":"About {service}","allOffers":"All offers","offerButton":"Claim this offer"},"blog":{"readMore":"Read more","morePosts":"More posts","allPosts":"All posts"},"notFound":{"title":"Page not found","text":"That page has moved or never existed. Try the Home page, or give us a call.","button":"Go to the Home page"}}));
 
 export interface Tracking {
   headCode: string;
@@ -783,19 +801,53 @@ export const tracking: Tracking = fill(trackingJson, {"headCode":"","bodyCode":"
 
 // Reusable fields (.pages.yml components) for collections, which don't load through this file:
 // fill<Name>Field() restores blank values the same way, and <Name>Field types it.
+export type SeoField = {
+  title: string;
+  description: string;
+};
+export const fillSeoField = (value: unknown): SeoField => fill(value, {"title":"","description":""});
 export type PhotoField = string;
 export const fillPhotoField = (value: unknown): PhotoField => fill(value, "");
+export type PhotoAltField = string;
+export const fillPhotoAltField = (value: unknown): PhotoAltField => fill(value, "");
+export type LinkField = string;
+export const fillLinkField = (value: unknown): LinkField => fill(value, "");
+export type WebAddressField = string;
+export const fillWebAddressField = (value: unknown): WebAddressField => fill(value, "");
+export type EmailField = string;
+export const fillEmailField = (value: unknown): EmailField => fill(value, "");
+export type AddressField = {
+  street: string;
+  city: string;
+  region: string;
+  postalCode: string;
+  country: string;
+};
+export const fillAddressField = (value: unknown): AddressField => fill(value, {"street":"","city":"","region":"","postalCode":"","country":""});
+export type HoursField = {
+  days: string;
+  opens: string;
+  closes: string;
+}[];
+export const fillHoursField = (value: unknown): HoursField => fill(value, [{"days":"","opens":"","closes":""}]);
+export type SocialField = {
+  label: string;
+  url: string;
+}[];
+export const fillSocialField = (value: unknown): SocialField => fill(value, [{"label":"","url":""}]);
+export type TimeZoneField = string;
+export const fillTimeZoneField = (value: unknown): TimeZoneField => fill(value, "");
 export type ButtonsField = {
   label: string;
   url: string;
   style: string;
 }[];
 export const fillButtonsField = (value: unknown): ButtonsField => fill(value, [{"label":"","url":"","style":"primary"}]);
-export type SeoField = {
+export type SeoOptionalField = {
   title: string;
   description: string;
 };
-export const fillSeoField = (value: unknown): SeoField => fill(value, {"title":"","description":""});
+export const fillSeoOptionalField = (value: unknown): SeoOptionalField => fill(value, {"title":"","description":""});
 export type BannerField = {
   eyebrow: string;
   title: string;
@@ -814,13 +866,14 @@ export type TextPhotoField = {
   title: string;
   body: string;
   photo: string;
+  photoAlt: string;
   buttons: {
     label: string;
     url: string;
     style: string;
   }[];
 };
-export const fillTextPhotoField = (value: unknown): TextPhotoField => fill(value, {"show":true,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]});
+export const fillTextPhotoField = (value: unknown): TextPhotoField => fill(value, {"show":true,"eyebrow":"","title":"","body":"","photo":"","photoAlt":"","buttons":[{"label":"","url":"","style":"primary"}]});
 export type HeadingField = {
   show: boolean;
   eyebrow: string;
@@ -880,6 +933,7 @@ export type SectionsField = ({
   title: string;
   body: string;
   photo: string;
+  photoAlt: string;
   buttons: {
     label: string;
     url: string;
@@ -947,7 +1001,7 @@ export type SectionsField = ({
     style: string;
   }[];
 })[];
-export const fillSectionsField = (value: unknown): SectionsField => fill(value, [{"$block":"type","$shapes":{"textPhoto":{"hidden":false,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"hidden":false,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"services":{"hidden":false,"eyebrow":"","title":"","intro":""},"offers":{"hidden":false,"eyebrow":"","title":""},"proof":{"hidden":false,"eyebrow":"","title":""},"reviews":{"hidden":false,"eyebrow":"","title":""},"projects":{"hidden":false,"eyebrow":"","title":""},"faq":{"hidden":false,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"callBand":{"hidden":false,"title":"","body":""},"closing":{"hidden":false,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]}}}]);
+export const fillSectionsField = (value: unknown): SectionsField => fill(value, [{"$block":"type","$shapes":{"textPhoto":{"hidden":false,"eyebrow":"","title":"","body":"","photo":"","photoAlt":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"hidden":false,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"services":{"hidden":false,"eyebrow":"","title":"","intro":""},"offers":{"hidden":false,"eyebrow":"","title":""},"proof":{"hidden":false,"eyebrow":"","title":""},"reviews":{"hidden":false,"eyebrow":"","title":""},"projects":{"hidden":false,"eyebrow":"","title":""},"faq":{"hidden":false,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"callBand":{"hidden":false,"title":"","body":""},"closing":{"hidden":false,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]}}}]);
 export type FormLabelField = string;
 export const fillFormLabelField = (value: unknown): FormLabelField => fill(value, "");
 export type FormHelpField = string;

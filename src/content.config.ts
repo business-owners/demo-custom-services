@@ -37,7 +37,7 @@ const services = defineCollection({
     featured: flag(),
     order: num(),
     hidden: flag(),
-    details: group({ show: show(), eyebrow: text(), title: text(), body: text(), photo: text(), buttons: list(button) }),
+    details: group({ show: show(), eyebrow: text(), title: text(), body: text(), photo: text(), photoAlt: text(), buttons: list(button) }),
     included: group({ show: show(), title: text(), items: list(z.string().nullish().transform((v) => v ?? '')).transform((v) => v.filter((i) => i.trim())) }),
     offers: headingOnly(),
     projects: headingOnly(),
@@ -86,7 +86,7 @@ const team = defineCollection({
 // Extra pages (CMS → Pages → Extra pages): a simple fixed page at /<slug>/
 const customPages = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/custom-pages' }),
-  schema: z.object({ title: z.string(), slug: text(), hidden: flag(), hero: banner(), body: text(), photo: text(), buttons: list(button), seo: seo(), extraSections: sections() }),
+  schema: z.object({ title: z.string(), slug: text(), hidden: flag(), hero: banner(), body: text(), photo: text(), photoAlt: text(), buttons: list(button), seo: seo(), extraSections: sections() }),
 });
 
 // Blog posts are Markdown files: settings at the top (frontmatter), the article below it.

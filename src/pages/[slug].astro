@@ -22,7 +22,7 @@ const { page } = Astro.props;
     <Section tone="white">
       <div class:list={['page-body', { 'page-body--text': !page.photo }]}>
         <div>{paras(page.body).map((p) => <p class="copy">{p}</p>)}<Buttons buttons={page.buttons} row /></div>
-        {page.photo && <Photo src={page.photo} />}
+        {page.photo && <Photo src={page.photo} alt={page.photoAlt} />}
       </div>
     </Section>
   )}

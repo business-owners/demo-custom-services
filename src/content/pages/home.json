@@ -27,6 +27,7 @@
     "title": "The roofer your neighbors already trust",
     "body": "We're a local, family-run crew. We show up when we say we will, explain every option in plain words, and clean up like we were never there.\n\nFrom a single missing shingle to a full replacement, you get a written quote, photos of the work, and a project lead you can call by name.",
     "photo": "/src/assets/images/about.jpg",
+    "photoAlt": "Two roofers in safety harnesses working on a shingle roof",
     "buttons": [
       {
         "label": "About us",
