@@ -1,6 +1,7 @@
 {
   "fullName": "Summit Ridge Roofing",
   "name": "Summit Ridge",
+  "titleName": "",
   "phone": "(555) 555-0142",
   "email": "hello@example.com",
   "street": "",
@@ -18,6 +19,7 @@
     "licensed": true,
     "license": "Lic. #RC-000000",
     "warranty": "10-year workmanship warranty",
+    "points": [],
     "certifications": [
       {
         "name": "Master Installer",

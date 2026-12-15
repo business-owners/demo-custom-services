@@ -1,0 +1,43 @@
+{
+  "header": {
+    "call": "Call us",
+    "callShort": "Call",
+    "services": "Services",
+    "areas": "Areas we serve",
+    "contact": "Contact",
+    "allServices": "All services",
+    "allAreas": "All areas"
+  },
+  "trust": {
+    "years": "{years}+ years in business",
+    "since": "Since {year}",
+    "brands": "Brands we install",
+    "detailsTitle": "Prefer to call?",
+    "phone": "Call or text"
+  },
+  "services": {
+    "cardLink": "View service",
+    "listLink": "Learn more",
+    "formTitle": "Get a free {service} estimate"
+  },
+  "areas": {
+    "label": "Service area",
+    "otherRegion": "Also serving"
+  },
+  "work": {
+    "allProjects": "All projects",
+    "projectLink": "About {service}",
+    "allOffers": "All offers",
+    "offerButton": "Claim this offer"
+  },
+  "blog": {
+    "readMore": "Read more",
+    "morePosts": "More posts",
+    "allPosts": "All posts"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "That page has moved or never existed. Try the Home page, or give us a call.",
+    "button": "Go to the Home page"
+  }
+}

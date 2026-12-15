@@ -15,7 +15,8 @@ import QuoteSection from '../../components/sections/QuoteSection.astro';
 import ExtraSections from '../../components/sections/ExtraSections.astro';
 import OfferCards from '../../components/sections/OfferCards.astro';
 import RatingLine from '../../components/RatingLine.astro';
-import { site, services, offersFor, projectsFor, testimonialsFor, sectionOrder, extraSections, type Service } from '../../lib/data';
+import { site, services, offersFor, projectsFor, testimonialsFor, sectionOrder, extraSections, fillText, type Service } from '../../lib/data';
+import { wording } from '../../content/cms';
 
 export const getStaticPaths = () => services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 interface Props { service: Service }
@@ -28,7 +29,7 @@ const jsonLd = {
 ---
 <Base title={s.seo.title || s.title} description={s.seo.description || s.summary} image={s.bannerPhoto} jsonLd={jsonLd}>
   <SiteHeader slot="header" />
-  <Banner eyebrow="Services" title={s.title} intro={s.summary} photo={s.bannerPhoto} crumbs={[{ label: 'Home', url: '/' }, { label: 'Services', url: '/services/' }]}>
+  <Banner eyebrow={wording.header.services} title={s.title} intro={s.summary} photo={s.bannerPhoto} crumbs={[{ label: 'Home', url: '/' }, { label: wording.header.services, url: '/services/' }]}>
     <div class="btn-row">
       <a class="btn btn--primary" href={s.quote.show ? '#quote' : site.quote.url}>{site.quote.label}<Icon name="arrow" /></a>
       {site.phoneLink && <a class="btn btn--outline" href={site.phoneLink}><Icon name="phone" />{site.phone}</a>}
@@ -45,7 +46,7 @@ const jsonLd = {
       case 'projects': return <ProjectGrid s={s.projects} items={projectsFor(s)} />;
       case 'reviews': return <Reviews s={s.reviews} items={testimonialsFor(s)} />;
       case 'faq': return <Faq s={s.faq} tone="light" />;
-      case 'quote': return <QuoteSection id="quote" title={s.quote.title || `Get a free ${s.title.toLowerCase()} estimate`} body={s.quote.body} form={s.quote.form || site.mainForm} source={s.title} selected={s.title} tone="white" />;
+      case 'quote': return <QuoteSection id="quote" title={s.quote.title || fillText(wording.services.formTitle, { service: s.title })} body={s.quote.body} form={s.quote.form || site.mainForm} source={s.title} selected={s.title} tone="white" />;
     }
   })}
   <ExtraSections sections={extraSections(s.extraSections)} />

@@ -9,6 +9,7 @@
   "emptyMessage": "No offers right now. Check back soon, or call us for a free estimate.",
   "form": "src/content/forms/free-estimate.json",
   "formTitle": "Claim this offer",
+  "formIntro": "Mention “{offer}” and we'll apply it to your estimate.",
   "closing": {
     "show": true,
     "eyebrow": "Free estimates",

@@ -5,6 +5,7 @@ import SectionHead from './SectionHead.astro';
 import Photo from '../Photo.astro';
 import Icon from '../Icon.astro';
 import type { Project } from '../../lib/data';
+import { wording } from '../../content/cms';
 interface Props { s: { eyebrow: string; title: string; intro?: string }; items: Project[]; tone?: 'light' | 'white' | 'dark'; limit?: number; link?: boolean }
 const { s, items, tone = 'dark', limit = 6, link = true } = Astro.props;
 const shown = limit ? items.slice(0, limit) : items;
@@ -12,7 +13,7 @@ const shown = limit ? items.slice(0, limit) : items;
 {shown.length > 0 && (
   <Section tone={tone}>
     <SectionHead eyebrow={s.eyebrow} title={s.title} intro={s.intro}>
-      {link && items.length > 0 && <a class="text-link" href="/projects/">All projects <Icon name="arrow" /></a>}
+      {link && items.length > 0 && <a class="text-link" href="/projects/">{wording.work.allProjects} <Icon name="arrow" /></a>}
     </SectionHead>
     <div class="project-grid">
       {shown.map((p) => (

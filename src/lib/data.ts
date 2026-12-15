@@ -1,8 +1,10 @@
 // DATA LAYER — prepares CMS content for the templates.
 // Sorting, filtering, relationships (service ↔ projects, reviews, areas) and derived values
 // (hours, trust badges, the announcement's dates, section order) all live here.
+import fs from 'node:fs';
+import path from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { site as businessJson, look as lookJson, tracking as trackingJson, hours as hoursJson, announcement as announcementJson, fillSectionsField, type SectionsField } from '../content/cms';
+import { site as businessJson, look as lookJson, tracking as trackingJson, hours as hoursJson, announcement as announcementJson, wording, fillSectionsField, type SectionsField } from '../content/cms';
 // Developer settings (not in the CMS): live address, time zone, country, currency, bot check key, analytics, layout mode,
 // and the kind of business for Google (a schema.org type such as RoofingContractor or Plumber; empty means LocalBusiness)
 import advancedJson from '../content/settings/advanced.json';
@@ -17,6 +19,9 @@ export const slugify = (text: string) => String(text).toLowerCase().replace(/['�
 export const isExternal = (url: string) => /^https?:/i.test(url || '');
 // Paragraphs from a CMS text box: a blank line starts a new one
 export const paras = (text: string) => String(text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+// Wording from the CMS with {tokens} in it: fillText('Projects in {area}', { area: 'Lakeside' })
+export const fillText = (text: string, values: Record<string, string | number>) =>
+  Object.entries(values).reduce((t, [key, value]) => t.replaceAll(`{${key}}`, String(value)), String(text ?? '')).trim();
 const byOrder = (a: { order: number }, b: { order: number }) => (a.order || 0) - (b.order || 0);
 // Two entries can't share an address: the second would silently replace the first, so the build stops and says which
 const uniqueAddresses = (where: string, items: { title: string; url: string }[]) => {
@@ -48,10 +53,11 @@ export const site = {
   phone,
   // For tel: links: digits and a leading +, so phones dial it correctly
   phoneLink: phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : '',
-  quote: { label: businessJson.quoteButton.label.trim() || 'Get a free estimate', url: realLink(businessJson.quoteButton.url) || '/contact/' },
+  quote: { label: businessJson.quoteButton.label.trim() || 'Contact us', url: realLink(businessJson.quoteButton.url) || '/contact/' },
   locality: [businessJson.city.trim(), businessJson.state.trim()].filter(Boolean).join(', '),
+  // After each page's title in the browser tab and in Google: the business name, or a shorter one when it's long
+  titleName: businessJson.titleName.trim() || businessJson.fullName,
   socialLinks: businessJson.socialLinks.filter((s) => realLink(s.url)),
-  footerLinks: lookJson.footerLinks.filter((l) => realLink(l.url)),
   copyright: lookJson.copyright.trim() || `© ${new Date().getFullYear()} ${businessJson.fullName}`,
   emergency: businessJson.emergency.show && businessJson.emergency.label.trim() ? businessJson.emergency.label.trim() : '',
   financing: { text: businessJson.financing.text.trim(), url: realLink(businessJson.financing.url) },
@@ -60,11 +66,13 @@ export const site = {
 };
 
 // Trust badges: the short facts under the Home banner and in the footer. Empty ones are left out.
+// Years in business, the Licensed and insured switch and the guarantee come first, then the owner's own list.
 export const trustBadges = [
-  years > 0 ? { icon: 'calendar', label: `${years}+ years in business`, detail: `Since ${since}` } : null,
+  years > 0 ? { icon: 'calendar', label: fillText(wording.trust.years, { years }), detail: fillText(wording.trust.since, { year: since }) } : null,
   businessJson.trust.licensed ? { icon: 'shield', label: 'Licensed and insured', detail: businessJson.trust.license.trim() } : null,
   businessJson.trust.warranty.trim() ? { icon: 'check', label: businessJson.trust.warranty.trim(), detail: '' } : null,
-].filter((b): b is { icon: string; label: string; detail: string } => b !== null);
+  ...businessJson.trust.points.map((p) => ({ icon: 'shield', label: p.label.trim(), detail: p.detail.trim() })),
+].filter((b): b is { icon: string; label: string; detail: string } => b !== null && b.label !== '');
 const tile = (x: { name: string; logo: string; url?: string; detail?: string }) => ({ name: x.name.trim(), logo: x.logo, url: realLink(x.url), detail: (x.detail ?? '').trim() });
 export const certifications = businessJson.trust.certifications.filter((c) => c.name.trim()).map(tile);
 export const brands = businessJson.trust.brands.filter((b) => b.name.trim()).map(tile);
@@ -177,7 +185,7 @@ export const offers = (await getCollection('offers'))
     const url = `/offers/${slug}/`;
     return {
       ...o, id: entry.id, slug, url,
-      buttonLabel: o.buttonLabel.trim() || 'Claim this offer',
+      buttonLabel: o.buttonLabel.trim() || wording.work.offerButton,
       buttonUrl: realLink(o.buttonUrl) || url,
       endsLabel: o.ends ? `Ends ${new Date(`${o.ends}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}` : '',
       serviceIds: o.services.map(refId),
@@ -319,6 +327,29 @@ export const customPages = (await getCollection('customPages'))
   });
 uniqueAddresses('Pages → Extra pages', customPages);
 export type CustomPage = (typeof customPages)[number];
+
+// ---------- Menu and footer links ----------
+// A link is left out when it can't lead anywhere: a list page with nothing on it yet (no projects, no offers),
+// or a page that has been deleted or hidden. Files, old addresses in public/_redirects and other sites are trusted.
+const LIST_PAGES: Record<string, unknown[]> = { '/services/': services, '/projects/': projects, '/areas/': areas, '/offers/': offers, '/blog/': posts };
+const addresses = new Set(['/', '/about/', '/contact/', '/privacy/', ...Object.keys(LIST_PAGES), ...[...services, ...areas, ...offers, ...posts, ...customPages].map((x) => x.url)]);
+const redirectsFile = path.join(process.cwd(), 'public/_redirects');
+const redirected = (fs.existsSync(redirectsFile) ? fs.readFileSync(redirectsFile, 'utf8') : '').split('\n')
+  .map((line) => line.trim()).filter((line) => line.startsWith('/')).map((line) => line.split(/\s+/)[0].replace(/[*:].*$/, ''));
+export const linkWorks = (url: string) => {
+  if (!url.startsWith('/') || url.startsWith('//')) return Boolean(url);
+  const address = url.split(/[?#]/)[0];
+  if (/\.[a-z0-9]+$/i.test(address) || redirected.some((from) => address.startsWith(from))) return true;
+  const page = address.replace(/\/?$/, '/');
+  if (page in LIST_PAGES) return LIST_PAGES[page].length > 0;
+  return addresses.has(page) || page.startsWith('/blog/page/');
+};
+// The main menu: each item opens the page picked from the list, or the link typed under it
+const MENU_PAGES: Record<string, string> = { home: '/', services: '/services/', projects: '/projects/', areas: '/areas/', offers: '/offers/', about: '/about/', contact: '/contact/', blog: '/blog/' };
+export const menu = lookJson.nav
+  .map((item) => ({ label: item.label.trim(), url: MENU_PAGES[item.page] ?? realLink(item.url) }))
+  .filter((item) => item.label && linkWorks(item.url));
+export const footerLinks = lookJson.footerLinks.map((l) => ({ label: l.label.trim(), url: realLink(l.url) })).filter((l) => l.label && linkWorks(l.url));
 
 // ---------- Structured data: the business's record on Home ----------
 // The rating is left out on purpose: Google doesn't accept a business marking up reviews of itself, so the review

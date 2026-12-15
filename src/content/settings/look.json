@@ -8,31 +8,38 @@
   "nav": [
     {
       "label": "Home",
-      "url": "/"
+      "page": "home",
+      "url": ""
     },
     {
       "label": "Services",
-      "url": "/services/"
+      "page": "services",
+      "url": ""
     },
     {
       "label": "Projects",
-      "url": "/projects/"
+      "page": "projects",
+      "url": ""
     },
     {
       "label": "Areas",
-      "url": "/areas/"
+      "page": "areas",
+      "url": ""
     },
     {
       "label": "Offers",
-      "url": "/offers/"
+      "page": "offers",
+      "url": ""
     },
     {
       "label": "About",
-      "url": "/about/"
+      "page": "about",
+      "url": ""
     },
     {
       "label": "Contact",
-      "url": "/contact/"
+      "page": "contact",
+      "url": ""
     }
   ],
   "footerAbout": "Family-owned roofers who show up when we say we will, explain every option, and stand behind the work for ten years.",

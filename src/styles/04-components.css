@@ -293,6 +293,7 @@
   @media (width < 1000px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (width < 560px) { grid-template-columns: minmax(0, 1fr); }
 }
+.site-footer__logo { height: 52px; width: auto; }
 .site-footer__about { margin: 20px 0 0; max-width: 40ch; line-height: 1.65; color: var(--text-on-dark-soft); }
 .site-footer__badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; & span { padding: 6px 10px; border: 1px solid var(--line-dark); border-radius: var(--radius); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-on-dark-soft); } }
 .site-footer__logos { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }

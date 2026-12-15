@@ -18,6 +18,11 @@
   "form": "src/content/forms/free-estimate.json",
   "formTitle": "Get a free estimate",
   "formIntro": "We'll call you back within one business day.",
+  "projects": {
+    "show": true,
+    "eyebrow": "Recent work",
+    "title": "Projects in {area}"
+  },
   "proof": {
     "show": true,
     "eyebrow": "Certified and trusted",

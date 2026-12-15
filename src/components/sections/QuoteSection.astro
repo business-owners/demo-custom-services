@@ -8,8 +8,9 @@ import Icon from '../Icon.astro';
 import Buttons from '../Buttons.astro';
 import HoursTable from '../HoursTable.astro';
 import { site, findForm } from '../../lib/data';
+import { wording } from '../../content/cms';
 interface Props { title: string; body?: string; form: string; source: string; selected?: string; detailsTitle?: string; id?: string; tone?: 'light' | 'white' }
-const { title, body = '', form, source, selected, detailsTitle = 'Prefer to call?', id, tone = 'light' } = Astro.props;
+const { title, body = '', form, source, selected, detailsTitle = wording.trust.detailsTitle, id, tone = 'light' } = Astro.props;
 const hasForm = Boolean(findForm(form)?.formId);
 ---
 <Section tone={tone} id={id}>
@@ -25,7 +26,7 @@ const hasForm = Boolean(findForm(form)?.formId);
       <h2 class:list={['display', hasForm ? 'display--s' : 'display--m']}>{hasForm ? detailsTitle : title}</h2>
       {!hasForm && body && <p class="lead lead--after-heading">{body}</p>}
       <ul class="detail-list">
-        {site.phoneLink && <li class="detail"><Icon name="phone" /><div><small>Call or text</small><a href={site.phoneLink}>{site.phone}</a></div></li>}
+        {site.phoneLink && <li class="detail"><Icon name="phone" /><div><small>{wording.trust.phone}</small><a href={site.phoneLink}>{site.phone}</a></div></li>}
         {site.email && <li class="detail"><Icon name="mail" /><div><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></div></li>}
         {site.serviceArea && <li class="detail"><Icon name="pin" /><div><small>Where we work</small><span>{site.serviceArea}</span></div></li>}
         <li class="detail"><Icon name="clock" /><div class="detail__grow"><small>Hours</small><HoursTable /></div></li>

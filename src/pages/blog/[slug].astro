@@ -10,6 +10,7 @@ import PostCard from '../../components/PostCard.astro';
 import Icon from '../../components/Icon.astro';
 import { site, posts, type Post } from '../../lib/data';
 import { resolveImage } from '../../lib/images';
+import { wording } from '../../content/cms';
 
 export const getStaticPaths = () => posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 
@@ -39,7 +40,7 @@ const jsonLd = {
   <article class="section section--white post" data-athlete-element="section">
     <div data-athlete-element="container">
       <header class="post__header">
-        <a class="post__back" href="/blog/">← All posts</a>
+        <a class="post__back" href="/blog/">← {wording.blog.allPosts}</a>
         <h1 class="display display--l">{post.title}</h1>
         <p class="post__meta">
           <time datetime={post.dateIso}>{post.dateLabel}</time> · {post.readingMinutes} min read · {post.author}
@@ -54,8 +55,8 @@ const jsonLd = {
     <section class="section section--flush-top" data-athlete-element="section">
       <div data-athlete-element="container">
         <div class="section-head">
-          <div><h2 class="display display--m">More posts</h2></div>
-          <a class="text-link" href="/blog/">All posts <Icon name="arrow" /></a>
+          <div><h2 class="display display--m">{wording.blog.morePosts}</h2></div>
+          <a class="text-link" href="/blog/">{wording.blog.allPosts} <Icon name="arrow" /></a>
         </div>
         <div class="card-grid">{more.map((p) => <PostCard post={p} level={3} />)}</div>
       </div>

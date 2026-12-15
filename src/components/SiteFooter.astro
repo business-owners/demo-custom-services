@@ -2,19 +2,25 @@
 // SITE FOOTER — about text, trust badges and social links; services and service areas (automatic);
 // contact details and hours (Settings); the extra links from Settings → Look, menu & footer; and the
 // phone-sized Call / quote bar fixed to the bottom of the screen.
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
 import Photo from './Photo.astro';
 import SocialLinks from './SocialLinks.astro';
 import HoursTable from './HoursTable.astro';
 import RatingLine from './RatingLine.astro';
-import { site, services, areas, trustBadges, certifications } from '../lib/data';
-const words = site.name.trim().split(/\s+/);
+import { site, services, areas, trustBadges, certifications, footerLinks } from '../lib/data';
+import { resolveImage } from '../lib/images';
+import { wording } from '../content/cms';
+const logo = resolveImage(site.logo);
+// Long lists are cut to 8, with a link to the rest
+const cap = <T,>(items: T[]) => items.slice(0, 8);
 ---
 <footer class="site-footer" data-athlete-element="section">
   <div data-athlete-element="container">
     <div class="site-footer__grid">
       <div>
-        <span class="site-header__wordmark">{words.length > 1 ? <Fragment>{words.slice(0, -1).join(' ')} <span>{words.at(-1)}</span></Fragment> : site.name}</span>
+        {logo ? <Image class="site-footer__logo" src={logo} alt={site.fullName} height={52} densities={[1, 2]} /> : <Wordmark />}
         {site.footerAbout && <p class="site-footer__about">{site.footerAbout}</p>}
         {(trustBadges.length > 0 || certifications.length > 0) && <div class="site-footer__badges">{[...trustBadges.map((b) => b.label), ...certifications.filter((c) => !c.logo).map((c) => c.name)].map((label) => <span>{label}</span>)}</div>}
         <RatingLine class="site-footer__rating" />
@@ -22,22 +28,22 @@ const words = site.name.trim().split(/\s+/);
         <SocialLinks compact />
       </div>
       {services.length > 0 && (
-        <nav aria-label="Services">
-          <h2 class="site-footer__title">Services</h2>
-          <ul class="site-footer__links">{services.map((s) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+        <nav aria-label={wording.header.services}>
+          <h2 class="site-footer__title">{wording.header.services}</h2>
+          <ul class="site-footer__links">{cap(services).map((s) => <li><a href={s.url}>{s.title}</a></li>)}{services.length > 8 && <li><a href="/services/">{wording.header.allServices} →</a></li>}</ul>
         </nav>
       )}
-      {(areas.length > 0 || site.footerLinks.length > 0) && (
+      {(areas.length > 0 || footerLinks.length > 0) && (
         <nav aria-label="More">
           {areas.length > 0 && <Fragment>
-            <h2 class="site-footer__title">Areas we serve</h2>
-            <ul class="site-footer__links">{areas.slice(0, 8).map((x) => <li><a href={x.url}>{x.title}</a></li>)}{areas.length > 8 && <li><a href="/areas/">All areas →</a></li>}</ul>
+            <h2 class="site-footer__title">{wording.header.areas}</h2>
+            <ul class="site-footer__links">{cap(areas).map((x) => <li><a href={x.url}>{x.title}</a></li>)}{areas.length > 8 && <li><a href="/areas/">{wording.header.allAreas} →</a></li>}</ul>
           </Fragment>}
-          {site.footerLinks.length > 0 && <ul class:list={['site-footer__links', { 'site-footer__links--after-areas': areas.length }]}>{site.footerLinks.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>}
+          {footerLinks.length > 0 && <ul class:list={['site-footer__links', { 'site-footer__links--after-areas': areas.length }]}>{footerLinks.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>}
         </nav>
       )}
       <div class="site-footer__contact">
-        <h2 class="site-footer__title">Contact</h2>
+        <h2 class="site-footer__title">{wording.header.contact}</h2>
         {site.phoneLink && <a href={site.phoneLink}>{site.phone}</a>}
         {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
         <span>{[site.street, site.locality].filter(Boolean).join(', ')}</span>
@@ -50,7 +56,7 @@ const words = site.name.trim().split(/\s+/);
     <p><a href="/privacy/">Privacy</a></p>
   </div>
   <div class="mobile-bar">
-    {site.phoneLink && <a class="btn btn--outline" href={site.phoneLink}><Icon name="phone" /> Call</a>}
+    {site.phoneLink && <a class="btn btn--outline" href={site.phoneLink}><Icon name="phone" /> {wording.header.callShort}</a>}
     <a class:list={['btn btn--primary', { 'btn--full-row': !site.phoneLink }]} href={site.quote.url}>{site.quote.label}</a>
   </div>
 </footer>

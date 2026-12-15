@@ -1,0 +1,7 @@
+---
+// WORDMARK — the business's short name as a text logo, in the header and footer when there's no logo: the last
+// word in the accent color. Two words sit tight together (SUMMITRIDGE); a longer name keeps its last space.
+import { site } from '../lib/data';
+const words = site.name.trim().split(/\s+/);
+---
+<span class="site-header__wordmark">{words.length > 1 ? <Fragment>{words.slice(0, -1).join(' ')}{words.length > 2 ? ' ' : ''}<span>{words.at(-1)}</span></Fragment> : site.name}</span>

@@ -15,6 +15,7 @@ import siteJson from './settings/site.json';
 import hoursJson from './settings/hours.json';
 import announcementJson from './settings/announcement.json';
 import lookJson from './settings/look.json';
+import wordingJson from './settings/wording.json';
 import trackingJson from './settings/tracking.json';
 
 const fill = (value: any, shape: any): any => {
@@ -498,6 +499,7 @@ export interface OffersPage {
   emptyMessage: string;
   form: string;
   formTitle: string;
+  formIntro: string;
   closing: {
     show: boolean;
     eyebrow: string;
@@ -514,7 +516,7 @@ export interface OffersPage {
     description: string;
   };
 }
-export const offersPage: OffersPage = fill(offersPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"emptyMessage":"","form":"","formTitle":"","closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""}});
+export const offersPage: OffersPage = fill(offersPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"emptyMessage":"","form":"","formTitle":"","formIntro":"Mention “{offer}” when you get in touch.","closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""}});
 
 export interface AreasPage {
   hero: {
@@ -536,6 +538,11 @@ export interface AreasPage {
   form: string;
   formTitle: string;
   formIntro: string;
+  projects: {
+    show: boolean;
+    eyebrow: string;
+    title: string;
+  };
   proof: {
     show: boolean;
     eyebrow: string;
@@ -562,7 +569,7 @@ export interface AreasPage {
     description: string;
   };
 }
-export const areasPage: AreasPage = fill(areasPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"body":"","list":{"show":true,"title":"","intro":""},"allServicesTitle":"","servicesTitle":"","nearbyTitle":"","form":"","formTitle":"","formIntro":"","proof":{"show":true,"eyebrow":"","title":""},"reviews":{"show":true,"eyebrow":"","title":""},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""}});
+export const areasPage: AreasPage = fill(areasPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"body":"","list":{"show":true,"title":"","intro":""},"allServicesTitle":"","servicesTitle":"","nearbyTitle":"","form":"","formTitle":"","formIntro":"","projects":{"show":true,"eyebrow":"","title":""},"proof":{"show":true,"eyebrow":"","title":""},"reviews":{"show":true,"eyebrow":"","title":""},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""}});
 
 export interface ContactPage {
   hero: {
@@ -625,6 +632,7 @@ export const privacyPage: PrivacyPage = fill(privacyPageJson, {"hero":{"title":"
 export interface Site {
   fullName: string;
   name: string;
+  titleName: string;
   phone: string;
   email: string;
   street: string;
@@ -642,6 +650,10 @@ export interface Site {
     licensed: boolean;
     license: string;
     warranty: string;
+    points: {
+      label: string;
+      detail: string;
+    }[];
     certifications: {
       name: string;
       detail: string;
@@ -674,7 +686,7 @@ export interface Site {
   description: string;
   socialImage: string;
 }
-export const site: Site = fill(siteJson, {"fullName":"","name":"","phone":"","email":"","street":"","city":"","state":"","zip":"","serviceArea":"","quoteButton":{"label":"Contact us","url":"/contact/"},"mainForm":"","trust":{"since":0,"licensed":false,"license":"","warranty":"","certifications":[{"name":"","detail":"","logo":"","url":""}],"brands":[{"name":"","logo":""}]},"reviews":{"rating":"","count":0,"source":"Google","url":""},"emergency":{"show":false,"label":"24/7 emergency service"},"financing":{"text":"","url":""},"socialLinks":[{"platform":"facebook","url":""}],"description":"","socialImage":""});
+export const site: Site = fill(siteJson, {"fullName":"","name":"","titleName":"","phone":"","email":"","street":"","city":"","state":"","zip":"","serviceArea":"","quoteButton":{"label":"Contact us","url":"/contact/"},"mainForm":"","trust":{"since":0,"licensed":false,"license":"","warranty":"","points":[{"label":"","detail":""}],"certifications":[{"name":"","detail":"","logo":"","url":""}],"brands":[{"name":"","logo":""}]},"reviews":{"rating":"","count":0,"source":"Google","url":""},"emergency":{"show":false,"label":"24/7 emergency service"},"financing":{"text":"","url":""},"socialLinks":[{"platform":"facebook","url":""}],"description":"","socialImage":""});
 
 export interface Hours {
   days: {
@@ -706,6 +718,7 @@ export interface Look {
   };
   nav: {
     label: string;
+    page: string;
     url: string;
   }[];
   footerAbout: string;
@@ -715,7 +728,52 @@ export interface Look {
   }[];
   copyright: string;
 }
-export const look: Look = fill(lookJson, {"logo":"","colors":{"dark":"","accent":"","light":""},"nav":[{"label":"","url":""}],"footerAbout":"","footerLinks":[{"label":"","url":""}],"copyright":""});
+export const look: Look = fill(lookJson, {"logo":"","colors":{"dark":"","accent":"","light":""},"nav":[{"label":"","page":"","url":""}],"footerAbout":"","footerLinks":[{"label":"","url":""}],"copyright":""});
+
+export interface Wording {
+  header: {
+    call: string;
+    callShort: string;
+    services: string;
+    areas: string;
+    contact: string;
+    allServices: string;
+    allAreas: string;
+  };
+  trust: {
+    years: string;
+    since: string;
+    brands: string;
+    detailsTitle: string;
+    phone: string;
+  };
+  services: {
+    cardLink: string;
+    listLink: string;
+    formTitle: string;
+  };
+  areas: {
+    label: string;
+    otherRegion: string;
+  };
+  work: {
+    allProjects: string;
+    projectLink: string;
+    allOffers: string;
+    offerButton: string;
+  };
+  blog: {
+    readMore: string;
+    morePosts: string;
+    allPosts: string;
+  };
+  notFound: {
+    title: string;
+    text: string;
+    button: string;
+  };
+}
+export const wording: Wording = fill(wordingJson, {"header":{"call":"Call us","callShort":"Call","services":"Services","areas":"Areas we serve","contact":"Contact","allServices":"All services","allAreas":"All areas"},"trust":{"years":"{years}+ years in business","since":"Since {year}","brands":"Brands we use","detailsTitle":"Prefer to call?","phone":"Call us"},"services":{"cardLink":"View service","listLink":"Learn more","formTitle":"Ask about {service}"},"areas":{"label":"Service area","otherRegion":"Also serving"},"work":{"allProjects":"All projects","projectLink":"About {service}","allOffers":"All offers","offerButton":"Claim this offer"},"blog":{"readMore":"Read more","morePosts":"More posts","allPosts":"All posts"},"notFound":{"title":"Page not found","text":"That page has moved or never existed. Try the Home page, or give us a call.","button":"Go to the Home page"}});
 
 export interface Tracking {
   headCode: string;

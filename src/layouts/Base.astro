@@ -1,6 +1,7 @@
 ---
 // BASE LAYOUT — the HTML shell for every page: <head> (SEO, social cards, fonts, CSS) + header + <main> + footer.
-//   title        page title — the site name is appended automatically ('' → site name only)
+//   title        page title — the business name is appended automatically ('' → the name only). The name is
+//                Settings → Business info → Name in browser tabs and Google, or the business name when that's empty
 //   description  meta description (~160 characters); blank uses Site settings → Default Google description
 //   image        social share image path (defaults to Site settings → Social image)
 //   noindex      true to keep the page out of search engines (404; every page on the demo site and on branch previews)
@@ -34,7 +35,7 @@ const favicon = resolveImage(site.logo) ?? (site.logo || undefined);
 <html lang="en">
 <head>
   <BaseHead
-    siteName={site.fullName}
+    siteName={site.titleName}
     title={title}
     description={description}
     image={shareImage}

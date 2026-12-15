@@ -10,8 +10,8 @@ import RatingLine from '../../components/RatingLine.astro';
 import QuoteSection from '../../components/sections/QuoteSection.astro';
 import ServiceCards from '../../components/sections/ServiceCards.astro';
 import Section from '../../components/sections/Section.astro';
-import { offersPage as copy } from '../../content/cms';
-import { site, offers, services, paras, type Offer } from '../../lib/data';
+import { offersPage as copy, wording } from '../../content/cms';
+import { site, offers, services, paras, fillText, type Offer } from '../../lib/data';
 
 export const getStaticPaths = () => offers.map((offer) => ({ params: { slug: offer.slug }, props: { offer } }));
 interface Props { offer: Offer }
@@ -33,7 +33,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'Offer', name: o.tit
       </div></div>
     </Section>
   )}
-  <QuoteSection id="claim" title={copy.formTitle || 'Claim this offer'} body={`Mention “${o.title}” and we'll apply it to your estimate.`} form={copy.form} source={`Offer: ${o.title}`} />
+  <QuoteSection id="claim" title={copy.formTitle || wording.work.offerButton} body={fillText(copy.formIntro, { offer: o.title })} form={copy.form} source={`Offer: ${o.title}`} />
   {related.length > 0 && <ServiceCards s={{ eyebrow: 'Applies to', title: related.length > 1 ? 'These services' : 'This service', intro: '' }} items={related} />}
   <SiteFooter slot="footer" />
 </Base>

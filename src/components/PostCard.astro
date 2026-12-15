@@ -3,6 +3,7 @@
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import type { Post } from '../lib/data';
+import { wording } from '../content/cms';
 
 interface Props { post: Post; level?: 2 | 3 }
 const { post, level = 2 } = Astro.props;
@@ -14,6 +15,6 @@ const Title = level === 3 ? 'h3' : 'h2';
     <p class="post-card__meta"><time datetime={post.dateIso}>{post.dateLabel}</time> · {post.readingMinutes} min read</p>
     <Title class="post-card__title">{post.title}</Title>
     {post.summary && <p class="post-card__summary">{post.summary}</p>}
-    <span class="post-card__cta">Read more <Icon name="arrow" /></span>
+    <span class="post-card__cta">{wording.blog.readMore} <Icon name="arrow" /></span>
   </div>
 </a>

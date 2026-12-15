@@ -383,6 +383,7 @@ content:
           - { name: emptyMessage, label: Message when there are no offers, type: string }
           - { name: form, component: form, label: "Form on each offer's page" }
           - { name: formTitle, label: Form heading, type: string }
+          - { name: formIntro, label: "Text under the form heading (use {offer} for the offer's name)", type: string, default: "Mention “{offer}” when you get in touch.", description: "Like Mention “{offer}” and we'll apply it to your quote." }
           - { name: closing, component: closing }
           - { name: seo, component: seo }
 
@@ -409,6 +410,7 @@ content:
           - { name: form, component: form, label: Form in the side panel }
           - { name: formTitle, label: Side panel form heading, type: string }
           - { name: formIntro, label: Side panel form text, type: text }
+          - { name: projects, component: headingOnly, label: "Projects section (on each area's page)", description: "The projects linked to that area. Left out when there are none. Use {area} for the town, like Projects in {area}." }
           - { name: proof, component: headingOnly, label: Certifications and brands section, description: "On this page and on every area's page. Shows the certifications and brands in Settings → Business info → Trust badges." }
           - { name: reviews, component: headingOnly, label: Reviews section, description: "On this page and on every area's page. An area's page shows the testimonials linked to that area first, then your featured ones." }
           - { name: closing, component: closing }
@@ -873,6 +875,7 @@ content:
         fields:
           - { name: fullName, label: Business name, type: string, required: true }
           - { name: name, label: Short name, type: string, required: true, description: "The short version of your name, the way people say it. Used in headings and the footer." }
+          - { name: titleName, label: "Name in browser tabs and Google (optional)", type: string, description: "Added after each page's title, like About | Your Business. Leave empty to use your business name. If your name is long, put a shorter one here: Google shows about 60 characters of a title." }
           - { name: phone, label: Phone number, type: string, required: true, description: "Like (555) 555-0100. Shown in the header, footer and every call button." }
           - { name: email, label: Email address, type: string, required: true }
           - { name: street, label: "Street address (optional)", type: string, description: "Only if customers visit you. Leave empty if you go to them." }
@@ -893,9 +896,17 @@ content:
             description: "Shown under the Home page banner and in the footer. Leave anything empty to leave it out."
             fields:
               - { name: since, label: "In business since (year)", type: number, description: "Like 1998. Shown as years in business." }
-              - { name: licensed, label: Licensed and insured, type: boolean, default: false }
+              - { name: licensed, label: Licensed and insured, type: boolean, default: false, description: "Shows a Licensed and insured badge. For other wording, like Bonded and insured, leave this off and add it under More trust points." }
               - { name: license, label: "License number (optional)", type: string }
               - { name: warranty, label: "Guarantee or warranty (optional)", type: string, description: "Like Satisfaction guaranteed or 1-year warranty on labor" }
+              - name: points
+                label: More trust points
+                type: object
+                description: "Short facts shown with the badges above, like Bonded and insured, Background-checked team or Locally owned. List only what is true today."
+                list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
+                fields:
+                  - { name: label, label: Trust point, type: string, required: true }
+                  - { name: detail, label: "Small text (optional)", type: string, description: "Like Bond #12345" }
               - name: certifications
                 label: "Certifications, awards and memberships"
                 type: object
@@ -1016,17 +1027,94 @@ content:
             list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
             fields:
               - { name: label, label: Menu text, type: string, required: true }
-              - { name: url, label: Link, type: string, required: true, description: "A page on this site, like /services/, or a full web address." }
+              - name: page
+                label: Page
+                type: select
+                description: "The page this opens. A page with nothing on it yet (no projects, no offers, no posts) stays out of the menu until it has something."
+                options:
+                  values:
+                    - { name: home, label: Home }
+                    - { name: services, label: Services }
+                    - { name: projects, label: Projects }
+                    - { name: areas, label: Service areas }
+                    - { name: offers, label: Offers }
+                    - { name: about, label: About }
+                    - { name: contact, label: Contact }
+                    - { name: blog, label: Blog }
+              - { name: url, label: "Or another link", type: string, description: "Only when the page isn't in the list above: an Extra page, like /financing/, or a full web address. Leave Page empty to use this." }
           - { name: footerAbout, label: Footer text, type: text, description: "A sentence or two about the business, shown in the footer." }
           - name: footerLinks
             label: "Extra footer links (optional)"
             type: object
-            description: "Your services, areas and contact details are added to the footer automatically. Add other links here, like Financing or Warranty."
+            description: "Your services, areas and contact details are added to the footer automatically. Add other links here, like Financing or Warranty. A link to a page that no longer exists is left out."
             list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
             fields:
               - { name: label, label: Link text, type: string, required: true }
               - { name: url, label: Link, type: string, required: true }
           - { name: copyright, label: Copyright line, type: string, description: "Like © 2027 Your Business Name. Leave empty to build it from the year and your business name." }
+
+      - name: wording
+        label: Site wording
+        type: file
+        path: src/content/settings/wording.json
+        format: json
+        description: "The small labels used across the site, like the words above your phone number. Each one has a standard wording, used when its box is empty. Change only what doesn't fit your business."
+        fields:
+          - name: header
+            label: Header and footer
+            type: object
+            fields:
+              - { name: call, label: Words above the phone number in the header, type: string, default: Call us }
+              - { name: callShort, label: Call button on phones, type: string, default: Call }
+              - { name: services, label: What you call your services, type: string, default: Services, description: "The footer heading above your services, and the small label on each service's page. Like Services, Treatments or Programs." }
+              - { name: areas, label: Footer heading above your service areas, type: string, default: Areas we serve }
+              - { name: contact, label: Footer heading above your contact details, type: string, default: Contact }
+              - { name: allServices, label: "Link to all services (footer, when you have more than 8)", type: string, default: All services }
+              - { name: allAreas, label: "Link to all areas (footer, when you have more than 8)", type: string, default: All areas }
+          - name: trust
+            label: Trust badges and contact details
+            type: object
+            fields:
+              - { name: years, label: Years in business badge, type: string, default: "{years}+ years in business", description: "Keep {years}: it becomes the number, worked out from In business since." }
+              - { name: since, label: Small text under it, type: string, default: "Since {year}", description: "Keep {year}: it becomes the year you started." }
+              - { name: brands, label: Heading above your brands, type: string, default: Brands we use, description: "Like Brands we install, Brands we carry or Products we use." }
+              - { name: detailsTitle, label: Heading above your contact details beside a form, type: string, default: "Prefer to call?" }
+              - { name: phone, label: Words above the phone number in your contact details, type: string, default: Call us, description: "Write Call or text only if this number takes texts." }
+          - name: services
+            label: Services
+            type: object
+            fields:
+              - { name: cardLink, label: Link on each service card, type: string, default: View service }
+              - { name: listLink, label: Link on each service in a list, type: string, default: Learn more }
+              - { name: formTitle, label: "Form heading on a service's page, when the service has none of its own", type: string, default: "Ask about {service}", description: "Use {service} for the service's name. Like Get a quote for {service} or Book {service}." }
+          - name: areas
+            label: Service areas
+            type: object
+            fields:
+              - { name: label, label: "Small label above an area's heading, when the area has no region", type: string, default: Service area }
+              - { name: otherRegion, label: Heading for areas with no region, type: string, default: Also serving }
+          - name: work
+            label: Projects and offers
+            type: object
+            fields:
+              - { name: allProjects, label: Link to all projects, type: string, default: All projects }
+              - { name: projectLink, label: "Link from a project to its service", type: string, default: "About {service}", description: "Use {service} for the service's name." }
+              - { name: allOffers, label: Link to all offers, type: string, default: All offers }
+              - { name: offerButton, label: "Button on an offer, when the offer has no button text of its own", type: string, default: Claim this offer }
+          - name: blog
+            label: Blog
+            type: object
+            fields:
+              - { name: readMore, label: Link on each post in a list, type: string, default: Read more }
+              - { name: morePosts, label: Heading above other posts, type: string, default: More posts }
+              - { name: allPosts, label: Link back to all posts, type: string, default: All posts }
+          - name: notFound
+            label: "Page not found (shown for a wrong or old address)"
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, default: Page not found }
+              - { name: text, label: Text, type: string, default: "That page has moved or never existed. Try the Home page, or give us a call." }
+              - { name: button, label: Button text, type: string, default: Go to the Home page }
 
       - name: advanced
         label: Advanced
