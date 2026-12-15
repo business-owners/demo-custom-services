@@ -36,6 +36,7 @@ const services = defineCollection({
     bannerPhoto: text(),
     featured: flag(),
     order: num(),
+    group: text(),
     hidden: flag(),
     details: group({ show: show(), eyebrow: text(), title: text(), body: text(), photo: text(), photoAlt: text(), buttons: list(button) }),
     included: group({ show: show(), title: text(), items: list(z.string().nullish().transform((v) => v ?? '')).transform((v) => v.filter((i) => i.trim())) }),

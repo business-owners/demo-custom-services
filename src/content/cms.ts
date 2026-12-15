@@ -768,6 +768,7 @@ export interface Wording {
   services: {
     cardLink: string;
     listLink: string;
+    otherGroup: string;
     formTitle: string;
   };
   areas: {
@@ -791,7 +792,7 @@ export interface Wording {
     button: string;
   };
 }
-export const wording: Wording = fillBusiness(fill(wordingJson, {"header":{"call":"Call us","callShort":"Call","services":"Services","areas":"Areas we serve","contact":"Contact","allServices":"All services","allAreas":"All areas"},"trust":{"years":"{years}+ years in business","since":"Since {year}","brands":"Brands we use","detailsTitle":"Prefer to call?","phone":"Call us"},"services":{"cardLink":"View service","listLink":"Learn more","formTitle":"Ask about {service}"},"areas":{"label":"Service area","otherRegion":"Also serving"},"work":{"allProjects":"All projects","projectLink":"About {service}","allOffers":"All offers","offerButton":"Claim this offer"},"blog":{"readMore":"Read more","morePosts":"More posts","allPosts":"All posts"},"notFound":{"title":"Page not found","text":"That page has moved or never existed. Try the Home page, or give us a call.","button":"Go to the Home page"}}));
+export const wording: Wording = fillBusiness(fill(wordingJson, {"header":{"call":"Call us","callShort":"Call","services":"Services","areas":"Areas we serve","contact":"Contact","allServices":"All services","allAreas":"All areas"},"trust":{"years":"{years}+ years in business","since":"Since {year}","brands":"Brands we use","detailsTitle":"Prefer to call?","phone":"Call us"},"services":{"cardLink":"View service","listLink":"Learn more","otherGroup":"More services","formTitle":"Ask about {service}"},"areas":{"label":"Service area","otherRegion":"Also serving"},"work":{"allProjects":"All projects","projectLink":"About {service}","allOffers":"All offers","offerButton":"Claim this offer"},"blog":{"readMore":"Read more","morePosts":"More posts","allPosts":"All posts"},"notFound":{"title":"Page not found","text":"That page has moved or never existed. Try the Home page, or give us a call.","button":"Go to the Home page"}}));
 
 export interface Tracking {
   headCode: string;

@@ -6,6 +6,7 @@
   "bannerPhoto": "/src/assets/images/roof-inspections.jpg",
   "featured": false,
   "order": 5,
+  "group": "",
   "hidden": false,
   "details": {
     "show": true,

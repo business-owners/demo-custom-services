@@ -6,6 +6,7 @@
   "bannerPhoto": "/src/assets/images/roof-repair.jpg",
   "featured": true,
   "order": 2,
+  "group": "",
   "hidden": false,
   "details": {
     "show": true,

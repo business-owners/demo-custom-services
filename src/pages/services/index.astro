@@ -20,7 +20,7 @@ const order = sectionOrder(['cards', 'callBand', 'closing'] as const, copy.layou
     if (!copy[key].show) return null;
     switch (key) {
       case 'cards': return services.length > 0
-        ? <ServiceCards s={copy.cards} items={services} tone="light" />
+        ? <ServiceCards s={copy.cards} items={services} tone="light" grouped />
         : <Section tone="light"><p class="empty-state">{copy.emptyMessage || 'Our services will be listed here soon.'}</p></Section>;
       case 'callBand': return <CallBand s={copy.callBand} />;
       case 'closing': return <Closing s={copy.closing} />;

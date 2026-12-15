@@ -6,6 +6,7 @@
   "bannerPhoto": "/src/assets/images/storm-damage.jpg",
   "featured": true,
   "order": 3,
+  "group": "",
   "hidden": false,
   "details": {
     "show": true,

@@ -154,28 +154,50 @@ export const sectionOrder = <K extends string>(defaults: readonly K[], layout: s
 // More sections (open sites only): blanks filled, hidden ones left out
 export const extraSections = (value: unknown): SectionsField => fillSectionsField(value).filter((s) => !s.hidden);
 
+// ---------- Group names typed by hand (a service's Group, an area's Region) ----------
+// Capital letters and extra spaces don't make a new group: "North County" and "north  county" are one, shown in
+// the spelling used most (a tie goes to whichever entry comes first).
+const groupKey = (name: string) => name.trim().replace(/\s+/g, ' ').toLowerCase();
+const groupNames = (names: string[]) => {
+  const counts = new Map<string, Map<string, number>>();
+  for (const name of names.map((n) => n.trim().replace(/\s+/g, ' ')).filter(Boolean)) {
+    const spellings = counts.get(groupKey(name)) ?? counts.set(groupKey(name), new Map()).get(groupKey(name))!;
+    spellings.set(name, (spellings.get(name) ?? 0) + 1);
+  }
+  const chosen = new Map([...counts].map(([key, spellings]) => [key, [...spellings].sort((x, y) => y[1] - x[1])[0][0]]));
+  return (name: string) => chosen.get(groupKey(name)) ?? '';
+};
+
 // ---------- Services ----------
 const rawServices = (await load('services')).filter((s) => !s.data.hidden);
+const serviceGroupName = groupNames(rawServices.map((s) => s.data.group));
 export const services = rawServices
   .map((entry) => {
     const s = entry.data;
     const slug = s.slug || slugify(fileName(entry));
-    return { ...s, id: fileName(entry), slug, url: `/services/${slug}/`, cardPhoto: s.cardPhoto || s.bannerPhoto, bannerPhoto: s.bannerPhoto || s.cardPhoto };
+    return { ...s, id: fileName(entry), slug, url: `/services/${slug}/`, group: serviceGroupName(s.group), cardPhoto: s.cardPhoto || s.bannerPhoto, bannerPhoto: s.bannerPhoto || s.cardPhoto };
   })
   .sort(byOrder);
 uniqueAddresses('Collections → Services', services);
 export type Service = (typeof services)[number];
 const findService = (ref: string) => services.find((s) => s.id === refId(ref)) ?? null;
 export const featuredServices = services.some((s) => s.featured) ? services.filter((s) => s.featured) : services;
+// Services under their Group headings, for a long list: groups in the order their first service comes, the ones with
+// no group last. When no service has a group this is one unnamed group, and the list looks as it always did.
+export const groupServices = (items: Service[]) => {
+  const names = [...new Set(items.map((s) => s.group))].sort((x, y) => (x === '' ? 1 : 0) - (y === '' ? 1 : 0));
+  return names.map((group) => ({ group, services: items.filter((s) => s.group === group) }));
+};
 
 // ---------- Service areas, grouped by region (regions in the order they're first used, A–Z within) ----------
 const rawAreas = (await load('areas')).filter((a) => !a.data.hidden);
+const regionName = groupNames(rawAreas.map((a) => a.data.region));
 export const areas = rawAreas
   .map((entry) => {
     const ar = entry.data;
     const slug = ar.slug || slugify(fileName(entry));
     const offered = ar.services.map(findService).filter((s): s is Service => s !== null);
-    return { ...ar, id: fileName(entry), slug, url: `/areas/${slug}/`, region: ar.region.trim(), services: offered.length ? offered : services };
+    return { ...ar, id: fileName(entry), slug, url: `/areas/${slug}/`, region: regionName(ar.region), services: offered.length ? offered : services };
   })
   .sort((x, y) => x.title.localeCompare(y.title));
 uniqueAddresses('Collections → Service areas', areas);

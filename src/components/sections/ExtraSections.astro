@@ -18,7 +18,7 @@ const { sections } = Astro.props;
 {sections.map((s) => (
   s.type === 'textPhoto' ? <TextPhoto s={s} />
   : s.type === 'reasons' ? <Reasons s={s} />
-  : s.type === 'services' ? <ServiceCards s={s} items={services} />
+  : s.type === 'services' ? <ServiceCards s={s} items={services} grouped />
   : s.type === 'offers' ? <OfferCards s={s} items={featuredOffers.length ? featuredOffers : offers} />
   : s.type === 'proof' ? <Proof s={s} />
   : s.type === 'reviews' ? <Reviews s={s} items={featuredTestimonials} />

@@ -564,8 +564,8 @@ content:
         description: "Each service gets its own page, plus a card on the Services page (and on Home when Featured is on)."
         view:
           primary: title
-          fields: [ title, featured, order, hidden ]
-          sort: [ order, title ]
+          fields: [ title, group, featured, order, hidden ]
+          sort: [ order, title, group ]
           default: { sort: order, order: asc }
         fields:
           - { name: title, label: Service name, type: string, required: true }
@@ -575,6 +575,7 @@ content:
           - { name: bannerPhoto, component: photo, label: Banner photo, description: "Top of the service page. Leave empty to use the card photo." }
           - { name: featured, label: Featured on Home, type: boolean, default: false, description: "On: this service gets a card on the Home page. If no service is featured, Home shows them all." }
           - { name: order, label: Position in lists, type: number, description: "1 shows first. Use 10, 20, 30 so you can fit one in later. Empty counts as 0 and comes first." }
+          - { name: group, label: "Group (optional)", type: string, description: "For a long list of services. Like Repairs or Installation. Services with the same group sit together under that heading on the Services page, so type it the same way each time (capital letters and extra spaces don't matter). Leave it empty on every service for one plain list." }
           - { name: hidden, label: "Hide this service (use this instead of deleting)", type: boolean, default: false, description: "On: the service comes off the site, and the projects, reviews, offers and areas linked to it stay safe. Turn it off to bring it back." }
           - { name: details, component: textPhoto, label: About this service section }
           - name: included
@@ -710,7 +711,7 @@ content:
         fields:
           - { name: title, label: Town or area, type: string, required: true }
           - { name: headline, label: "Page heading (optional)", type: string, description: "Like Your main service in Cedar Ridge. Leave empty for: Your business name in Cedar Ridge." }
-          - { name: region, label: "Region (optional)", type: string, description: "Like North County. Areas are grouped by region on the site." }
+          - { name: region, label: "Region (optional)", type: string, description: "Like North County. Areas with the same region are listed together on the site, so type it the same way each time (capital letters and extra spaces don't matter). This list is sorted by region, so a misspelled one stands out." }
           - { name: intro, label: Intro text, type: text, required: true, description: "A sentence or two about working in this area. Shown under the page heading, and in Google when the Google description below is empty." }
           - { name: body, label: More about this area (optional), type: text, description: Leave a blank line between paragraphs. }
           - { name: services, label: "Services offered here (leave empty for all)", type: reference, list: true, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" } }
@@ -1148,6 +1149,7 @@ content:
             fields:
               - { name: cardLink, label: Link on each service card, type: string, default: View service }
               - { name: listLink, label: Link on each service in a list, type: string, default: Learn more }
+              - { name: otherGroup, label: "Heading for services with no group, when other services have one", type: string, default: More services }
               - { name: formTitle, label: "Form heading on a service's page, when the service has none of its own", type: string, default: "Ask about {service}", description: "Use {service} for the service's name. Like Get a quote for {service} or Book {service}." }
           - name: areas
             label: Service areas

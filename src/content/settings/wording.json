@@ -18,6 +18,7 @@
   "services": {
     "cardLink": "View service",
     "listLink": "Learn more",
+    "otherGroup": "More services",
     "formTitle": "Get a free {service} estimate"
   },
   "areas": {

@@ -6,6 +6,7 @@
   "bannerPhoto": "/src/assets/images/gutters.jpg",
   "featured": true,
   "order": 4,
+  "group": "",
   "hidden": false,
   "details": {
     "show": true,

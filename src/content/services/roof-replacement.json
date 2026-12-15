@@ -6,6 +6,7 @@
   "bannerPhoto": "/src/assets/images/roof-replacement.jpg",
   "featured": true,
   "order": 1,
+  "group": "",
   "hidden": false,
   "details": {
     "show": true,
