@@ -137,7 +137,9 @@ export const hours = {
 };
 
 // ---------- Announcement bar: shown between its dates ----------
-const a = announcementJson;
+// A date from the CMS's date picker, as 2027-04-30. Empty, or anything that isn't a date, is '' (no date).
+const day = (value: unknown) => (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value.trim()) ? value.trim().slice(0, 10) : '');
+const a = { ...announcementJson, from: day(announcementJson.from), until: day(announcementJson.until) };
 export const announcement = a.show && a.text.trim() && (!a.from || a.from <= today) && (!a.until || a.until >= today)
   ? { text: a.text.trim(), linkLabel: a.linkLabel.trim(), linkUrl: realLink(a.linkUrl) }
   : null;

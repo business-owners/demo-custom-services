@@ -1063,8 +1063,9 @@ content:
           - { name: text, label: Announcement, type: string, description: "Like Spring special: $50 off through April 30" }
           - { name: linkLabel, label: "Link text (optional)", type: string }
           - { name: linkUrl, component: link, label: "Link (optional)" }
-          - { name: from, label: "Show from (optional)", type: string, description: "Like 2027-03-01. Leave empty to show it now.", pattern: { regex: '^$|^\d{4}-\d{2}-\d{2}$', message: "Write the date like 2027-03-01" } }
-          - { name: until, label: "Show until (optional)", type: string, description: "Like 2027-04-30. Leave empty to keep showing it.", pattern: { regex: '^$|^\d{4}-\d{2}-\d{2}$', message: "Write the date like 2027-04-30" } }
+          # default: "" keeps an empty date empty. Without it Pages CMS fills in today's date, and the bar would start or stop today.
+          - { name: from, label: "Show from (optional)", type: date, default: "", options: { format: yyyy-MM-dd }, description: "The first day the bar shows. Leave empty to show it now." }
+          - { name: until, label: "Show until (optional)", type: date, default: "", options: { format: yyyy-MM-dd }, description: "The last day the bar shows. Leave empty to keep showing it." }
 
       - name: look
         label: Look, menu & footer
