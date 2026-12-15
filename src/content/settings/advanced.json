@@ -2,5 +2,6 @@
   "calendarTimezone": "America/Chicago",
   "layoutMode": "locked",
   "googlePlaceId": "",
-  "businessType": "RoofingContractor"
+  "businessType": "RoofingContractor",
+  "checkedFor": "demo-custom-services"
 }

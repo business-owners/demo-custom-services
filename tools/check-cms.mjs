@@ -1,8 +1,9 @@
 // CMS CONFIG CHECK — npm run check:cms
 // Makes sure .pages.yml describes every key in every content file.
 // Pages CMS rewrites files from its schema, so an undeclared key could be lost on the next save.
-// Also checks that image paths point at real files, warns about links to entries that no longer exist, and generates
-// src/content/cms.ts (see below). `--types-only` just generates that file (used by `npm run dev`).
+// Also checks that image paths point at real files and that the developer settings were gone through for this site,
+// warns about links to entries that no longer exist, and generates src/content/cms.ts (see below).
+// `--types-only` just generates that file (used by `npm run dev`).
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
@@ -201,15 +202,40 @@ const cmsPath = path.join(root, 'src/content/cms.ts');
 if (!fs.existsSync(cmsPath) || fs.readFileSync(cmsPath, 'utf8') !== cmsTs) fs.writeFileSync(cmsPath, cmsTs);
 if (process.argv.includes('--types-only')) process.exit(0);
 
+const advancedFile = 'src/content/settings/advanced.json';
+const advanced = JSON.parse(fs.readFileSync(path.join(root, advancedFile), 'utf8'));
+
 // Locked layout: every "# layout-control" line in .pages.yml must match layoutMode in settings/advanced.json
 // (hidden on a locked site, shown on an open one). A template update can bring in lines of the other mode.
 {
-  const advanced = JSON.parse(fs.readFileSync(path.join(root, 'src/content/settings/advanced.json'), 'utf8'));
   const mode = advanced.layoutMode || 'locked';
   const wrong = fs.readFileSync(path.join(root, '.pages.yml'), 'utf8').split('\n')
     .map((line, i) => ({ line, n: i + 1 }))
     .filter(({ line }) => /^\s*- \{.*# layout-control/.test(line) && !line.includes(`hidden: ${mode === 'locked'}`));
   if (wrong.length) problems.push(`.pages.yml lines ${wrong.map((w) => w.n).join(', ')} don't match layout mode "${mode}". Run: node tools/layout-mode.mjs ${mode}`);
+}
+
+// Developer settings (settings/advanced.json) aren't in the CMS, so nobody sees them again after setup, and a new
+// site starts with whatever the site it was copied from had: its kind of business for Google, its time zone.
+// `checkedFor` records which site they were last gone through for, and must name this one (`worker` in
+// site.platform.json). Neither file is in the CMS, so an owner's save can never trip this: only setting up a site can.
+{
+  const zone = String(advanced.calendarTimezone ?? '').trim();
+  if (zone) {
+    try { new Intl.DateTimeFormat('en-US', { timeZone: zone }); }
+    catch { problems.push(`${advancedFile}: calendarTimezone "${zone}" isn't a time zone. Use a name like America/Chicago, America/New_York, America/Denver or America/Los_Angeles.`); }
+  }
+  const type = String(advanced.businessType ?? '').trim();
+  if (type && !/^[A-Z][A-Za-z0-9]*$/.test(type)) problems.push(`${advancedFile}: businessType "${type}" isn't a schema.org type. Write it as one word with no spaces, exactly as https://schema.org/LocalBusiness lists it, or leave it empty.`);
+
+  const platformFile = path.join(root, 'site.platform.json');
+  const worker = fs.existsSync(platformFile) ? String(JSON.parse(fs.readFileSync(platformFile, 'utf8')).worker ?? '').trim() : '';
+  const checkedFor = String(advanced.checkedFor ?? '').trim();
+  if (worker && checkedFor !== worker) {
+    problems.push(`${advancedFile} ${checkedFor ? `was last checked for "${checkedFor}", but this site is "${worker}"` : `hasn't been checked for this site ("${worker}")`}. `
+      + `Its settings aren't in the CMS, so go through them for this business: businessType (the kind of business Google is told: now ${type ? `"${type}"` : 'empty, which means LocalBusiness'}), `
+      + `calendarTimezone (now "${zone || 'America/Chicago'}"), country and currency. Then set "checkedFor": "${worker}" in that file. SETUP.md, step 4.`);
+  }
 }
 
 // Cloudflare won't deploy a single file over 25 MiB, so catch oversized uploads here with a clear message

@@ -32,7 +32,7 @@ The template's history contains only sample content and code (never another clie
 
 ## 2. Rename the project
 
-- `wrangler.jsonc` → `"name"`: the Cloudflare Worker name, for example `northside-hvac`. It must match the Worker you create in step 5.
+- `site.platform.json` → `"worker"`: the Cloudflare Worker name, for example `northside-hvac`. Then run `npm run sync`, which writes it into `wrangler.jsonc` (a managed file: never edit it by hand). The next `npm run build` stops and asks you to go through the developer settings for this business (step 4): that is expected.
 - `package.json` → `"name"` and `"description"`.
 - `README.md` → the title and first paragraph.
 - `AGENTS.md` → the "What this is" paragraph: the business's name, trade and service area.
@@ -56,7 +56,11 @@ Everything under `src/content/` is fictional sample data. Replace it with the cl
 - [ ] **Settings → Business info:** name, short name, phone, email, address (street only if customers visit), where you work, quote button, trust badges (year founded, licensed and insured, license number, warranty, certification logos), review summary (rating and count from Google), 24/7 badge, financing line, social media.
 - [ ] **Settings → Business hours** and **Settings → Announcement bar** (off unless there's a promotion).
 - [ ] **Settings → Look, menu & footer:** logo, colors, menu, footer text and extra footer links.
-- [ ] **Live address** in `site.platform.json` (`url`). **Developer settings** in `src/content/settings/advanced.json` (not in the CMS, so clients can't change them by accident): `calendarTimezone` (the business's time zone, used for the announcement dates), `country`, `currency` (outside the US), `turnstileSiteKey`, `analyticsToken`, and `layoutMode` (leave it `locked`; see below).
+- [ ] **Live address** in `site.platform.json` (`url`). **Developer settings** in `src/content/settings/advanced.json` (not in the CMS, so clients can't change them by accident, and nobody sees them again after setup). The sample's values are for a roofer in the Central time zone, so go through each one:
+  - `businessType`: the kind of business Google is told, as a schema.org type from https://schema.org/LocalBusiness. For home services: `RoofingContractor`, `HVACBusiness`, `Plumber`, `Electrician`, `GeneralContractor`, `HousePainter`, `Locksmith`, `MovingCompany`. A trade with no type of its own (lawn care, cleaning, pest control) uses `HomeAndConstructionBusiness`, or leave it empty for plain `LocalBusiness`. Pick the most exact one that fits; a wrong one tells Google the business is something it isn't.
+  - `calendarTimezone`: the business's time zone, like `America/New_York`. It decides which day it is for the announcement's dates and for offers ending.
+  - `country` and `currency` (outside the US), `turnstileSiteKey`, `analyticsToken`, and `layoutMode` (leave it `locked`; see below).
+  - `checkedFor`: when the values above are right for this business, set it to the site's Worker name (`worker` in `site.platform.json`). `npm run build` stops until it matches, so a new site can't go live with the sample's settings.
 - [ ] **Services:** one entry per service, with a short description, optional price, photos, What's included, questions and a quote form. Mark 3–4 as *Featured on Home* (2 or 4 look best).
 - [ ] **Service areas:** one entry per town or neighborhood, with a *Region* (county or side of town) to group them. Each gets its own page, which helps local search.
 - [ ] **Offers:** 2–4 current specials (Offers in the CMS menu), with end dates where they apply. Mark up to 3 as *Featured on Home*, and link each to its services. Ended offers disappear by themselves.
@@ -177,6 +181,7 @@ Then:
 1. **Conflicts** are almost always in `src/content/`, which belongs to the client: keep the client's version (`git checkout --ours src/content/<file>`). Code conflicts mean the client's code was changed; keep those changes to a minimum so updates stay easy.
 2. Run `node tools/migrate-content.mjs` (safe to run more than once). It makes the one-time content changes a template update needs and says what it changed. Today that is one thing: page addresses now come from each entry's file name rather than its title, so it writes the address a page has today into its *Advanced: page address* box wherever the two differ (every blog post, and any service, area or offer that was renamed after it was added). Nothing moves.
    - Also check the Google description of each fixed page (Home, About, Services…): it is now required, 70 to 160 characters. `npm run build` names any that is empty.
+   - If `npm run build` says the developer settings haven't been checked for this site: go through `businessType`, `calendarTimezone`, `country` and `currency` in `src/content/settings/advanced.json` as in step 4, then set `checkedFor` to the site's Worker name. It asks once.
 3. `npm run build`, push the branch, check its preview, and merge the pull request.
 
 **A client created with GitHub's *Use this template* button** (no shared history) can be connected once: add the remote, then `git merge upstream/main --allow-unrelated-histories` and resolve every conflict by keeping the client's content and the template's code. After that, normal updates work. For a test site, it's usually simpler to recreate it from step 1.
