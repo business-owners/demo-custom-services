@@ -178,7 +178,7 @@ export const services = rawServices
     return { ...s, id: fileName(entry), slug, url: `/services/${slug}/`, group: serviceGroupName(s.group), cardPhoto: s.cardPhoto || s.bannerPhoto, bannerPhoto: s.bannerPhoto || s.cardPhoto };
   })
   .sort(byOrder);
-uniqueAddresses('Collections → Services', services);
+uniqueAddresses('Your content → Services', services);
 export type Service = (typeof services)[number];
 const findService = (ref: string) => services.find((s) => s.id === refId(ref)) ?? null;
 export const featuredServices = services.some((s) => s.featured) ? services.filter((s) => s.featured) : services;
@@ -200,7 +200,7 @@ export const areas = rawAreas
     return { ...ar, id: fileName(entry), slug, url: `/areas/${slug}/`, region: regionName(ar.region), services: offered.length ? offered : services };
   })
   .sort((x, y) => x.title.localeCompare(y.title));
-uniqueAddresses('Collections → Service areas', areas);
+uniqueAddresses('Your content → Service areas', areas);
 export type Area = (typeof areas)[number];
 const findArea = (ref: string) => areas.find((x) => x.id === refId(ref)) ?? null;
 export const areaGroups = (() => {
@@ -224,7 +224,7 @@ export const offers = (await load('offers'))
     };
   })
   .sort(byOrder);
-uniqueAddresses('Collections → Offers', offers);
+uniqueAddresses('Your content → Offers', offers);
 export type Offer = (typeof offers)[number];
 export const featuredOffers = offers.filter((o) => o.featured);
 export const offersFor = (service: Service) => offers.filter((o) => o.serviceIds.includes(service.id));
@@ -286,7 +286,7 @@ export const posts = (await load('posts'))
     };
   })
   .sort((x, y) => y.date.getTime() - x.date.getTime());
-uniqueAddresses('Collections → Blog posts', posts);
+uniqueAddresses('Your content → Blog posts', posts);
 export type Post = (typeof posts)[number];
 
 // ---------- Forms (Formspree): CMS → Forms. Pages pick one with a "Form" field. ----------

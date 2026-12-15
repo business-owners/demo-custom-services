@@ -145,7 +145,7 @@ components:
   form:
     type: reference
     label: Form
-    description: "Which form to show here (Collections → Forms). Leave empty for no form."
+    description: "Which form to show here (Your content → Forms). Leave empty for no form."
     options:
       collection: forms
       search: title
@@ -316,7 +316,7 @@ components:
           - { name: title, label: Heading, type: string }
           - { name: body, label: Text, type: text }
           - { name: buttons, component: buttons }
-  # ---- Form fields (Collections → Forms → Fields) ----
+  # ---- Form fields (Your content → Forms → Fields) ----
   formLabel: { type: string, label: Label, description: "The question, as visitors see it. Also how the answer is labeled in the email you receive, so each field needs its own label." }
   formHelp: { type: string, label: Help text, description: "Optional. A short hint shown under the label." }
   formRequired: { type: boolean, label: Required, default: false, description: "On: the form can't be sent without it. Off: the label says (optional)." }
@@ -374,14 +374,14 @@ content:
               - { name: formTitle, label: Form card heading, type: string }
               - { name: formIntro, label: Form card text, type: text }
           - { name: intro, component: textPhoto, label: Intro section }
-          - { name: services, component: heading, label: Services section, description: "Shows your services marked Featured on Home (Collections → Services)." }
-          - { name: offers, component: headingOnly, label: Offers section, description: "Shows your offers marked Featured on Home (Collections → Offers). It hides itself when there are none." }
+          - { name: services, component: heading, label: Services section, description: "Shows your services marked Featured on Home (Your content → Services)." }
+          - { name: offers, component: headingOnly, label: Offers section, description: "Shows your offers marked Featured on Home (Your content → Offers). It hides itself when there are none." }
           - { name: reasons, component: reasons, label: Why choose us section, description: "Also shown, as a short list, on every service area's page." }
           - { name: callBand, component: callBand, label: Call-us band }
-          - { name: reviews, component: headingOnly, label: Reviews section, description: "Shows your testimonials marked Featured (Collections → Testimonials)." }
+          - { name: reviews, component: headingOnly, label: Reviews section, description: "Shows your reviews marked Featured (Your content → Reviews)." }
           - { name: proof, component: headingOnly, label: Certifications and brands section, description: "Shows the certifications and brands in Settings → Business info → Trust badges." }
-          - { name: projects, component: headingOnly, label: Recent projects section, description: "Shows your 6 most recent projects (Collections → Projects)." }
-          - { name: areas, component: heading, label: Areas we serve section, description: "Lists your service areas, grouped by region (Collections → Service areas)." }
+          - { name: projects, component: headingOnly, label: Recent projects section, description: "Shows your 6 most recent projects (Your content → Projects)." }
+          - { name: areas, component: heading, label: Areas we serve section, description: "Lists your service areas, grouped by region (Your content → Service areas)." }
           - { name: faq, component: faq, label: Questions and answers section }
           - { name: closing, component: closing, label: Closing invitation (band at the bottom) }
           - { name: seo, component: seo }
@@ -396,7 +396,7 @@ content:
           - { name: hero, component: banner }
           - { name: story, component: textPhoto, label: Our story section }
           - { name: reasons, component: reasons, label: What we stand for section }
-          - { name: team, component: heading, label: Our team section, description: "Shows the people in Collections → Team." }
+          - { name: team, component: heading, label: Our team section, description: "Shows the people in Your content → Team." }
           - { name: reviews, component: headingOnly, label: Reviews section }
           - { name: closing, component: closing }
           - { name: seo, component: seo }
@@ -408,7 +408,7 @@ content:
         type: file
         path: src/content/pages/services.json
         format: json
-        description: "The /services/ page. To add or edit a service, use Collections → Services."
+        description: "The /services/ page. To add or edit a service, use Your content → Services."
         fields:
           - { name: hero, component: banner }
           - { name: cards, component: heading, label: Service cards section }
@@ -424,7 +424,7 @@ content:
         type: file
         path: src/content/pages/projects.json
         format: json
-        description: "The /projects/ gallery page. To add a project, use Collections → Projects."
+        description: "The /projects/ gallery page. To add a project, use Your content → Projects."
         fields:
           - { name: hero, component: banner }
           - { name: emptyMessage, label: Message when there are no projects yet, type: string }
@@ -436,7 +436,7 @@ content:
         type: file
         path: src/content/pages/offers.json
         format: json
-        description: "The /offers/ page. To add an offer, use Collections → Offers. Each offer's own page uses the form below."
+        description: "The /offers/ page. To add an offer, use Your content → Offers. Each offer's own page uses the form below."
         fields:
           - { name: hero, component: banner }
           - { name: emptyMessage, label: Message when there are no offers, type: string }
@@ -458,7 +458,7 @@ content:
           - name: list
             label: Areas list section
             type: object
-            description: "Lists your service areas, grouped by region (Collections → Service areas)."
+            description: "Lists your service areas, grouped by region (Your content → Service areas)."
             fields:
               - { name: show, component: show }
               - { name: title, label: Heading, type: string }
@@ -471,7 +471,7 @@ content:
           - { name: formIntro, label: Side panel form text, type: text }
           - { name: projects, component: headingOnly, label: "Projects section (on each area's page)", description: "The projects linked to that area. Left out when there are none. Use {area} for the town, like Projects in {area}." }
           - { name: proof, component: headingOnly, label: Certifications and brands section, description: "On this page and on every area's page. Shows the certifications and brands in Settings → Business info → Trust badges." }
-          - { name: reviews, component: headingOnly, label: Reviews section, description: "On this page and on every area's page. An area's page shows the testimonials linked to that area first, then your featured ones." }
+          - { name: reviews, component: headingOnly, label: Reviews section, description: "On this page and on every area's page. An area's page shows the reviews linked to that area first, then your featured ones." }
           - { name: closing, component: closing }
           - { name: seo, component: seo }
 
@@ -495,7 +495,7 @@ content:
         type: file
         path: src/content/pages/blog.json
         format: json
-        description: "The banner of the /blog/ page. To write a post, use Collections → Blog posts."
+        description: "The banner of the /blog/ page. To write a post, use Your content → Blog posts."
         fields:
           - { name: hero, component: banner }
           - { name: emptyMessage, label: Message when there are no posts yet, type: string }
@@ -548,7 +548,7 @@ content:
               - { name: body, label: Text, type: text, description: Leave a blank line between paragraphs. }
           - { name: seo, component: seo }
   - name: collections
-    label: Collections
+    label: Your content
     type: group
     items:
       
@@ -585,9 +585,9 @@ content:
               - { name: show, component: show }
               - { name: title, label: Heading, type: string }
               - { name: items, label: "Items (one per line)", type: string, list: true }
-          - { name: offers, component: headingOnly, label: Offers section, description: "Shows offers linked to this service (Collections → Offers). It hides itself when there are none." }
-          - { name: projects, component: headingOnly, label: Projects section, description: "Shows projects linked to this service (Collections → Projects)." }
-          - { name: reviews, component: headingOnly, label: Reviews section, description: "Shows testimonials linked to this service (Collections → Testimonials)." }
+          - { name: offers, component: headingOnly, label: Offers section, description: "Shows offers linked to this service (Your content → Offers). It hides itself when there are none." }
+          - { name: projects, component: headingOnly, label: Projects section, description: "Shows projects linked to this service (Your content → Projects)." }
+          - { name: reviews, component: headingOnly, label: Reviews section, description: "Shows reviews linked to this service (Your content → Reviews)." }
           - { name: faq, component: faq, label: Questions and answers section }
           - name: quote
             label: Quote request section
@@ -601,6 +601,91 @@ content:
           - { name: seo, component: seoOptional }
           - { name: layout, label: "Advanced: section order", type: select, list: true, options: { values: [ details, included, offers, projects, reviews, faq, quote ] }, hidden: true } # layout-control
           - { name: extraSections, component: sections, hidden: true } # layout-control
+
+      # -------------------------------------------------------------------------------------------
+      # SERVICE AREAS — each one gets a page at /areas/<town>/
+      # -------------------------------------------------------------------------------------------
+      - name: areas
+        label: Service areas
+        type: collection
+        path: src/content/areas
+        format: json
+        filename: "{fields.title}.json"
+        description: "The towns or neighborhoods you serve. Each one gets its own page, which helps people find you on Google."
+        view:
+          primary: title
+          fields: [ title, region, hidden ]
+          sort: [ region, title ]
+          default: { sort: title, order: asc }
+        fields:
+          - { name: title, label: Town or area, type: string, required: true }
+          - { name: headline, label: "Page heading (optional)", type: string, description: "Like Your main service in Cedar Ridge. Leave empty for: Your business name in Cedar Ridge." }
+          - { name: region, label: "Region (optional)", type: string, description: "Like North County. Areas with the same region are listed together on the site, so type it the same way each time (capital letters and extra spaces don't matter). This list is sorted by region, so a misspelled one stands out." }
+          - { name: intro, label: Intro text, type: text, required: true, description: "A sentence or two about working in this area. Shown under the page heading, and in Google when the Google description below is empty." }
+          - { name: body, label: More about this area (optional), type: text, description: Leave a blank line between paragraphs. }
+          - { name: services, label: "Services offered here (leave empty for all)", type: reference, list: true, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" } }
+          - { name: hidden, label: "Hide this area (use this instead of deleting)", type: boolean, default: false, description: "On: the area comes off the site, and the projects linked to it stay safe. Turn it off to bring it back." }
+          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty and the page keeps the address it was given when you added it, like /areas/lakeside/, even if you change its name later. Changing this moves the page, so ask BusinessOwners.com first: they make sure the old address keeps working." }
+          - { name: seo, component: seoOptional }
+
+      # -------------------------------------------------------------------------------------------
+      # PROJECTS — the photo gallery
+      # -------------------------------------------------------------------------------------------
+      - name: projects
+        label: Projects
+        type: collection
+        path: src/content/projects
+        format: json
+        filename: "{fields.title}.json"
+        description: "Jobs you're proud of. They fill the Projects page, the Home page and the service they belong to."
+        view:
+          primary: title
+          fields: [ title, date, hidden ]
+          sort: [ date, title ]
+          default: { sort: date, order: desc }
+        fields:
+          - { name: title, label: Project name, type: string, required: true, description: "What you did and where, like Kitchen remodel on Elm Street" }
+          - { name: date, label: Finished on, type: date, required: true, options: { format: yyyy-MM-dd }, description: "Newest projects are shown first." }
+          - { name: photos, component: photo, label: "Photos (the first one is the cover; the first 5 are shown)", list: true }
+          - { name: summary, label: Short description, type: text }
+          - { name: service, label: Service, type: reference, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the project on that service's page." }
+          - { name: area, label: Service area, type: reference, options: { collection: areas, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional." }
+          - { name: hidden, label: Hide this project, type: boolean, default: false }
+
+      # -------------------------------------------------------------------------------------------
+      # REVIEWS (the collection and its folder are still named testimonials)
+      # -------------------------------------------------------------------------------------------
+      - name: testimonials
+        label: Reviews
+        type: collection
+        path: src/content/testimonials
+        format: json
+        filename: "{fields.name}.json"
+        description: "What customers say. Featured ones appear on the Home page; linked ones on their service's page."
+        view:
+          primary: name
+          fields: [ name, rating, featured, hidden ]
+          sort: [ order, name ]
+          default: { sort: order, order: asc }
+        fields:
+          - { name: quote, label: What they said, type: text, required: true }
+          - { name: name, label: Customer name, type: string, required: true, description: "Ask first. First name and last initial is common, like Dana R." }
+          - { name: detail, label: "Detail (optional)", type: string, description: "Like Homeowner, Lakeside" }
+          - name: rating
+            label: Star rating
+            type: select
+            default: "5"
+            options:
+              values:
+                - { name: "5", label: 5 stars }
+                - { name: "4", label: 4 stars }
+                - { name: "3", label: 3 stars }
+                - { name: none, label: No stars }
+          - { name: service, label: Service, type: reference, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the review on that service's page." }
+          - { name: area, label: Service area, type: reference, options: { collection: areas, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the review first on that area's page." }
+          - { name: featured, label: Featured on Home, type: boolean, default: false, description: "On: shown on the Home, About and area pages. If no review is featured, the first three are shown." }
+          - { name: order, label: Position in lists, type: number, description: "1 shows first. Use 10, 20, 30 so you can fit one in later. Empty counts as 0 and comes first." }
+          - { name: hidden, label: Hide this review, type: boolean, default: false }
 
       # -------------------------------------------------------------------------------------------
       # OFFERS — promotions; each one gets a page at /offers/<name>/ and they're all listed at /offers/
@@ -633,91 +718,6 @@ content:
           - { name: order, label: Position in lists, type: number, description: "1 shows first. Use 10, 20, 30 so you can fit one in later. Empty counts as 0 and comes first." }
           - { name: hidden, label: Hide this offer, type: boolean, default: false }
           - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty and the offer keeps the address it was given when you added it, even if you change its name later." }
-
-      # -------------------------------------------------------------------------------------------
-      # PROJECTS — the photo gallery
-      # -------------------------------------------------------------------------------------------
-      - name: projects
-        label: Projects
-        type: collection
-        path: src/content/projects
-        format: json
-        filename: "{fields.title}.json"
-        description: "Jobs you're proud of. They fill the Projects page, the Home page and the service they belong to."
-        view:
-          primary: title
-          fields: [ title, date, hidden ]
-          sort: [ date, title ]
-          default: { sort: date, order: desc }
-        fields:
-          - { name: title, label: Project name, type: string, required: true, description: "What you did and where, like Kitchen remodel on Elm Street" }
-          - { name: date, label: Finished on, type: date, required: true, options: { format: yyyy-MM-dd }, description: "Newest projects are shown first." }
-          - { name: photos, component: photo, label: "Photos (the first one is the cover; the first 5 are shown)", list: true }
-          - { name: summary, label: Short description, type: text }
-          - { name: service, label: Service, type: reference, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the project on that service's page." }
-          - { name: area, label: Service area, type: reference, options: { collection: areas, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional." }
-          - { name: hidden, label: Hide this project, type: boolean, default: false }
-
-      # -------------------------------------------------------------------------------------------
-      # TESTIMONIALS
-      # -------------------------------------------------------------------------------------------
-      - name: testimonials
-        label: Testimonials
-        type: collection
-        path: src/content/testimonials
-        format: json
-        filename: "{fields.name}.json"
-        description: "What customers say. Featured ones appear on the Home page; linked ones on their service's page."
-        view:
-          primary: name
-          fields: [ name, rating, featured, hidden ]
-          sort: [ order, name ]
-          default: { sort: order, order: asc }
-        fields:
-          - { name: quote, label: What they said, type: text, required: true }
-          - { name: name, label: Customer name, type: string, required: true, description: "Ask first. First name and last initial is common, like Dana R." }
-          - { name: detail, label: "Detail (optional)", type: string, description: "Like Homeowner, Lakeside" }
-          - name: rating
-            label: Star rating
-            type: select
-            default: "5"
-            options:
-              values:
-                - { name: "5", label: 5 stars }
-                - { name: "4", label: 4 stars }
-                - { name: "3", label: 3 stars }
-                - { name: none, label: No stars }
-          - { name: service, label: Service, type: reference, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the review on that service's page." }
-          - { name: area, label: Service area, type: reference, options: { collection: areas, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the review first on that area's page." }
-          - { name: featured, label: Featured on Home, type: boolean, default: false, description: "On: shown on the Home, About and area pages. If no testimonial is featured, the first three are shown." }
-          - { name: order, label: Position in lists, type: number, description: "1 shows first. Use 10, 20, 30 so you can fit one in later. Empty counts as 0 and comes first." }
-          - { name: hidden, label: Hide this testimonial, type: boolean, default: false }
-
-      # -------------------------------------------------------------------------------------------
-      # SERVICE AREAS — each one gets a page at /areas/<town>/
-      # -------------------------------------------------------------------------------------------
-      - name: areas
-        label: Service areas
-        type: collection
-        path: src/content/areas
-        format: json
-        filename: "{fields.title}.json"
-        description: "The towns or neighborhoods you serve. Each one gets its own page, which helps people find you on Google."
-        view:
-          primary: title
-          fields: [ title, region, hidden ]
-          sort: [ region, title ]
-          default: { sort: title, order: asc }
-        fields:
-          - { name: title, label: Town or area, type: string, required: true }
-          - { name: headline, label: "Page heading (optional)", type: string, description: "Like Your main service in Cedar Ridge. Leave empty for: Your business name in Cedar Ridge." }
-          - { name: region, label: "Region (optional)", type: string, description: "Like North County. Areas with the same region are listed together on the site, so type it the same way each time (capital letters and extra spaces don't matter). This list is sorted by region, so a misspelled one stands out." }
-          - { name: intro, label: Intro text, type: text, required: true, description: "A sentence or two about working in this area. Shown under the page heading, and in Google when the Google description below is empty." }
-          - { name: body, label: More about this area (optional), type: text, description: Leave a blank line between paragraphs. }
-          - { name: services, label: "Services offered here (leave empty for all)", type: reference, list: true, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" } }
-          - { name: hidden, label: "Hide this area (use this instead of deleting)", type: boolean, default: false, description: "On: the area comes off the site, and the projects linked to it stay safe. Turn it off to bring it back." }
-          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty and the page keeps the address it was given when you added it, like /areas/lakeside/, even if you change its name later. Changing this moves the page, so ask BusinessOwners.com first: they make sure the old address keeps working." }
-          - { name: seo, component: seoOptional }
 
       # -------------------------------------------------------------------------------------------
       # TEAM and BLOG
@@ -951,7 +951,7 @@ content:
             fields:
               - { name: label, label: Button text, type: string, default: Contact us, description: "Like Get a free estimate, Book a visit or Request service." }
               - { name: url, component: link, label: Button link, default: /contact/ }
-          - { name: mainForm, component: form, label: Main form, description: "The form on a service's page when that service has none picked (Collections → Forms). Leave empty for no form there." }
+          - { name: mainForm, component: form, label: Main form, description: "The form on a service's page when that service has none picked (Your content → Forms). Leave empty for no form there." }
           - name: trust
             label: Trust badges
             type: object

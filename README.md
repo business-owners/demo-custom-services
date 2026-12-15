@@ -111,7 +111,7 @@ New editors can open **Start here** at the top of Pages CMS for a two-minute gui
 | Add a certification, award or brand you install | **Settings → Business info → Trust badges** |
 | Add or change a service (creates its page) | **Services → Add an entry**. Turn on *Featured on Home* to show it on the Home page. |
 | Add a finished job to the gallery | **Projects → Add an entry**: photos, the date, and the service and area it belongs to |
-| Add a review | **Testimonials → Add an entry**. *Featured on Home* shows it on Home; *Service* shows it on that service's page. |
+| Add a review | **Your content → Reviews → Add an entry**. *Featured on Home* shows it on Home; *Service* shows it on that service's page. |
 | Add a town you serve (creates its page) | **Service areas → Add an entry**, with a *Region* to group it |
 | Change the wording or photos of a page | **Home page**, or **Pages** → the page. Each section is a group, in page order. |
 | Take a section off a page for now | Turn off **Show this section** in that section. Everything in it is kept. |
