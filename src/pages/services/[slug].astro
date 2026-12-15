@@ -45,7 +45,7 @@ const jsonLd = {
       case 'projects': return <ProjectGrid s={s.projects} items={projectsFor(s)} />;
       case 'reviews': return <Reviews s={s.reviews} items={testimonialsFor(s)} />;
       case 'faq': return <Faq s={s.faq} tone="light" />;
-      case 'quote': return <QuoteSection id="quote" title={s.quote.title || `Get a free ${s.title.toLowerCase()} estimate`} body={s.quote.body} form={s.quote.form} source={s.title} selected={s.title} tone="white" />;
+      case 'quote': return <QuoteSection id="quote" title={s.quote.title || `Get a free ${s.title.toLowerCase()} estimate`} body={s.quote.body} form={s.quote.form || site.mainForm} source={s.title} selected={s.title} tone="white" />;
     }
   })}
   <ExtraSections sections={extraSections(s.extraSections)} />

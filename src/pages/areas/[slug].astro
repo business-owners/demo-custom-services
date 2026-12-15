@@ -1,7 +1,8 @@
 ---
 // AREA PAGE — one page per entry in Service areas, at /areas/<slug>/: the area's own text, the services offered
 // there, why customers choose the business, nearby areas, and the side panel (quote form, rating, an offer, a review).
-// Projects show only when some are linked to the area. Shared wording: CMS → Pages → Service areas page.
+// Projects show only when some are linked to the area; reviews linked to the area come first. Shared wording:
+// CMS → Pages → Service areas page (the reasons list is the Home page's).
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -18,7 +19,7 @@ import Proof from '../../components/sections/Proof.astro';
 import Reviews from '../../components/sections/Reviews.astro';
 import Closing from '../../components/sections/Closing.astro';
 import { areasPage as copy, home } from '../../content/cms';
-import { site, areas, projects, featuredTestimonials, paras, businessType, type Area } from '../../lib/data';
+import { site, areas, projects, testimonialsForArea, paras, businessType, type Area } from '../../lib/data';
 
 export const getStaticPaths = () => areas.map((area) => ({ params: { slug: area.slug }, props: { area } }));
 interface Props { area: Area }
@@ -49,8 +50,8 @@ const jsonLd = { '@context': 'https://schema.org', '@type': businessType, '@id':
     </div>
   </Section>
   <ProjectGrid s={{ eyebrow: 'Recent work', title: `Projects in ${area.title}` }} items={here} />
-  {home.proof.show && <Proof s={home.proof} tone="light" />}
-  <Reviews s={{ eyebrow: home.reviews.eyebrow, title: home.reviews.title }} items={featuredTestimonials} />
+  {copy.proof.show && <Proof s={copy.proof} tone="light" />}
+  {copy.reviews.show && <Reviews s={copy.reviews} items={testimonialsForArea(area)} />}
   {copy.closing.show && <Closing s={copy.closing} />}
   <SiteFooter slot="footer" />
 </Base>

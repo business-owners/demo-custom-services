@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import Banner from '../../components/Banner.astro';
+import Section from '../../components/sections/Section.astro';
 import ServiceCards from '../../components/sections/ServiceCards.astro';
 import CallBand from '../../components/sections/CallBand.astro';
 import Closing from '../../components/sections/Closing.astro';
@@ -18,7 +19,9 @@ const order = sectionOrder(['cards', 'callBand', 'closing'] as const, copy.layou
   {order.map((key) => {
     if (!copy[key].show) return null;
     switch (key) {
-      case 'cards': return <ServiceCards s={copy.cards} items={services} tone="light" />;
+      case 'cards': return services.length > 0
+        ? <ServiceCards s={copy.cards} items={services} tone="light" />
+        : <Section tone="light"><p class="empty-state">{copy.emptyMessage || 'Our services will be listed here soon.'}</p></Section>;
       case 'callBand': return <CallBand s={copy.callBand} />;
       case 'closing': return <Closing s={copy.closing} />;
     }

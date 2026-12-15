@@ -4,6 +4,7 @@
   "detail": "Homeowners, Cedar Ridge",
   "rating": "5",
   "service": "src/content/services/roof-replacement.json",
+  "area": "src/content/areas/cedar-ridge.json",
   "featured": false,
   "order": 4,
   "hidden": false

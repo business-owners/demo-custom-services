@@ -1,7 +1,7 @@
 // CMS CONFIG CHECK — npm run check:cms
 // Makes sure .pages.yml describes every key in every content file.
 // Pages CMS rewrites files from its schema, so an undeclared key could be lost on the next save.
-// Also checks that image/video paths and sponsor references point at real files, and generates
+// Also checks that image paths point at real files, warns about links to entries that no longer exist, and generates
 // src/content/cms.ts (see below). `--types-only` just generates that file (used by `npm run dev`).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,6 +11,8 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const config = parse(fs.readFileSync(path.join(root, '.pages.yml'), 'utf8'));
 const components = config.components || {};
 const problems = [];
+// Shown but allowed (see the reference check below)
+const warnings = [];
 
 const resolve = (field) => (field.component ? { ...components[field.component], ...field, component: undefined } : field);
 
@@ -47,8 +49,11 @@ const checkValue = (value, field, where) => {
       if (!fs.existsSync(path.join(root, media.input, decodeURIComponent(src.slice(media.output.length))))) problems.push(`${where}: image "${src}" not found`);
     }
   }
+  // A link to an entry that was deleted or renamed in the CMS. The owner can't see this coming, and failing here would
+  // stop every later save from publishing, so it's a warning: src/lib/data.ts skips links it can't follow.
+  // (site-platform's own check runs next; before 0.5.0 it still stops the build for this.)
   if (field.type === 'reference' && typeof value === 'string' && !fs.existsSync(path.join(root, value))) {
-    problems.push(`${where}: reference "${value}" doesn't exist`);
+    warnings.push(`${where}: links to "${value}", which no longer exists. Pick another entry there, or clear it.`);
   }
   if (field.type === 'select') {
     const allowed = (field.options?.values || []).map((v) => (typeof v === 'object' ? v.name : v));
@@ -173,6 +178,10 @@ for (const dir of ['public', 'src/assets']) {
   }
 }
 
+if (warnings.length) {
+  console.log(`! ${warnings.length} thing(s) to look at:`);
+  warnings.forEach((w) => console.log('  - ' + w));
+}
 if (problems.length) {
   console.log(`✗ ${problems.length} problem(s) in ${files} content files:`);
   problems.forEach((p) => console.log('  - ' + p));

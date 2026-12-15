@@ -13,7 +13,7 @@ import Section from '../../components/sections/Section.astro';
 import Proof from '../../components/sections/Proof.astro';
 import Reviews from '../../components/sections/Reviews.astro';
 import Closing from '../../components/sections/Closing.astro';
-import { areasPage as copy, home } from '../../content/cms';
+import { areasPage as copy } from '../../content/cms';
 import { areas, services, featuredTestimonials, paras } from '../../lib/data';
 ---
 <Base title={copy.seo.title || 'Service areas'} description={copy.seo.description || copy.hero.intro}>
@@ -29,15 +29,15 @@ import { areas, services, featuredTestimonials, paras } from '../../lib/data';
           <AreaGroups />
         </Fragment>}
         {services.length > 0 && <Fragment>
-          <h2 class="display display--m">Our services</h2>
+          <h2 class="display display--m">{copy.allServicesTitle || 'Our services'}</h2>
           <ServiceList items={services} />
         </Fragment>}
       </div>
       <SidePanel form={copy.form} formTitle={copy.formTitle} formIntro={copy.formIntro} source="Service areas page" />
     </div>
   </Section>
-  {home.proof.show && <Proof s={home.proof} tone="light" />}
-  <Reviews s={{ eyebrow: home.reviews.eyebrow, title: home.reviews.title }} items={featuredTestimonials} />
+  {copy.proof.show && <Proof s={copy.proof} tone="light" />}
+  {copy.reviews.show && <Reviews s={copy.reviews} items={featuredTestimonials} />}
   {copy.closing.show && <Closing s={copy.closing} />}
   <SiteFooter slot="footer" />
 </Base>

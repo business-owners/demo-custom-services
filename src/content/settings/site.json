@@ -12,6 +12,7 @@
     "label": "Get a free estimate",
     "url": "/contact/"
   },
+  "mainForm": "src/content/forms/free-estimate.json",
   "trust": {
     "since": 2004,
     "licensed": true,

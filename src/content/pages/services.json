@@ -12,6 +12,7 @@
     "title": "",
     "intro": ""
   },
+  "emptyMessage": "",
   "callBand": {
     "show": true,
     "title": "Not sure what you need?",

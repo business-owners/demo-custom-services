@@ -25,16 +25,9 @@
       "width": "full"
     },
     {
-      "type": "dropdown",
+      "type": "services",
       "label": "What do you need?",
-      "options": [
-        "Roof replacement",
-        "Roof repair",
-        "Storm damage",
-        "Gutters",
-        "Roof inspections",
-        "Something else"
-      ],
+      "other": "Something else",
       "required": true,
       "width": "full"
     },

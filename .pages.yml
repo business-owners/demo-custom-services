@@ -317,7 +317,7 @@ content:
           - { name: intro, component: textPhoto, label: Intro section }
           - { name: services, component: heading, label: Services section, description: "Shows your services marked Featured on Home (Collections → Services)." }
           - { name: offers, component: headingOnly, label: Offers section, description: "Shows your offers marked Featured on Home (Collections → Offers). It hides itself when there are none." }
-          - { name: reasons, component: reasons, label: Why choose us section }
+          - { name: reasons, component: reasons, label: Why choose us section, description: "Also shown, as a short list, on every service area's page." }
           - { name: callBand, component: callBand, label: Call-us band }
           - { name: reviews, component: headingOnly, label: Reviews section, description: "Shows your testimonials marked Featured (Collections → Testimonials)." }
           - { name: proof, component: headingOnly, label: Certifications and brands section, description: "Shows the certifications and brands in Settings → Business info → Trust badges." }
@@ -353,6 +353,7 @@ content:
         fields:
           - { name: hero, component: banner }
           - { name: cards, component: heading, label: Service cards section }
+          - { name: emptyMessage, label: Message when there are no services yet, type: string }
           - { name: callBand, component: callBand }
           - { name: closing, component: closing }
           - { name: seo, component: seo }
@@ -402,11 +403,14 @@ content:
               - { name: show, component: show }
               - { name: title, label: Heading, type: string }
               - { name: intro, label: Text under the heading (optional), type: text }
-          - { name: servicesTitle, label: "Services list heading (use {area} for the town)", type: string, description: "Like Our services in {area}" }
+          - { name: allServicesTitle, label: "Services list heading (on this page)", type: string, description: "Like Our services" }
+          - { name: servicesTitle, label: "Services list heading on each area's page (use {area} for the town)", type: string, description: "Like Our services in {area}" }
           - { name: nearbyTitle, label: "Nearby areas heading (on each area's page)", type: string }
           - { name: form, component: form, label: Form in the side panel }
           - { name: formTitle, label: Side panel form heading, type: string }
           - { name: formIntro, label: Side panel form text, type: text }
+          - { name: proof, component: headingOnly, label: Certifications and brands section, description: "On this page and on every area's page. Shows the certifications and brands in Settings → Business info → Trust badges." }
+          - { name: reviews, component: headingOnly, label: Reviews section, description: "On this page and on every area's page. An area's page shows the testimonials linked to that area first, then your featured ones." }
           - { name: closing, component: closing }
           - { name: seo, component: seo }
 
@@ -529,7 +533,7 @@ content:
               - { name: show, component: show }
               - { name: title, label: Heading, type: string }
               - { name: body, label: Text, type: text }
-              - { name: form, component: form, description: "Leave empty to show your quote button and phone number instead." }
+              - { name: form, component: form, description: "Leave empty to use your main form (Settings → Business info → Main form)." }
           - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the name, like /services/your-service/." }
           - { name: seo, component: seo }
           - { name: layout, label: "Advanced: section order", type: select, list: true, options: { values: [ details, included, offers, projects, reviews, faq, quote ] }, hidden: true } # layout-control
@@ -584,7 +588,7 @@ content:
         fields:
           - { name: title, label: Project name, type: string, required: true, description: "What you did and where, like Kitchen remodel on Elm Street" }
           - { name: date, label: Finished on, type: date, required: true, options: { format: yyyy-MM-dd }, description: "Newest projects are shown first." }
-          - { name: photos, component: photo, label: "Photos (the first one is the cover)", list: true }
+          - { name: photos, component: photo, label: "Photos (the first one is the cover; the first 5 are shown)", list: true }
           - { name: summary, label: Short description, type: text }
           - { name: service, label: Service, type: reference, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the project on that service's page." }
           - { name: area, label: Service area, type: reference, options: { collection: areas, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional." }
@@ -620,6 +624,7 @@ content:
                 - { name: "3", label: 3 stars }
                 - { name: none, label: No stars }
           - { name: service, label: Service, type: reference, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the review on that service's page." }
+          - { name: area, label: Service area, type: reference, options: { collection: areas, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the review first on that area's page." }
           - { name: featured, label: Featured on Home, type: boolean, default: false, description: "On: shown on the Home, About and area pages. If no testimonial is featured, the first three are shown." }
           - { name: order, label: Position in lists, type: number, description: "1 shows first. Use 10, 20, 30 so you can fit one in later. Empty counts as 0 and comes first." }
           - { name: hidden, label: Hide this testimonial, type: boolean, default: false }
@@ -643,7 +648,7 @@ content:
           - { name: title, label: Town or area, type: string, required: true }
           - { name: headline, label: "Page heading (optional)", type: string, description: "Like Your main service in Cedar Ridge. Leave empty for: Your business name in Cedar Ridge." }
           - { name: region, label: "Region (optional)", type: string, description: "Like North County. Areas are grouped by region on the site." }
-          - { name: intro, label: Intro text, type: text, description: "A sentence or two about working in this area." }
+          - { name: intro, label: Intro text, type: text, required: true, description: "A sentence or two about working in this area. Shown under the page heading, and in Google when the Google description below is empty." }
           - { name: body, label: More about this area (optional), type: text, description: Leave a blank line between paragraphs. }
           - { name: services, label: "Services offered here (leave empty for all)", type: reference, list: true, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" } }
           - { name: hidden, label: "Hide this area (use this instead of deleting)", type: boolean, default: false, description: "On: the area comes off the site, and the projects linked to it stay safe. Turn it off to bring it back." }
@@ -790,6 +795,15 @@ content:
                   - { name: help, component: formHelp }
                   - { name: required, component: formRequired }
                   - { name: width, component: formWidth }
+              - name: services
+                label: Service picker (fills itself from your Services)
+                fields:
+                  - { name: label, component: formLabel }
+                  - { name: other, label: "Last choice (optional)", type: string, default: Something else, description: "Added after your services, for people who aren't sure. Leave empty to leave it out." }
+                  - { name: prompt, label: Text before a choice is made, type: string, description: "Optional, like Choose a service…" }
+                  - { name: help, component: formHelp }
+                  - { name: required, component: formRequired }
+                  - { name: width, component: formWidth }
               - name: choice
                 label: Choose one (round buttons)
                 fields:
@@ -872,6 +886,7 @@ content:
             fields:
               - { name: label, label: Button text, type: string, default: Contact us, description: "Like Get a free estimate, Book a visit or Request service." }
               - { name: url, label: Button link, type: string, default: /contact/ }
+          - { name: mainForm, component: form, label: Main form, description: "The form on a service's page when that service has none picked (Collections → Forms). Leave empty for no form there." }
           - name: trust
             label: Trust badges
             type: object

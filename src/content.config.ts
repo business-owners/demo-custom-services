@@ -62,7 +62,7 @@ const projects = defineCollection({
 
 const testimonials = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/testimonials' }),
-  schema: z.object({ quote: z.string(), name: z.string(), detail: text(), rating: text(), service: ref(), featured: flag(), order: num(), hidden: flag() }),
+  schema: z.object({ quote: z.string(), name: z.string(), detail: text(), rating: text(), service: ref(), area: ref(), featured: flag(), order: num(), hidden: flag() }),
 });
 
 const areas = defineCollection({
@@ -106,7 +106,7 @@ const posts = defineCollection({
 });
 
 // Forms (sent by Formspree). `fields` is a list of blocks: each item's `type` says which kind of field it is.
-// Every setting is optional here so a half-filled field can't break the build; ContactForm.astro skips
+// Every setting is optional here so a half-filled field can't break the build; src/lib/data.ts skips
 // fields that can't work (a dropdown with no options) and fills in sensible defaults.
 const choices = () => list(z.string().nullish().transform((v) => (v ?? '').trim())).transform((v) => v.filter(Boolean));
 const base = { label: text(), help: text(), required: flag(), width: text() };
@@ -119,6 +119,8 @@ const formField = z.discriminatedUnion('type', [
   z.object({ type: z.literal('date'), ...base }),
   z.object({ type: z.literal('paragraph'), ...base, placeholder: text() }),
   z.object({ type: z.literal('dropdown'), ...base, prompt: text(), options: choices() }),
+  // A dropdown whose choices are the site's services (src/lib/data.ts fills them in), plus an optional last choice
+  z.object({ type: z.literal('services'), ...base, prompt: text(), other: text() }),
   z.object({ type: z.literal('choice'), ...base, options: choices() }),
   z.object({ type: z.literal('checkboxes'), ...base, options: choices() }),
   z.object({ type: z.literal('rating'), ...base, from: z.coerce.number().nullish(), to: z.coerce.number().nullish(), lowLabel: text(), highLabel: text() }),

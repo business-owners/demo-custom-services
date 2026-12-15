@@ -4,6 +4,7 @@
   "detail": "Homeowner, Lakeside",
   "rating": "5",
   "service": "src/content/services/storm-damage.json",
+  "area": "src/content/areas/lakeside.json",
   "featured": true,
   "order": 2,
   "hidden": false

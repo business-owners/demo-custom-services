@@ -4,6 +4,7 @@
   "detail": "Homeowner, Hometown",
   "rating": "5",
   "service": "src/content/services/roof-repair.json",
+  "area": "src/content/areas/hometown.json",
   "featured": true,
   "order": 1,
   "hidden": false

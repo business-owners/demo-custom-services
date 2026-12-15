@@ -12,11 +12,22 @@
     "title": "Towns we serve",
     "intro": ""
   },
+  "allServicesTitle": "Our services",
   "servicesTitle": "Our services in {area}",
   "nearbyTitle": "Nearby areas we serve",
   "form": "src/content/forms/free-estimate.json",
   "formTitle": "Get a free estimate",
   "formIntro": "We'll call you back within one business day.",
+  "proof": {
+    "show": true,
+    "eyebrow": "Certified and trusted",
+    "title": "Certified, rated and trusted"
+  },
+  "reviews": {
+    "show": true,
+    "eyebrow": "Reviews",
+    "title": "Homeowners say it best"
+  },
   "closing": {
     "show": true,
     "eyebrow": "Free estimates",

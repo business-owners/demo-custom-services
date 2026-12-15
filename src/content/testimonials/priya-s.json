@@ -4,6 +4,7 @@
   "detail": "Homeowner, Millbrook",
   "rating": "5",
   "service": "src/content/services/gutters.json",
+  "area": "src/content/areas/millbrook.json",
   "featured": true,
   "order": 3,
   "hidden": false

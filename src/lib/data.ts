@@ -18,6 +18,15 @@ export const isExternal = (url: string) => /^https?:/i.test(url || '');
 // Paragraphs from a CMS text box: a blank line starts a new one
 export const paras = (text: string) => String(text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 const byOrder = (a: { order: number }, b: { order: number }) => (a.order || 0) - (b.order || 0);
+// Two entries can't share an address: the second would silently replace the first, so the build stops and says which
+const uniqueAddresses = (where: string, items: { title: string; url: string }[]) => {
+  const seen = new Map<string, string>();
+  for (const x of items) {
+    const first = seen.get(x.url);
+    if (first !== undefined) throw new Error(`${where}: "${first}" and "${x.title}" would both be at ${x.url}. Rename one of them, or give it its own address under Advanced: page address.`);
+    seen.set(x.url, x.title);
+  }
+};
 // A reference saved by the CMS may be a path ("src/content/services/gutters.json") or an id ("gutters")
 const refId = (ref: string) => (ref || '').split('/').pop()!.replace(/\.json$/, '');
 
@@ -136,6 +145,7 @@ export const services = rawServices
     return { ...s, id: entry.id, slug, url: `/services/${slug}/`, cardPhoto: s.cardPhoto || s.bannerPhoto, bannerPhoto: s.bannerPhoto || s.cardPhoto };
   })
   .sort(byOrder);
+uniqueAddresses('Collections → Services', services);
 export type Service = (typeof services)[number];
 const findService = (ref: string) => services.find((s) => s.id === refId(ref)) ?? null;
 export const featuredServices = services.some((s) => s.featured) ? services.filter((s) => s.featured) : services;
@@ -150,6 +160,7 @@ export const areas = rawAreas
     return { ...ar, id: entry.id, slug, url: `/areas/${slug}/`, region: ar.region.trim(), services: offered.length ? offered : services };
   })
   .sort((x, y) => x.title.localeCompare(y.title));
+uniqueAddresses('Collections → Service areas', areas);
 export type Area = (typeof areas)[number];
 const findArea = (ref: string) => areas.find((x) => x.id === refId(ref)) ?? null;
 export const areaGroups = (() => {
@@ -173,6 +184,7 @@ export const offers = (await getCollection('offers'))
     };
   })
   .sort(byOrder);
+uniqueAddresses('Collections → Offers', offers);
 export type Offer = (typeof offers)[number];
 export const featuredOffers = offers.filter((o) => o.featured);
 export const offersFor = (service: Service) => offers.filter((o) => o.serviceIds.includes(service.id));
@@ -197,12 +209,17 @@ export const testimonials = (await getCollection('testimonials'))
   .filter((t) => !t.data.hidden && t.data.quote.trim())
   .map((entry) => {
     const t = entry.data;
-    return { ...t, id: entry.id, stars: Number(t.rating) || 0, service: findService(t.service) };
+    return { ...t, id: entry.id, stars: Number(t.rating) || 0, service: findService(t.service), area: findArea(t.area) };
   })
   .sort(byOrder);
 export type Testimonial = (typeof testimonials)[number];
 export const featuredTestimonials = testimonials.some((t) => t.featured) ? testimonials.filter((t) => t.featured) : testimonials.slice(0, 3);
 export const testimonialsFor = (service: Service) => testimonials.filter((t) => t.service?.id === service.id);
+// An area's page: the reviews linked to that area first, then the featured ones
+export const testimonialsForArea = (area: Area) => {
+  const own = testimonials.filter((t) => t.area?.id === area.id);
+  return [...own, ...featuredTestimonials.filter((t) => !own.includes(t))];
+};
 
 // ---------- Team ----------
 export const team = (await getCollection('team')).filter((p) => !p.data.hidden).map((p) => ({ id: p.id, ...p.data })).sort(byOrder);
@@ -228,6 +245,7 @@ export const posts = (await getCollection('posts'))
     };
   })
   .sort((x, y) => y.date.getTime() - x.date.getTime());
+uniqueAddresses('Collections → Blog posts', posts);
 export type Post = (typeof posts)[number];
 
 // ---------- Forms (Formspree): CMS → Forms. Pages pick one with a "Form" field. ----------
@@ -256,7 +274,13 @@ const ratingSteps = (from?: number | null, to?: number | null) => {
 export const forms = (await getCollection('forms')).map((f) => {
   const names = new Set<string>();
   let emailTaken = false;
-  const fields = f.data.fields.flatMap((field): FormField[] => {
+  const fields = f.data.fields.flatMap((raw): FormField[] => {
+    // A service picker is a dropdown whose choices are the services on the site, so the form can't fall out of step
+    // with them: a new service appears, a renamed one keeps its pre-selection, a hidden one drops out.
+    // With no services yet there is nothing to pick, and the field is left out like any dropdown without options.
+    const field = raw.type === 'services'
+      ? { ...raw, type: 'dropdown' as const, options: services.length ? [...services.map((s) => s.title.trim()), raw.other.trim()].filter(Boolean) : [] }
+      : raw;
     if (field.type === 'heading') return field.label.trim() || field.text.trim() ? [{ ...field, name: '', half: false, steps: [] }] : [];
     if ('options' in field && !field.options.length) return []; // a dropdown or choice with no options yet
     const label = field.label.trim() || FIELD_FALLBACK[field.type];
@@ -293,6 +317,7 @@ export const customPages = (await getCollection('customPages'))
     if (TAKEN.includes(slug)) throw new Error(`Pages → Extra pages → "${p.title}": the address /${slug}/ is already used by the site. Set a different Page address.`);
     return { ...p, id: entry.id, slug, url: `/${slug}/`, extraSections: extraSections(p.extraSections) };
   });
+uniqueAddresses('Pages → Extra pages', customPages);
 export type CustomPage = (typeof customPages)[number];
 
 // ---------- Structured data: the business's record on Home ----------
