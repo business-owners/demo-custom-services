@@ -623,7 +623,8 @@ content:
           - { name: photo, component: photo }
           - { name: details, label: "More details (optional)", type: text, description: "Shown on the offer's own page. Leave a blank line between paragraphs." }
           - { name: finePrint, label: "Fine print (optional)", type: text, description: "Like Cannot be combined with other offers. Not valid on previous jobs." }
-          - { name: ends, label: "Ends on (optional)", type: string, description: "Like 2027-04-30. Leave empty for an offer that doesn't end.", pattern: { regex: '^$|^\d{4}-\d{2}-\d{2}$', message: "Write the date like 2027-04-30" } }
+          # default: "" keeps an empty date empty. Without it Pages CMS fills in today's date, and an offer with no end date would end today.
+          - { name: ends, label: "Ends on (optional)", type: date, default: "", options: { format: yyyy-MM-dd }, description: "The offer comes off the site the day after. Leave empty for an offer that doesn't end." }
           - { name: buttonLabel, label: Button text, type: string, default: Claim this offer }
           - { name: buttonUrl, component: link, label: "Button link (optional)", description: "Leave empty to go to the offer's page, which has your quote form." }
           - { name: services, label: "Show on these services (optional)", type: reference, list: true, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" } }

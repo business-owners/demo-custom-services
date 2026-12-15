@@ -51,7 +51,12 @@ const services = defineCollection({
   }),
 });
 
-const date = () => z.union([z.string(), z.date()]).nullish().transform((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : (v ?? '').trim()));
+// A date from the CMS's date picker, as 2027-04-30. Empty, or anything that isn't a date, is '' (no date), so a
+// stray value can't show as "Invalid Date" or keep an offer up forever. A time after the day is dropped.
+const date = () => z.union([z.string(), z.date()]).nullish().transform((v) => {
+  const day = v instanceof Date ? v.toISOString() : (v ?? '').trim();
+  return /^\d{4}-\d{2}-\d{2}/.test(day) ? day.slice(0, 10) : '';
+});
 const projects = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/projects' }),
   schema: z.object({
@@ -73,7 +78,7 @@ const areas = defineCollection({
 const offers = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/offers' }),
   schema: z.object({
-    title: z.string(), badge: text(), summary: text(), photo: text(), details: text(), finePrint: text(), ends: text(),
+    title: z.string(), badge: text(), summary: text(), photo: text(), details: text(), finePrint: text(), ends: date(),
     buttonLabel: text(), buttonUrl: text(), services: list(z.string()), featured: flag(), order: num(), hidden: flag(), slug: text(),
   }),
 });
