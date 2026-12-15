@@ -6,6 +6,10 @@
 #                                              on the branch's pull request, if it has one
 #   branch deleted                           → its Preview is deleted
 #   every night, with "rebuild": "daily" in site.platform.json → main is rebuilt (offers that end, announcements)
+#   a build or deploy of main that fails     → an issue in this repo, "The live site didn't publish", so whoever
+#                                              watches the repo hears about it (the client is told nothing by
+#                                              Pages CMS, and the site stays on its last good version); the next
+#                                              deploy that works closes it
 # Platform updates arrive as pushes to main from site-platform's Release workflow, which then tests the live site in
 # a browser (lib/site-test.mjs). Ordinary deploys (CMS saves) aren't browser-tested: content can't break scripts.
 # Preview addresses: <branch>-<worker>.<subdomain>.workers.dev, plus <branch>.<preview domain> if the Worker has
@@ -43,6 +47,7 @@ concurrency:
 permissions:
   contents: read
   pull-requests: write # to post the preview link
+  issues: write # to report a save that didn't publish
   packages: read # to install the core from GitHub Packages
 
 jobs:
@@ -107,6 +112,42 @@ jobs:
       - name: Note when deploying is skipped
         if: env.CLOUDFLARE_API_TOKEN == ''
         run: echo "No CLOUDFLARE_API_TOKEN secret, so the site was built and checked but not deployed." >> "$GITHUB_STEP_SUMMARY"
+
+      # A failed build or deploy of main means a save in Pages CMS (or a platform update) didn't reach the live site.
+      # Pages CMS shows the client nothing, and every later save fails the same way until someone fixes it. One open
+      # issue per repo, added to on each failure and closed by the next deploy that works. Never fails the run itself.
+      # (A run cancelled because a newer save replaced it isn't a failure.)
+      - name: Report a live site that didn't publish
+        if: failure() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          body="The live site is still on its last good version. Nothing since has been published, and later saves in Pages CMS won't publish either until this is fixed.
+
+          - What failed: $RUN_URL
+          - The change: $(TZ=UTC git log -1 --format='%h, %cd' --date=format-local:'%b %d, %H:%M UTC')
+          - Started by: $ACTOR ($EVENT)
+
+          Open the run for the reason. This issue closes by itself when a deploy works again."
+          open=$(gh issue list --state open --limit 100 --json number,title --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          if [ -n "$open" ]; then gh issue comment "$open" --body "It failed again: $RUN_URL (started by $ACTOR, $EVENT)."; else gh issue create --title "$TITLE" --body "$body"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: The live site didn't publish
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ACTOR: ${{ github.actor }}
+          EVENT: ${{ github.event_name }}
+      - name: Close the report once the site publishes again
+        if: success() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          open=$(gh issue list --state open --limit 100 --json number,title --jq "map(select(.title == \"$TITLE\")) | .[].number")
+          for n in $open; do gh issue close "$n" --comment "Published again: $RUN_URL"; done
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: The live site didn't publish
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
   # A deleted branch no longer needs its Preview (free plan: 100 Previews per Worker)
   delete-preview:
