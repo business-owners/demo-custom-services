@@ -6,11 +6,14 @@
 // With a bot check key (turnstileSiteKey in settings/advanced.json) it adds Cloudflare Turnstile.
 //   form      the page's "Form" field (a path like src/content/forms/contact.json)
 //   source    where the form is, added to the email subject (e.g. "Contact page")
+//   selected  optional: the answer to start with in a dropdown or single-choice field that offers it. A service's
+//             page passes the service's name, so "What do you need?" is already answered (upper and lower case ignored).
 import PlatformForm from '@business-owners/site-platform/components/Form.astro';
 import { site, findForm, slugify } from '../lib/data';
 
-interface Props { form: string; source: string }
-const { source } = Astro.props;
+interface Props { form: string; source: string; selected?: string }
+const { source, selected = '' } = Astro.props;
+const isSelected = (option: string) => selected.trim() !== '' && option.trim().toLowerCase() === selected.trim().toLowerCase();
 const form = findForm(Astro.props.form);
 const turnstileKey = site.turnstileSiteKey.trim();
 const uid = `form-${form?.id}-${slugify(source)}`;
@@ -57,7 +60,7 @@ const help = (i: number, text: string) => (text.trim() ? `${uid}-${i}-help` : un
               <div class:list={['contact-form__options', { 'contact-form__options--scale': f.type === 'rating' }]}>
                 {options.map((option, n) => (
                   <label class="contact-form__option">
-                    <input type={kind} name={f.name} value={option} required={kind === 'radio' && f.required && n === 0} />
+                    <input type={kind} name={f.name} value={option} required={kind === 'radio' && f.required && n === 0} checked={f.type === 'choice' && isSelected(option)} />
                     <span>{option}</span>
                   </label>
                 ))}
@@ -84,7 +87,7 @@ const help = (i: number, text: string) => (text.trim() ? `${uid}-${i}-help` : un
             ) : f.type === 'dropdown' ? (
               <select class="contact-form__input contact-form__select" id={id} name={f.name} required={f.required} aria-describedby={helpId}>
                 <option value="">{f.prompt.trim() || 'Choose one…'}</option>
-                {f.options.map((option) => <option>{option}</option>)}
+                {f.options.map((option) => <option selected={isSelected(option)}>{option}</option>)}
               </select>
             ) : f.type === 'file' ? (
               <input class="contact-form__input contact-form__file" type="file" id={id} name={f.name} accept={f.acceptTypes} multiple={f.multiple} required={f.required} aria-describedby={helpId} />

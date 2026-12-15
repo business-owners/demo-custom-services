@@ -2,13 +2,19 @@
   "title": "Fairview Heights",
   "headline": "",
   "region": "South County",
-  "intro": "Summit Ridge has replaced and repaired roofs across Fairview Heights for over 20 years. We know the neighborhoods, the permits and the storms.",
-  "body": "Homeowners in Fairview Heights deal with the same storms, ice dams and summer heat we see across the county, and their roofs need a crew that knows the area. We've worked on homes in Fairview Heights for years, from quick leak repairs to full replacements.\n\nEvery job starts with a free visit and a written quote, and our project lead stays on site until the work is done and the yard is clean.",
-  "services": [],
+  "intro": "Brick homes from the 1960s and 70s, nearly all with a chimney, and that's where most Fairview Heights leaks begin.",
+  "body": "The most common call we get from Fairview Heights is a ceiling stain near a fireplace wall. The cause is almost always the flashing where brick meets roof, which was sealed with tar when the homes were built and has dried out since. We cut new flashing into the mortar joints so it doesn't rely on sealant.\n\nMany homes here also have a low-slope addition at the back. Shingles don't belong on a roof that flat, so we use a membrane there and tie it into the main roof properly.",
+  "services": [
+    "src/content/services/roof-repair.json",
+    "src/content/services/roof-replacement.json",
+    "src/content/services/roof-inspections.json",
+    "src/content/services/gutters.json",
+    "src/content/services/storm-damage.json"
+  ],
   "hidden": false,
   "slug": "",
   "seo": {
     "title": "",
-    "description": ""
+    "description": "Chimney flashing leaks, low-slope additions and full roof replacements for the brick homes of Fairview Heights. Free written estimates."
   }
 }

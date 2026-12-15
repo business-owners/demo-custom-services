@@ -18,7 +18,7 @@ import Proof from '../../components/sections/Proof.astro';
 import Reviews from '../../components/sections/Reviews.astro';
 import Closing from '../../components/sections/Closing.astro';
 import { areasPage as copy, home } from '../../content/cms';
-import { site, areas, projects, featuredTestimonials, paras, type Area } from '../../lib/data';
+import { site, areas, projects, featuredTestimonials, paras, businessType, type Area } from '../../lib/data';
 
 export const getStaticPaths = () => areas.map((area) => ({ params: { slug: area.slug }, props: { area } }));
 interface Props { area: Area }
@@ -26,7 +26,7 @@ const { area } = Astro.props;
 const here = projects.filter((p) => p.area?.id === area.id);
 const reasons = home.reasons.items.filter((r) => r.title.trim());
 const servicesTitle = (copy.servicesTitle || 'Our services in {area}').replaceAll('{area}', area.title);
-const jsonLd = { '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': new URL('/#business', site.url).href, name: site.fullName, areaServed: { '@type': 'City', name: area.title } };
+const jsonLd = { '@context': 'https://schema.org', '@type': businessType, '@id': new URL('/#business', site.url).href, name: site.fullName, areaServed: { '@type': 'City', name: area.title } };
 ---
 <Base title={area.seo.title || area.headline || `${site.name} in ${area.title}`} description={area.seo.description || area.intro} jsonLd={jsonLd}>
   <SiteHeader slot="header" />

@@ -2,13 +2,19 @@
   "title": "Oak Hollow",
   "headline": "",
   "region": "South County",
-  "intro": "Summit Ridge has replaced and repaired roofs across Oak Hollow for over 20 years. We know the neighborhoods, the permits and the storms.",
-  "body": "Homeowners in Oak Hollow deal with the same storms, ice dams and summer heat we see across the county, and their roofs need a crew that knows the area. We've worked on homes in Oak Hollow for years, from quick leak repairs to full replacements.\n\nEvery job starts with a free visit and a written quote, and our project lead stays on site until the work is done and the yard is clean.",
-  "services": [],
+  "intro": "Two-story homes built around 2000, with steep roofs and builder-grade shingles that are all reaching the end together.",
+  "body": "Most roofs in Oak Hollow went on within a few years of each other, so they're wearing out within a few years of each other. The usual signs are bare patches where the granules have washed off and shingle tabs lifting on the south slopes. Many attics here also run hot, because the original vents were too few; we add ridge and soffit venting as part of a replacement.\n\nThe homeowners' association approves shingle colors. We give you samples and the product sheets it asks for, and we don't order materials until you have the approval.",
+  "services": [
+    "src/content/services/roof-replacement.json",
+    "src/content/services/roof-inspections.json",
+    "src/content/services/roof-repair.json",
+    "src/content/services/gutters.json",
+    "src/content/services/storm-damage.json"
+  ],
   "hidden": false,
   "slug": "",
   "seo": {
     "title": "",
-    "description": ""
+    "description": "Roof replacement for Oak Hollow's two-story homes: steep-roof crews, better attic venting and the paperwork your homeowners' association asks for."
   }
 }

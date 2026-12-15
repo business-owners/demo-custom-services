@@ -3,11 +3,12 @@
 // (hours, trust badges, the announcement's dates, section order) all live here.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { site as businessJson, look as lookJson, tracking as trackingJson, hours as hoursJson, announcement as announcementJson, fillSectionsField, type SectionsField } from '../content/cms';
-// Developer settings (not in the CMS): live address, time zone, country, currency, bot check key, analytics, layout mode
+// Developer settings (not in the CMS): live address, time zone, country, currency, bot check key, analytics, layout mode,
+// and the kind of business for Google (a schema.org type such as RoofingContractor or Plumber; empty means LocalBusiness)
 import advancedJson from '../content/settings/advanced.json';
 import { GOOGLE_PLACES_API_KEY } from 'astro:env/server';
-const advanced: { url: string; calendarTimezone: string; country: string; currency: string; turnstileSiteKey: string; analyticsToken: string; layoutMode: string; googlePlaceId: string } =
-  Object.assign({ url: '', calendarTimezone: 'America/Chicago', country: 'US', currency: 'USD', turnstileSiteKey: '', analyticsToken: '', layoutMode: 'locked', googlePlaceId: '' }, advancedJson);
+const advanced: { url: string; calendarTimezone: string; country: string; currency: string; turnstileSiteKey: string; analyticsToken: string; layoutMode: string; googlePlaceId: string; businessType: string } =
+  Object.assign({ url: '', calendarTimezone: 'America/Chicago', country: 'US', currency: 'USD', turnstileSiteKey: '', analyticsToken: '', layoutMode: 'locked', googlePlaceId: '', businessType: '' }, advancedJson);
 
 // '' or '#' means "no link yet": templates hide that button or link instead of pointing nowhere.
 export const realLink = (url?: string | null) => { const u = String(url ?? '').trim(); return u === '#' ? '' : u; };
@@ -294,10 +295,13 @@ export const customPages = (await getCollection('customPages'))
   });
 export type CustomPage = (typeof customPages)[number];
 
-// ---------- Structured data: the LocalBusiness record on every page's Home ----------
+// ---------- Structured data: the business's record on Home ----------
+// The rating is left out on purpose: Google doesn't accept a business marking up reviews of itself, so the review
+// summary is shown on the page (RatingLine) and never in structured data.
+export const businessType = advanced.businessType.trim() || 'LocalBusiness';
 export const localBusiness = () => ({
   '@context': 'https://schema.org',
-  '@type': 'HomeAndConstructionBusiness',
+  '@type': businessType,
   '@id': new URL('/#business', site.url).href,
   name: site.fullName,
   url: new URL('/', site.url).href,
@@ -307,6 +311,5 @@ export const localBusiness = () => ({
   address: { '@type': 'PostalAddress', streetAddress: site.street || undefined, addressLocality: site.city, addressRegion: site.state, postalCode: site.zip || undefined, addressCountry: site.country },
   areaServed: areas.map((x) => ({ '@type': 'City', name: x.title })),
   openingHoursSpecification: hours.schema.length ? hours.schema : undefined,
-  aggregateRating: reviewSummary && reviewSummary.count ? { '@type': 'AggregateRating', ratingValue: reviewSummary.rating, reviewCount: reviewSummary.count } : undefined,
   sameAs: site.socialLinks.map((s) => s.url),
 });

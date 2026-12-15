@@ -4,7 +4,7 @@
   "photos": [
     "/src/assets/images/project-3.jpg"
   ],
-  "summary": "Tear-off, new underlayment and architectural shingles, finished in two days with a full cleanup.",
+  "summary": "Standing-seam metal for a cabin under tall pines. We stripped two layers of old shingles, added high-temperature underlayment, set snow guards above the entry and matched the trim to the siding.",
   "service": "src/content/services/roof-replacement.json",
   "area": "src/content/areas/cedar-ridge.json",
   "hidden": false

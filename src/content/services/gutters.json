@@ -10,8 +10,8 @@
   "details": {
     "show": true,
     "eyebrow": "How it works",
-    "title": "Gutters, done right the first time",
-    "body": "Every gutters job starts with a visit: we look at the whole roof, show you photos of what we find, and give you a written quote with no surprises.\n\nOur own crews do the work. A project lead stays on site from start to finish and walks the job with you before we leave.",
+    "title": "Gutters sized for the water your roof sheds",
+    "body": "We measure every roof edge and count the valleys feeding it before we quote, because a gutter that suits a ranch overflows on a steep two-story. Then we form seamless aluminum gutters in your driveway, cut to the inch, so there are no joints to leak along the run.\n\nDownspouts go where the water can get away from the foundation, not just where they're easiest to hang. If trees hang over the house, we'll show you the guards we'd fit and be straight about what they do and don't stop.",
     "photo": "/src/assets/images/project-5.jpg",
     "buttons": []
   },
@@ -49,23 +49,23 @@
     "title": "Good to know",
     "items": [
       {
-        "q": "How long does it take?",
-        "a": "Most jobs take one to two days. We'll give you a date and keep you posted if the weather moves it."
+        "q": "Do I need gutter guards?",
+        "a": "If trees hang over the roof, guards save you from cleaning the gutters two or three times a year. With no trees nearby most homes don't need them, and we'll say so."
       },
       {
-        "q": "Do you clean up?",
-        "a": "Yes. We tarp your landscaping, haul away every shingle and run a magnet over the yard for nails."
+        "q": "Can you replace just one section?",
+        "a": "Yes. We can replace a damaged run or re-hang a sagging one. If the rest is near the end of its life we'll tell you, and price both."
       },
       {
-        "q": "Is the work guaranteed?",
-        "a": "Every job comes with our 10-year workmanship warranty, on top of the manufacturer's warranty."
+        "q": "How long does a gutter job take?",
+        "a": "Half a day to a day for most homes. The gutters are formed on site, so there's no wait for an order to arrive."
       }
     ]
   },
   "quote": {
     "show": true,
-    "title": "Get a free gutters estimate",
-    "body": "Tell us a little about your home and we'll call to set up a visit.",
+    "title": "Get a free gutter estimate",
+    "body": "Tell us where the water is going wrong and we'll come out and measure.",
     "form": "src/content/forms/free-estimate.json"
   },
   "slug": "",

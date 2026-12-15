@@ -32,7 +32,7 @@
         "Roof repair",
         "Storm damage",
         "Gutters",
-        "Inspection",
+        "Roof inspections",
         "Something else"
       ],
       "required": true,

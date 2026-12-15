@@ -1,14 +1,15 @@
 ---
 // QUOTE SECTION — a form (CMS → Forms) beside a dark panel with the phone, email and hours.
 // Without a form (or one with no Formspree address), the panel's buttons do the asking.
+// `selected` starts the form with that answer chosen (a service's page passes its name).
 import Section from './Section.astro';
 import Form from '../Form.astro';
 import Icon from '../Icon.astro';
 import Buttons from '../Buttons.astro';
 import HoursTable from '../HoursTable.astro';
 import { site, findForm } from '../../lib/data';
-interface Props { title: string; body?: string; form: string; source: string; detailsTitle?: string; id?: string; tone?: 'light' | 'white' }
-const { title, body = '', form, source, detailsTitle = 'Prefer to call?', id, tone = 'light' } = Astro.props;
+interface Props { title: string; body?: string; form: string; source: string; selected?: string; detailsTitle?: string; id?: string; tone?: 'light' | 'white' }
+const { title, body = '', form, source, selected, detailsTitle = 'Prefer to call?', id, tone = 'light' } = Astro.props;
 const hasForm = Boolean(findForm(form)?.formId);
 ---
 <Section tone={tone} id={id}>
@@ -17,7 +18,7 @@ const hasForm = Boolean(findForm(form)?.formId);
       <div class="panel">
         <h2 class="display display--m">{title}</h2>
         {body && <p>{body}</p>}
-        <Form form={form} source={source} />
+        <Form form={form} source={source} selected={selected} />
       </div>
     )}
     <div class="panel panel--dark">

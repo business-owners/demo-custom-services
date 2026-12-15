@@ -2,13 +2,18 @@
   "title": "Pine Grove",
   "headline": "",
   "region": "West County",
-  "intro": "Summit Ridge has replaced and repaired roofs across Pine Grove for over 20 years. We know the neighborhoods, the permits and the storms.",
-  "body": "Homeowners in Pine Grove deal with the same storms, ice dams and summer heat we see across the county, and their roofs need a crew that knows the area. We've worked on homes in Pine Grove for years, from quick leak repairs to full replacements.\n\nEvery job starts with a free visit and a written quote, and our project lead stays on site until the work is done and the yard is clean.",
-  "services": [],
+  "intro": "Farmhouses, garages and sheds about 25 miles west of our shop. There's no travel charge.",
+  "body": "Pine Grove is at the edge of where we work, so we book jobs here in the same week and keep a crew out there until they're done. The price is the same as in town. Older farmhouses often have steep roofs with several layers on them and board decking underneath; we allow for both in the quote, so the number doesn't change once the roof is open.\n\nWe roof houses, garages and outbuildings in shingles or metal. We don't take on large barns or grain buildings, and we'll gladly give you the names of crews who do.",
+  "services": [
+    "src/content/services/roof-replacement.json",
+    "src/content/services/roof-repair.json",
+    "src/content/services/storm-damage.json",
+    "src/content/services/roof-inspections.json"
+  ],
   "hidden": false,
   "slug": "",
   "seo": {
     "title": "",
-    "description": ""
+    "description": "Roofing for farmhouses, garages and outbuildings around Pine Grove, in shingles or metal. Same prices as in town and no travel charge."
   }
 }

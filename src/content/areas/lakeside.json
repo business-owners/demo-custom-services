@@ -2,13 +2,18 @@
   "title": "Lakeside",
   "headline": "",
   "region": "North County",
-  "intro": "Summit Ridge has replaced and repaired roofs across Lakeside for over 20 years. We know the neighborhoods, the permits and the storms.",
-  "body": "Homeowners in Lakeside deal with the same storms, ice dams and summer heat we see across the county, and their roofs need a crew that knows the area. We've worked on homes in Lakeside for years, from quick leak repairs to full replacements.\n\nEvery job starts with a free visit and a written quote, and our project lead stays on site until the work is done and the yard is clean.",
-  "services": [],
+  "intro": "Open to the wind off the lake, Lakeside is where most of our storm calls come from.",
+  "body": "Homes along the shore take wind and hail on their west-facing slopes first, and that's where we look first after a storm. On every Lakeside roof we use six nails to a shingle and a starter strip along the rakes as well as the eaves, which is what keeps shingles down in a blow.\n\nAfter hail, damage here is often limited to the slopes that face the water. We document each slope separately, so a claim covers what was hit and you aren't sold a whole roof you don't need.",
+  "services": [
+    "src/content/services/storm-damage.json",
+    "src/content/services/roof-repair.json",
+    "src/content/services/roof-replacement.json",
+    "src/content/services/roof-inspections.json"
+  ],
   "hidden": false,
   "slug": "",
   "seo": {
     "title": "",
-    "description": ""
+    "description": "Storm damage, roof repair and replacement in Lakeside. Roofs fastened for the wind off the lake, and hail damage documented slope by slope."
   }
 }

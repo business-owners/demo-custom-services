@@ -2,13 +2,19 @@
   "title": "Cedar Ridge",
   "headline": "",
   "region": "North County",
-  "intro": "Summit Ridge has replaced and repaired roofs across Cedar Ridge for over 20 years. We know the neighborhoods, the permits and the storms.",
-  "body": "Homeowners in Cedar Ridge deal with the same storms, ice dams and summer heat we see across the county, and their roofs need a crew that knows the area. We've worked on homes in Cedar Ridge for years, from quick leak repairs to full replacements.\n\nEvery job starts with a free visit and a written quote, and our project lead stays on site until the work is done and the yard is clean.",
-  "services": [],
+  "intro": "Cabins and year-round homes under tall pines, where shade and needles are harder on a roof than the weather.",
+  "body": "Roofs in Cedar Ridge stay damp longer than roofs in open country. Needles collect in the valleys, moss follows, and shingles on the north slopes wear out years before the rest. We clear and check valleys on every visit, and we're often asked here whether metal would last longer. Under trees it usually does, and we'll price both.\n\nMany drives around the lake are narrow and steep. We bring a smaller dump trailer in place of a dumpster, so nothing heavy sits on your drive or the septic field.",
+  "services": [
+    "src/content/services/roof-replacement.json",
+    "src/content/services/roof-repair.json",
+    "src/content/services/roof-inspections.json",
+    "src/content/services/gutters.json",
+    "src/content/services/storm-damage.json"
+  ],
   "hidden": false,
   "slug": "",
   "seo": {
     "title": "",
-    "description": ""
+    "description": "Roof replacement, repair and metal roofing for cabins and homes in Cedar Ridge, where shade, pine needles and moss wear roofs out early."
   }
 }
