@@ -44,8 +44,7 @@
   "offers": {
     "show": true,
     "eyebrow": "Limited-time offers",
-    "title": "Save on your next project",
-    "intro": ""
+    "title": "Save on your next project"
   },
   "reasons": {
     "show": true,
@@ -75,20 +74,17 @@
   "reviews": {
     "show": true,
     "eyebrow": "Reviews",
-    "title": "Homeowners say it best",
-    "intro": ""
+    "title": "Homeowners say it best"
   },
   "proof": {
     "show": true,
     "eyebrow": "Certified and trusted",
-    "title": "Certified, rated and trusted",
-    "intro": ""
+    "title": "Certified, rated and trusted"
   },
   "projects": {
     "show": true,
     "eyebrow": "Recent projects",
-    "title": "See our work",
-    "intro": ""
+    "title": "See our work"
   },
   "areas": {
     "show": true,

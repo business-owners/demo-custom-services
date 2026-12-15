@@ -74,7 +74,6 @@ export interface Home {
     show: boolean;
     eyebrow: string;
     title: string;
-    intro: string;
   };
   reasons: {
     show: boolean;
@@ -95,19 +94,16 @@ export interface Home {
     show: boolean;
     eyebrow: string;
     title: string;
-    intro: string;
   };
   proof: {
     show: boolean;
     eyebrow: string;
     title: string;
-    intro: string;
   };
   projects: {
     show: boolean;
     eyebrow: string;
     title: string;
-    intro: string;
   };
   areas: {
     show: boolean;
@@ -215,7 +211,7 @@ export interface Home {
     }[];
   })[];
 }
-export const home: Home = fill(homeJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}],"form":"","formTitle":"","formIntro":""},"intro":{"show":true,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"services":{"show":true,"eyebrow":"","title":"","intro":""},"offers":{"show":true,"eyebrow":"","title":"","intro":""},"reasons":{"show":true,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"callBand":{"show":true,"title":"","body":""},"reviews":{"show":true,"eyebrow":"","title":"","intro":""},"proof":{"show":true,"eyebrow":"","title":"","intro":""},"projects":{"show":true,"eyebrow":"","title":"","intro":""},"areas":{"show":true,"eyebrow":"","title":"","intro":""},"faq":{"show":true,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""},"layout":[""],"extraSections":[{"$block":"type","$shapes":{"textPhoto":{"hidden":false,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"hidden":false,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"services":{"hidden":false,"eyebrow":"","title":"","intro":""},"offers":{"hidden":false,"eyebrow":"","title":""},"proof":{"hidden":false,"eyebrow":"","title":""},"reviews":{"hidden":false,"eyebrow":"","title":""},"projects":{"hidden":false,"eyebrow":"","title":""},"faq":{"hidden":false,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"callBand":{"hidden":false,"title":"","body":""},"closing":{"hidden":false,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]}}}]});
+export const home: Home = fill(homeJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}],"form":"","formTitle":"","formIntro":""},"intro":{"show":true,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"services":{"show":true,"eyebrow":"","title":"","intro":""},"offers":{"show":true,"eyebrow":"","title":""},"reasons":{"show":true,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"callBand":{"show":true,"title":"","body":""},"reviews":{"show":true,"eyebrow":"","title":""},"proof":{"show":true,"eyebrow":"","title":""},"projects":{"show":true,"eyebrow":"","title":""},"areas":{"show":true,"eyebrow":"","title":"","intro":""},"faq":{"show":true,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""},"layout":[""],"extraSections":[{"$block":"type","$shapes":{"textPhoto":{"hidden":false,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"hidden":false,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"services":{"hidden":false,"eyebrow":"","title":"","intro":""},"offers":{"hidden":false,"eyebrow":"","title":""},"proof":{"hidden":false,"eyebrow":"","title":""},"reviews":{"hidden":false,"eyebrow":"","title":""},"projects":{"hidden":false,"eyebrow":"","title":""},"faq":{"hidden":false,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"callBand":{"hidden":false,"title":"","body":""},"closing":{"hidden":false,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]}}}]});
 
 export interface AboutPage {
   hero: {
@@ -257,7 +253,6 @@ export interface AboutPage {
     show: boolean;
     eyebrow: string;
     title: string;
-    intro: string;
   };
   closing: {
     show: boolean;
@@ -350,7 +345,7 @@ export interface AboutPage {
     }[];
   })[];
 }
-export const aboutPage: AboutPage = fill(aboutPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"story":{"show":true,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"show":true,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"team":{"show":true,"eyebrow":"","title":"","intro":""},"reviews":{"show":true,"eyebrow":"","title":"","intro":""},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""},"layout":[""],"extraSections":[{"$block":"type","$shapes":{"textPhoto":{"hidden":false,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"hidden":false,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"services":{"hidden":false,"eyebrow":"","title":"","intro":""},"offers":{"hidden":false,"eyebrow":"","title":""},"proof":{"hidden":false,"eyebrow":"","title":""},"reviews":{"hidden":false,"eyebrow":"","title":""},"projects":{"hidden":false,"eyebrow":"","title":""},"faq":{"hidden":false,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"callBand":{"hidden":false,"title":"","body":""},"closing":{"hidden":false,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]}}}]});
+export const aboutPage: AboutPage = fill(aboutPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"story":{"show":true,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"show":true,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"team":{"show":true,"eyebrow":"","title":"","intro":""},"reviews":{"show":true,"eyebrow":"","title":""},"closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""},"layout":[""],"extraSections":[{"$block":"type","$shapes":{"textPhoto":{"hidden":false,"eyebrow":"","title":"","body":"","photo":"","buttons":[{"label":"","url":"","style":"primary"}]},"reasons":{"hidden":false,"eyebrow":"","title":"","intro":"","items":[{"title":"","body":""}]},"services":{"hidden":false,"eyebrow":"","title":"","intro":""},"offers":{"hidden":false,"eyebrow":"","title":""},"proof":{"hidden":false,"eyebrow":"","title":""},"reviews":{"hidden":false,"eyebrow":"","title":""},"projects":{"hidden":false,"eyebrow":"","title":""},"faq":{"hidden":false,"eyebrow":"","title":"","items":[{"q":"","a":""}]},"callBand":{"hidden":false,"title":"","body":""},"closing":{"hidden":false,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]}}}]});
 
 export interface ServicesPage {
   hero: {
@@ -531,7 +526,6 @@ export interface AreasPage {
   body: string;
   list: {
     show: boolean;
-    eyebrow: string;
     title: string;
     intro: string;
   };
@@ -556,7 +550,7 @@ export interface AreasPage {
     description: string;
   };
 }
-export const areasPage: AreasPage = fill(areasPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"body":"","list":{"show":true,"eyebrow":"","title":"","intro":""},"servicesTitle":"","nearbyTitle":"","form":"","formTitle":"","formIntro":"","closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""}});
+export const areasPage: AreasPage = fill(areasPageJson, {"hero":{"eyebrow":"","title":"","highlight":"","intro":"","photo":""},"body":"","list":{"show":true,"title":"","intro":""},"servicesTitle":"","nearbyTitle":"","form":"","formTitle":"","formIntro":"","closing":{"show":true,"eyebrow":"","title":"","body":"","buttons":[{"label":"","url":"","style":"primary"}]},"seo":{"title":"","description":""}});
 
 export interface ContactPage {
   hero: {
@@ -667,7 +661,7 @@ export interface Site {
   description: string;
   socialImage: string;
 }
-export const site: Site = fill(siteJson, {"fullName":"","name":"","phone":"","email":"","street":"","city":"","state":"","zip":"","serviceArea":"","quoteButton":{"label":"Get a free estimate","url":"/contact/"},"trust":{"since":0,"licensed":false,"license":"","warranty":"","certifications":[{"name":"","detail":"","logo":"","url":""}],"brands":[{"name":"","logo":""}]},"reviews":{"rating":"","count":0,"source":"Google","url":""},"emergency":{"show":false,"label":"24/7 emergency service"},"financing":{"text":"","url":""},"socialLinks":[{"platform":"facebook","url":""}],"description":"","socialImage":""});
+export const site: Site = fill(siteJson, {"fullName":"","name":"","phone":"","email":"","street":"","city":"","state":"","zip":"","serviceArea":"","quoteButton":{"label":"Contact us","url":"/contact/"},"trust":{"since":0,"licensed":false,"license":"","warranty":"","certifications":[{"name":"","detail":"","logo":"","url":""}],"brands":[{"name":"","logo":""}]},"reviews":{"rating":"","count":0,"source":"Google","url":""},"emergency":{"show":false,"label":"24/7 emergency service"},"financing":{"text":"","url":""},"socialLinks":[{"platform":"facebook","url":""}],"description":"","socialImage":""});
 
 export interface Hours {
   days: {
@@ -763,6 +757,12 @@ export type HeadingField = {
   intro: string;
 };
 export const fillHeadingField = (value: unknown): HeadingField => fill(value, {"show":true,"eyebrow":"","title":"","intro":""});
+export type HeadingOnlyField = {
+  show: boolean;
+  eyebrow: string;
+  title: string;
+};
+export const fillHeadingOnlyField = (value: unknown): HeadingOnlyField => fill(value, {"show":true,"eyebrow":"","title":""});
 export type ReasonsField = {
   show: boolean;
   eyebrow: string;

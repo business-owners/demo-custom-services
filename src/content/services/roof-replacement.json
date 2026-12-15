@@ -30,20 +30,17 @@
   "offers": {
     "show": true,
     "eyebrow": "Offers",
-    "title": "Current specials",
-    "intro": ""
+    "title": "Current specials"
   },
   "projects": {
     "show": true,
     "eyebrow": "Recent work",
-    "title": "Roof Replacement projects",
-    "intro": ""
+    "title": "Roof Replacement projects"
   },
   "reviews": {
     "show": true,
     "eyebrow": "Reviews",
-    "title": "What customers say",
-    "intro": ""
+    "title": "What customers say"
   },
   "faq": {
     "show": true,

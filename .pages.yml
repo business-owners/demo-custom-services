@@ -114,6 +114,15 @@ components:
       - { name: eyebrow, label: Small label above the heading, type: string }
       - { name: title, label: Heading, type: string }
       - { name: intro, label: Text under the heading (optional), type: text }
+  # Like heading, for sections that show a link or the rating where the text would go
+  headingOnly:
+    type: object
+    label: Section heading
+    description: "This section fills itself in from the menu on the left; here you only set its heading."
+    fields:
+      - { name: show, component: show }
+      - { name: eyebrow, label: Small label above the heading, type: string }
+      - { name: title, label: Heading, type: string }
   reasons:
     type: object
     label: Reasons section (numbered cards)
@@ -296,7 +305,7 @@ content:
             label: Top of the page (banner)
             type: object
             fields:
-              - { name: eyebrow, label: Small label above the heading, type: string, description: "Like Licensed roofers in Hometown" }
+              - { name: eyebrow, label: Small label above the heading, type: string, description: "Like Family-owned since 1998" }
               - { name: title, label: Heading, type: string, required: true }
               - { name: highlight, label: "Last line of the heading, in your accent color (optional)", type: string }
               - { name: intro, label: Intro text, type: text }
@@ -307,12 +316,12 @@ content:
               - { name: formIntro, label: Form card text, type: text }
           - { name: intro, component: textPhoto, label: Intro section }
           - { name: services, component: heading, label: Services section, description: "Shows your services marked Featured on Home (Collections → Services)." }
-          - { name: offers, component: heading, label: Offers section, description: "Shows your offers marked Featured on Home (Collections → Offers). It hides itself when there are none." }
+          - { name: offers, component: headingOnly, label: Offers section, description: "Shows your offers marked Featured on Home (Collections → Offers). It hides itself when there are none." }
           - { name: reasons, component: reasons, label: Why choose us section }
           - { name: callBand, component: callBand, label: Call-us band }
-          - { name: reviews, component: heading, label: Reviews section, description: "Shows your testimonials marked Featured (Collections → Testimonials)." }
-          - { name: proof, component: heading, label: Certifications and brands section, description: "Shows the certifications and brands in Settings → Business info → Trust badges." }
-          - { name: projects, component: heading, label: Recent projects section, description: "Shows your 6 most recent projects (Collections → Projects)." }
+          - { name: reviews, component: headingOnly, label: Reviews section, description: "Shows your testimonials marked Featured (Collections → Testimonials)." }
+          - { name: proof, component: headingOnly, label: Certifications and brands section, description: "Shows the certifications and brands in Settings → Business info → Trust badges." }
+          - { name: projects, component: headingOnly, label: Recent projects section, description: "Shows your 6 most recent projects (Collections → Projects)." }
           - { name: areas, component: heading, label: Areas we serve section, description: "Lists your service areas, grouped by region (Collections → Service areas)." }
           - { name: faq, component: faq, label: Questions and answers section }
           - { name: closing, component: closing, label: Closing invitation (band at the bottom) }
@@ -329,7 +338,7 @@ content:
           - { name: story, component: textPhoto, label: Our story section }
           - { name: reasons, component: reasons, label: What we stand for section }
           - { name: team, component: heading, label: Our team section, description: "Shows the people in Collections → Team." }
-          - { name: reviews, component: heading, label: Reviews section }
+          - { name: reviews, component: headingOnly, label: Reviews section }
           - { name: closing, component: closing }
           - { name: seo, component: seo }
           - { name: layout, label: "Advanced: section order", type: select, list: true, options: { values: [ story, reasons, team, reviews, closing ] }, hidden: true } # layout-control
@@ -385,7 +394,14 @@ content:
         fields:
           - { name: hero, component: banner }
           - { name: body, label: Text under the banner, type: text, description: Leave a blank line between paragraphs. }
-          - { name: list, component: heading, label: Areas list section }
+          - name: list
+            label: Areas list section
+            type: object
+            description: "Lists your service areas, grouped by region (Collections → Service areas)."
+            fields:
+              - { name: show, component: show }
+              - { name: title, label: Heading, type: string }
+              - { name: intro, label: Text under the heading (optional), type: text }
           - { name: servicesTitle, label: "Services list heading (use {area} for the town)", type: string, description: "Like Our services in {area}" }
           - { name: nearbyTitle, label: "Nearby areas heading (on each area's page)", type: string }
           - { name: form, component: form, label: Form in the side panel }
@@ -491,9 +507,9 @@ content:
           - { name: price, label: "Price (optional)", type: string, description: "Like From $199 or Free estimates. Leave empty to show no price." }
           - { name: cardPhoto, component: photo, label: Card photo }
           - { name: bannerPhoto, component: photo, label: Banner photo, description: "Top of the service page. Leave empty to use the card photo." }
-          - { name: featured, label: Featured on Home, type: boolean, default: false }
-          - { name: order, label: Sort order, type: number, description: Lowest first. }
-          - { name: hidden, label: Hide this service, type: boolean, default: false }
+          - { name: featured, label: Featured on Home, type: boolean, default: false, description: "On: this service gets a card on the Home page. If no service is featured, Home shows them all." }
+          - { name: order, label: Position in lists, type: number, description: "1 shows first. Use 10, 20, 30 so you can fit one in later. Empty counts as 0 and comes first." }
+          - { name: hidden, label: "Hide this service (use this instead of deleting)", type: boolean, default: false, description: "On: the service comes off the site, and the projects, reviews, offers and areas linked to it stay safe. Turn it off to bring it back." }
           - { name: details, component: textPhoto, label: About this service section }
           - name: included
             label: What's included section
@@ -502,9 +518,9 @@ content:
               - { name: show, component: show }
               - { name: title, label: Heading, type: string }
               - { name: items, label: "Items (one per line)", type: string, list: true }
-          - { name: offers, component: heading, label: Offers section, description: "Shows offers linked to this service (Collections → Offers). It hides itself when there are none." }
-          - { name: projects, component: heading, label: Projects section, description: "Shows projects linked to this service (Collections → Projects)." }
-          - { name: reviews, component: heading, label: Reviews section, description: "Shows testimonials linked to this service (Collections → Testimonials)." }
+          - { name: offers, component: headingOnly, label: Offers section, description: "Shows offers linked to this service (Collections → Offers). It hides itself when there are none." }
+          - { name: projects, component: headingOnly, label: Projects section, description: "Shows projects linked to this service (Collections → Projects)." }
+          - { name: reviews, component: headingOnly, label: Reviews section, description: "Shows testimonials linked to this service (Collections → Testimonials)." }
           - { name: faq, component: faq, label: Questions and answers section }
           - name: quote
             label: Quote request section
@@ -514,7 +530,7 @@ content:
               - { name: title, label: Heading, type: string }
               - { name: body, label: Text, type: text }
               - { name: form, component: form, description: "Leave empty to show your quote button and phone number instead." }
-          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the name, like /services/roof-repair/." }
+          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the name, like /services/your-service/." }
           - { name: seo, component: seo }
           - { name: layout, label: "Advanced: section order", type: select, list: true, options: { values: [ details, included, offers, projects, reviews, faq, quote ] }, hidden: true } # layout-control
           - { name: extraSections, component: sections, hidden: true } # layout-control
@@ -535,7 +551,7 @@ content:
           sort: [ order, title ]
           default: { sort: order, order: asc }
         fields:
-          - { name: title, label: Offer, type: string, required: true, description: "Like $500 off a full roof replacement" }
+          - { name: title, label: Offer, type: string, required: true, description: "Like $50 off your first visit" }
           - { name: badge, label: "Badge (optional)", type: string, description: "A few words on the card, like Save $500 or 0% financing" }
           - { name: summary, label: Short description, type: text, required: true, description: "One or two sentences for the offer card." }
           - { name: photo, component: photo }
@@ -545,8 +561,8 @@ content:
           - { name: buttonLabel, label: Button text, type: string, default: Claim this offer }
           - { name: buttonUrl, label: "Button link (optional)", type: string, description: "Leave empty to go to the offer's page, which has your quote form." }
           - { name: services, label: "Show on these services (optional)", type: reference, list: true, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" } }
-          - { name: featured, label: Featured on Home, type: boolean, default: false }
-          - { name: order, label: Sort order, type: number }
+          - { name: featured, label: Featured on Home, type: boolean, default: false, description: "On: shown on the Home page (the first three featured offers) and in the side panel of area pages." }
+          - { name: order, label: Position in lists, type: number, description: "1 shows first. Use 10, 20, 30 so you can fit one in later. Empty counts as 0 and comes first." }
           - { name: hidden, label: Hide this offer, type: boolean, default: false }
           - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the offer's name." }
 
@@ -566,7 +582,7 @@ content:
           sort: [ date, title ]
           default: { sort: date, order: desc }
         fields:
-          - { name: title, label: Project name, type: string, required: true, description: "Like Full roof replacement on Elm Street" }
+          - { name: title, label: Project name, type: string, required: true, description: "What you did and where, like Kitchen remodel on Elm Street" }
           - { name: date, label: Finished on, type: date, required: true, options: { format: yyyy-MM-dd }, description: "Newest projects are shown first." }
           - { name: photos, component: photo, label: "Photos (the first one is the cover)", list: true }
           - { name: summary, label: Short description, type: text }
@@ -604,8 +620,8 @@ content:
                 - { name: "3", label: 3 stars }
                 - { name: none, label: No stars }
           - { name: service, label: Service, type: reference, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" }, description: "Optional. Shows the review on that service's page." }
-          - { name: featured, label: Featured on Home, type: boolean, default: false }
-          - { name: order, label: Sort order, type: number }
+          - { name: featured, label: Featured on Home, type: boolean, default: false, description: "On: shown on the Home, About and area pages. If no testimonial is featured, the first three are shown." }
+          - { name: order, label: Position in lists, type: number, description: "1 shows first. Use 10, 20, 30 so you can fit one in later. Empty counts as 0 and comes first." }
           - { name: hidden, label: Hide this testimonial, type: boolean, default: false }
 
       # -------------------------------------------------------------------------------------------
@@ -625,12 +641,12 @@ content:
           default: { sort: title, order: asc }
         fields:
           - { name: title, label: Town or area, type: string, required: true }
-          - { name: headline, label: "Page heading (optional)", type: string, description: "Like Roofing and gutters in Cedar Ridge. Leave empty for: Your business name in Cedar Ridge." }
+          - { name: headline, label: "Page heading (optional)", type: string, description: "Like Your main service in Cedar Ridge. Leave empty for: Your business name in Cedar Ridge." }
           - { name: region, label: "Region (optional)", type: string, description: "Like North County. Areas are grouped by region on the site." }
           - { name: intro, label: Intro text, type: text, description: "A sentence or two about working in this area." }
           - { name: body, label: More about this area (optional), type: text, description: Leave a blank line between paragraphs. }
           - { name: services, label: "Services offered here (leave empty for all)", type: reference, list: true, options: { collection: services, search: title, value: "{path}", label: "{fields.title}" } }
-          - { name: hidden, label: Hide this area, type: boolean, default: false }
+          - { name: hidden, label: "Hide this area (use this instead of deleting)", type: boolean, default: false, description: "On: the area comes off the site, and the projects linked to it stay safe. Turn it off to bring it back." }
           - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the name, like /areas/lakeside/." }
           - { name: seo, component: seo }
 
@@ -651,10 +667,10 @@ content:
           default: { sort: order, order: asc }
         fields:
           - { name: name, label: Name, type: string, required: true }
-          - { name: role, label: Role, type: string, description: "Like Owner or Lead installer" }
+          - { name: role, label: Role, type: string, description: "Like Owner or Lead technician" }
           - { name: photo, component: photo, description: "Optional. A square head-and-shoulders photo works best." }
           - { name: bio, label: Short bio, type: text }
-          - { name: order, label: Sort order, type: number }
+          - { name: order, label: Position in lists, type: number, description: "1 shows first. Use 10, 20, 30 so you can fit one in later. Empty counts as 0 and comes first." }
           - { name: hidden, label: Hide this person, type: boolean, default: false }
 
       - name: posts
@@ -674,7 +690,7 @@ content:
           - { name: draft, label: Draft (not published), type: boolean, default: false, description: "Turn on to save your work without publishing it. Turn off and save to publish." }
           - { name: summary, label: Summary, type: text, description: "One or two sentences shown on the blog list and in Google results." }
           - { name: cover, component: photo, label: Cover photo }
-          - { name: coverAlt, label: Cover photo description, type: string, description: "Describe the photo for people using screen readers, like \"New shingle roof on a two-story house\"." }
+          - { name: coverAlt, label: Cover photo description, type: string, description: "Describe the photo for people using screen readers, like \"Two team members beside the company van\"." }
           - { name: author, label: Author, type: string, description: Leave empty to show the business name. }
           - name: body
             label: Post
@@ -683,7 +699,7 @@ content:
               format: markdown
               media: blogImages
               rename: safe
-          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the title, like /blog/spring-roof-checklist/." }
+          - { name: slug, label: "Advanced: page address", type: string, description: "Optional. Leave empty to build it from the title, like /blog/spring-checklist/." }
           - { name: seoDescription, label: Google description, type: text, description: Optional. Overrides the summary in search results. }
 
       # -------------------------------------------------------------------------------------------
@@ -842,7 +858,7 @@ content:
         description: "Your business name, phone, email, address and the badges that build trust. Saving updates every page of the site."
         fields:
           - { name: fullName, label: Business name, type: string, required: true }
-          - { name: name, label: Short name, type: string, required: true, description: "What people call you, like Summit Ridge. Used in headings and the footer." }
+          - { name: name, label: Short name, type: string, required: true, description: "The short version of your name, the way people say it. Used in headings and the footer." }
           - { name: phone, label: Phone number, type: string, required: true, description: "Like (555) 555-0100. Shown in the header, footer and every call button." }
           - { name: email, label: Email address, type: string, required: true }
           - { name: street, label: "Street address (optional)", type: string, description: "Only if customers visit you. Leave empty if you go to them." }
@@ -854,7 +870,7 @@ content:
             label: Quote button (header and call bands)
             type: object
             fields:
-              - { name: label, label: Button text, type: string, default: Get a free estimate }
+              - { name: label, label: Button text, type: string, default: Contact us, description: "Like Get a free estimate, Book a visit or Request service." }
               - { name: url, label: Button link, type: string, default: /contact/ }
           - name: trust
             label: Trust badges
@@ -864,7 +880,7 @@ content:
               - { name: since, label: "In business since (year)", type: number, description: "Like 1998. Shown as years in business." }
               - { name: licensed, label: Licensed and insured, type: boolean, default: false }
               - { name: license, label: "License number (optional)", type: string }
-              - { name: warranty, label: "Warranty (optional)", type: string, description: "Like 10-year workmanship warranty" }
+              - { name: warranty, label: "Guarantee or warranty (optional)", type: string, description: "Like Satisfaction guaranteed or 1-year warranty on labor" }
               - name: certifications
                 label: "Certifications, awards and memberships"
                 type: object
@@ -876,7 +892,7 @@ content:
                   - { name: logo, component: photo, label: "Logo (optional)" }
                   - { name: url, label: "Link (optional)", type: string }
               - name: brands
-                label: "Brands you install or work with"
+                label: "Brands you use or carry"
                 type: object
                 description: "Shown as a row of logos, or names when there's no logo."
                 list: { collapsible: { collapsed: true, summary: "{fields.name}" } }
@@ -957,7 +973,7 @@ content:
         description: "A slim bar across the top of every page, for a promotion or news. It shows between the dates you set."
         fields:
           - { name: show, label: Show the announcement bar, type: boolean, default: false }
-          - { name: text, label: Announcement, type: string, description: "Like Spring special: $50 off gutter cleaning through April 30" }
+          - { name: text, label: Announcement, type: string, description: "Like Spring special: $50 off through April 30" }
           - { name: linkLabel, label: "Link text (optional)", type: string }
           - { name: linkUrl, label: "Link (optional)", type: string }
           - { name: from, label: "Show from (optional)", type: string, description: "Like 2027-03-01. Leave empty to show it now.", pattern: { regex: '^$|^\d{4}-\d{2}-\d{2}$', message: "Write the date like 2027-03-01" } }
@@ -995,7 +1011,7 @@ content:
             fields:
               - { name: label, label: Link text, type: string, required: true }
               - { name: url, label: Link, type: string, required: true }
-          - { name: copyright, label: Copyright line, type: string, description: "Like © 2027 Summit Ridge Roofing. Leave empty to build it from the year and your business name." }
+          - { name: copyright, label: Copyright line, type: string, description: "Like © 2027 Your Business Name. Leave empty to build it from the year and your business name." }
 
       - name: advanced
         label: Advanced

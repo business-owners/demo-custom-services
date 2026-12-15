@@ -17,6 +17,8 @@ const sections = () => z.array(z.unknown()).nullish().transform((v) => v ?? []);
 
 // A fixed section that fills itself from a collection: only its heading is edited
 const heading = () => group({ show: z.boolean().nullish().transform((v) => v ?? true), eyebrow: text(), title: text(), intro: text() });
+// The same without the text under the heading, for sections that show a link or the rating there
+const headingOnly = () => group({ show: z.boolean().nullish().transform((v) => v ?? true), eyebrow: text(), title: text() });
 const show = () => z.boolean().nullish().transform((v) => v ?? true);
 const faq = () => group({ show: show(), eyebrow: text(), title: text(), items: list(z.object({ q: z.string(), a: text() })) });
 const button = z.object({ label: text(), url: text(), style: text() });
@@ -37,9 +39,9 @@ const services = defineCollection({
     hidden: flag(),
     details: group({ show: show(), eyebrow: text(), title: text(), body: text(), photo: text(), buttons: list(button) }),
     included: group({ show: show(), title: text(), items: list(z.string().nullish().transform((v) => v ?? '')).transform((v) => v.filter((i) => i.trim())) }),
-    offers: heading(),
-    projects: heading(),
-    reviews: heading(),
+    offers: headingOnly(),
+    projects: headingOnly(),
+    reviews: headingOnly(),
     faq: faq(),
     quote: group({ show: show(), title: text(), body: text(), form: ref() }),
     slug: text(),

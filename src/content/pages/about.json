@@ -43,8 +43,7 @@
   "reviews": {
     "show": true,
     "eyebrow": "Reviews",
-    "title": "What customers say",
-    "intro": ""
+    "title": "What customers say"
   },
   "closing": {
     "show": true,
