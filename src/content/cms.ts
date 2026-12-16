@@ -636,6 +636,7 @@ export interface PrivacyPage {
     intro: string;
   };
   updated: string;
+  updatedLabel: string;
   sections: {
     title: string;
     body: string;
@@ -645,7 +646,7 @@ export interface PrivacyPage {
     description: string;
   };
 }
-export const privacyPage: PrivacyPage = fillBusiness(fill(privacyPageJson, {"hero":{"title":"","intro":""},"updated":"","sections":[{"title":"","body":""}],"seo":{"title":"","description":""}}));
+export const privacyPage: PrivacyPage = fillBusiness(fill(privacyPageJson, {"hero":{"title":"","intro":""},"updated":"","updatedLabel":"Last updated:","sections":[{"title":"","body":""}],"seo":{"title":"","description":""}}));
 
 export interface Site {
   fullName: string;
@@ -757,6 +758,8 @@ export interface Wording {
     contact: string;
     allServices: string;
     allAreas: string;
+    privacy: string;
+    home: string;
   };
   trust: {
     years: string;
@@ -764,6 +767,19 @@ export interface Wording {
     brands: string;
     detailsTitle: string;
     phone: string;
+    email: string;
+    serviceArea: string;
+    hours: string;
+    closed: string;
+    byAppointment: string;
+    licensed: string;
+    financing: string;
+  };
+  reviews: {
+    count: string;
+    source: string;
+    noCount: string;
+    badge: string;
   };
   services: {
     cardLink: string;
@@ -774,25 +790,52 @@ export interface Wording {
   areas: {
     label: string;
     otherRegion: string;
+    crumb: string;
+    inArea: string;
   };
   work: {
     allProjects: string;
+    projectLabel: string;
     projectLink: string;
     allOffers: string;
     offerButton: string;
+    offerLabel: string;
+    offersCrumb: string;
+    offerEnds: string;
+    offerApplies: string;
+    offerService: string;
+    offerServices: string;
   };
   blog: {
     readMore: string;
     morePosts: string;
     allPosts: string;
+    readingTime: string;
+    newer: string;
+    older: string;
+    pageOf: string;
   };
   notFound: {
+    label: string;
     title: string;
     text: string;
     button: string;
   };
+  forms: {
+    optional: string;
+  };
+  spoken: {
+    skip: string;
+    menu: string;
+    menuButton: string;
+    footerMenu: string;
+    blogPages: string;
+    stars: string;
+    social: string;
+    socialOther: string;
+  };
 }
-export const wording: Wording = fillBusiness(fill(wordingJson, {"header":{"call":"Call us","callShort":"Call","services":"Services","areas":"Areas we serve","contact":"Contact","allServices":"All services","allAreas":"All areas"},"trust":{"years":"{years}+ years in business","since":"Since {year}","brands":"Brands we use","detailsTitle":"Prefer to call?","phone":"Call us"},"services":{"cardLink":"View service","listLink":"Learn more","otherGroup":"More services","formTitle":"Ask about {service}"},"areas":{"label":"Service area","otherRegion":"Also serving"},"work":{"allProjects":"All projects","projectLink":"About {service}","allOffers":"All offers","offerButton":"Claim this offer"},"blog":{"readMore":"Read more","morePosts":"More posts","allPosts":"All posts"},"notFound":{"title":"Page not found","text":"That page has moved or never existed. Try the Home page, or give us a call.","button":"Go to the Home page"}}));
+export const wording: Wording = fillBusiness(fill(wordingJson, {"header":{"call":"Call us","callShort":"Call","services":"Services","areas":"Areas we serve","contact":"Contact","allServices":"All services","allAreas":"All areas","privacy":"Privacy","home":"Home"},"trust":{"years":"{years}+ years in business","since":"Since {year}","brands":"Brands we use","detailsTitle":"Prefer to call?","phone":"Call us","email":"Email","serviceArea":"Where we work","hours":"Hours","closed":"Closed","byAppointment":"Also by appointment.","licensed":"Licensed and insured","financing":"Financing"},"reviews":{"count":"{count} reviews","source":"on {source}","noCount":"average rating","badge":"{rating} rating"},"services":{"cardLink":"View service","listLink":"Learn more","otherGroup":"More services","formTitle":"Ask about {service}"},"areas":{"label":"Service area","otherRegion":"Also serving","crumb":"Areas","inArea":"in {area}"},"work":{"allProjects":"All projects","projectLabel":"Project","projectLink":"About {service}","allOffers":"All offers","offerButton":"Claim this offer","offerLabel":"Offer","offersCrumb":"Offers","offerEnds":"Ends {date}","offerApplies":"Applies to","offerService":"This service","offerServices":"These services"},"blog":{"readMore":"Read more","morePosts":"More posts","allPosts":"All posts","readingTime":"{minutes} min read","newer":"Newer posts","older":"Older posts","pageOf":"Page {page} of {total}"},"notFound":{"label":"Error 404","title":"Page not found","text":"That page has moved or never existed. Try the Home page, or give us a call.","button":"Go to the Home page"},"forms":{"optional":"(optional)"},"spoken":{"skip":"Skip to content","menu":"Main","menuButton":"Menu","footerMenu":"More","blogPages":"Blog pages","stars":"{count} out of 5 stars","social":"{name} on {platform} (opens in a new tab)","socialOther":"the web"}}));
 
 export interface Tracking {
   headCode: string;

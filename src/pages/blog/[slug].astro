@@ -8,7 +8,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import Photo from '../../components/Photo.astro';
 import PostCard from '../../components/PostCard.astro';
 import Icon from '../../components/Icon.astro';
-import { site, posts, type Post } from '../../lib/data';
+import { site, posts, fillText, type Post } from '../../lib/data';
 import { resolveImage } from '../../lib/images';
 import { wording } from '../../content/cms';
 
@@ -43,7 +43,7 @@ const jsonLd = {
         <a class="post__back" href="/blog/">← {wording.blog.allPosts}</a>
         <h1 class="display display--l">{post.title}</h1>
         <p class="post__meta">
-          <time datetime={post.dateIso}>{post.dateLabel}</time> · {post.readingMinutes} min read · {post.author}
+          <time datetime={post.dateIso}>{post.dateLabel}</time> · {fillText(wording.blog.readingTime, { minutes: post.readingMinutes })} · {post.author}
         </p>
       </header>
       {post.cover && <Photo src={post.cover} alt={post.coverAlt} variant="media--lg" eager sizes="(min-width: 900px) 860px, 100vw" />}

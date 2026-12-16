@@ -4,6 +4,7 @@ import Section from './Section.astro';
 import SectionHead from './SectionHead.astro';
 import Stars from '../Stars.astro';
 import { reviewSummary, type Testimonial } from '../../lib/data';
+import { wording } from '../../content/cms';
 interface Props { s: { eyebrow: string; title: string }; items: Testimonial[]; tone?: 'light' | 'white' | 'dark' }
 const { s, items, tone = 'white' } = Astro.props;
 const r = reviewSummary;
@@ -14,7 +15,7 @@ const Badge = r?.url ? 'a' : 'div';
     <SectionHead eyebrow={s.eyebrow} title={s.title}>
       {r && <Badge class="rating-badge" href={r.url || undefined} target={r.url ? '_blank' : undefined} rel={r.url ? 'noopener' : undefined}>
         <span class="rating-badge__num">{r.rating}</span>
-        <span><Stars count={5} /><small>{r.count > 0 ? `${r.count.toLocaleString('en-US')} reviews` : 'Average rating'}{r.source && ` on ${r.source}`}</small></span>
+        <span><Stars count={5} /><small>{[r.countText || wording.reviews.noCount, r.sourceText].filter(Boolean).join(' ')}</small></span>
       </Badge>}
     </SectionHead>
     <div class="review-grid">

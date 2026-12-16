@@ -13,7 +13,7 @@ import { privacyPage as copy } from '../content/cms';
       <div class="policy__inner">
         <h1 class="display display--l">{copy.hero.title}</h1>
         {copy.hero.intro && <p class="copy policy__intro">{copy.hero.intro}</p>}
-        {copy.updated && <p class="policy__updated">Last updated: {copy.updated}</p>}
+        {copy.updated && <p class="policy__updated">{copy.updatedLabel} {copy.updated}</p>}
         {copy.sections.map((section) => (
           <Fragment>
             <h2 class="display display--s">{section.title}</h2>

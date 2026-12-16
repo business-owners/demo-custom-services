@@ -77,7 +77,7 @@ export const site = {
 // Years in business, the Licensed and insured switch and the guarantee come first, then the owner's own list.
 export const trustBadges = [
   years > 0 ? { icon: 'calendar', label: fillText(wording.trust.years, { years }), detail: fillText(wording.trust.since, { year: since }) } : null,
-  businessJson.trust.licensed ? { icon: 'shield', label: 'Licensed and insured', detail: businessJson.trust.license.trim() } : null,
+  businessJson.trust.licensed ? { icon: 'shield', label: wording.trust.licensed, detail: businessJson.trust.license.trim() } : null,
   businessJson.trust.warranty.trim() ? { icon: 'check', label: businessJson.trust.warranty.trim(), detail: '' } : null,
   ...businessJson.trust.points.map((p) => ({ icon: 'shield', label: p.label.trim(), detail: p.detail.trim() })),
 ].filter((b): b is { icon: string; label: string; detail: string } => b !== null && b.label !== '');
@@ -107,7 +107,12 @@ const googleRating = async () => {
 };
 const typed = { rating: parseFloat(businessJson.reviews.rating), count: Number(businessJson.reviews.count) || 0, source: businessJson.reviews.source.trim(), url: realLink(businessJson.reviews.url) };
 const rated = (await googleRating()) ?? typed;
-export const reviewSummary = rated.rating > 0 ? { ...rated, rating: rated.rating.toFixed(1), url: rated.url || typed.url } : null;
+// countText and sourceText are the words beside the rating ("212 reviews", "on Google"), from Site wording; empty when there's no count or source
+export const reviewSummary = rated.rating > 0
+  ? { ...rated, rating: rated.rating.toFixed(1), url: rated.url || typed.url,
+      countText: rated.count > 0 ? fillText(wording.reviews.count, { count: rated.count.toLocaleString('en-US') }) : '',
+      sourceText: rated.source ? fillText(wording.reviews.source, { source: rated.source }) : '' }
+  : null;
 
 // ---------- Business hours: consecutive days with the same hours are joined ("Mon–Fri") ----------
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -120,7 +125,7 @@ const to24 = (t: string) => {
   return `${String(h).padStart(2, '0')}:${m[2]}`;
 };
 const openDays = DAYS.map((day) => hoursJson.days.find((d) => d.day === day)).map((d, i) => (d ? { day: DAYS[i], opens: tidyTime(d.opens), closes: tidyTime(d.closes) } : null));
-const dayText = openDays.map((d) => (d ? `${d.opens} – ${d.closes}` : 'Closed'));
+const dayText = openDays.map((d) => (d ? `${d.opens} – ${d.closes}` : wording.trust.closed));
 const hourRows: { days: string; hours: string }[] = [];
 for (let i = 0; i < DAYS.length;) {
   let j = i;
@@ -219,7 +224,7 @@ export const offers = (await load('offers'))
       ...o, id: fileName(entry), slug, url,
       buttonLabel: o.buttonLabel.trim() || wording.work.offerButton,
       buttonUrl: realLink(o.buttonUrl) || url,
-      endsLabel: o.ends ? `Ends ${new Date(`${o.ends}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}` : '',
+      endsLabel: o.ends ? fillText(wording.work.offerEnds, { date: new Date(`${o.ends}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) }) : '',
       serviceIds: o.services.map(refId),
     };
   })

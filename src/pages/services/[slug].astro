@@ -29,12 +29,13 @@ const jsonLd = {
 ---
 <Base title={s.seo.title || s.title} description={s.seo.description || s.summary} image={s.bannerPhoto} jsonLd={jsonLd}>
   <SiteHeader slot="header" />
-  <Banner eyebrow={wording.header.services} title={s.title} intro={s.summary} photo={s.bannerPhoto} crumbs={[{ label: 'Home', url: '/' }, { label: wording.header.services, url: '/services/' }]}>
+  <Banner eyebrow={wording.header.services} title={s.title} intro={s.summary} photo={s.bannerPhoto} crumbs={[{ label: wording.header.home, url: '/' }, { label: wording.header.services, url: '/services/' }]}>
     <div class="btn-row">
       <a class="btn btn--primary" href={s.quote.show ? '#quote' : site.quote.url}>{site.quote.label}<Icon name="arrow" /></a>
       {site.phoneLink && <a class="btn btn--outline" href={site.phoneLink}><Icon name="phone" />{site.phone}</a>}
     </div>
     {s.price && <p class="banner__price">{s.price}</p>}
+    {site.financing.text && <p class="banner__financing">{site.financing.url ? <a href={site.financing.url}>{site.financing.text}<Icon name="arrow" /></a> : site.financing.text}</p>}
     <RatingLine class="banner__rating" />
   </Banner>
   {order.map((key) => {

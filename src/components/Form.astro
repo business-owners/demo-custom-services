@@ -10,6 +10,7 @@
 //             page passes the service's name, so "What do you need?" is already answered (upper and lower case ignored).
 import PlatformForm from '@business-owners/site-platform/components/Form.astro';
 import { site, findForm, slugify } from '../lib/data';
+import { wording } from '../content/cms';
 
 interface Props { form: string; source: string; selected?: string }
 const { source, selected = '' } = Astro.props;
@@ -44,7 +45,7 @@ const help = (i: number, text: string) => (text.trim() ? `${uid}-${i}-help` : un
         const hint = 'help' in f ? f.help : '';
         const helpId = help(i, hint);
         const labelText = (
-          <Fragment>{f.label}{!f.required && f.type !== 'agree' && <span class="contact-form__optional"> (optional)</span>}</Fragment>
+          <Fragment>{f.label}{!f.required && f.type !== 'agree' && <span class="contact-form__optional"> {wording.forms.optional}</span>}</Fragment>
         );
         const helpText = helpId && <span class="contact-form__help" id={helpId}>{hint}</span>;
         const wrap = ['contact-form__field', { 'contact-form__field--half': f.half }];

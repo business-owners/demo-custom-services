@@ -536,6 +536,7 @@ content:
               - { name: title, label: Heading, type: string, required: true }
               - { name: intro, label: Intro text, type: text }
           - { name: updated, label: Last updated, type: string, description: "Like January 2027" }
+          - { name: updatedLabel, label: Words before that date, type: string, default: "Last updated:" }
           - name: sections
             label: "Policy sections (write {email} to insert your email address)"
             type: object
@@ -1006,8 +1007,8 @@ content:
             label: Financing
             type: object
             fields:
-              - { name: text, label: "Financing line (optional)", type: string, description: "Like Financing available, as low as $99/month" }
-              - { name: url, component: link, label: "Link (optional)" }
+              - { name: text, label: "Financing line (optional)", type: string, description: "Like Financing available, as low as $99/month. Shown at the top of each service's page and with your contact details beside a form. Leave empty if you don't offer financing." }
+              - { name: url, component: link, label: "Link (optional)", description: "Where the financing line leads, like /financing/. Leave empty for plain text." }
           - name: socialLinks
             label: "Social media links (shown as icons in the footer)"
             type: object
@@ -1134,6 +1135,8 @@ content:
               - { name: contact, label: Footer heading above your contact details, type: string, default: Contact }
               - { name: allServices, label: "Link to all services (footer, when you have more than 8)", type: string, default: All services }
               - { name: allAreas, label: "Link to all areas (footer, when you have more than 8)", type: string, default: All areas }
+              - { name: privacy, label: Link to your Privacy page (footer), type: string, default: Privacy }
+              - { name: home, label: "Word for the Home page in the links above a page's heading", type: string, default: Home }
           - name: trust
             label: Trust badges and contact details
             type: object
@@ -1143,6 +1146,21 @@ content:
               - { name: brands, label: Heading above your brands, type: string, default: Brands we use, description: "Like Brands we install, Brands we carry or Products we use." }
               - { name: detailsTitle, label: Heading above your contact details beside a form, type: string, default: "Prefer to call?" }
               - { name: phone, label: Words above the phone number in your contact details, type: string, default: Call us, description: "Write Call or text only if this number takes texts." }
+              - { name: email, label: Word above your email address, type: string, default: Email }
+              - { name: serviceArea, label: Words above your service area, type: string, default: Where we work }
+              - { name: hours, label: Word above your hours, type: string, default: Hours }
+              - { name: closed, label: "Word for a day you're closed", type: string, default: Closed }
+              - { name: byAppointment, label: "Line under your hours, when By appointment is switched on", type: string, default: "Also by appointment." }
+              - { name: licensed, label: Licensed and insured badge, type: string, default: Licensed and insured, description: "Shown when Licensed and insured is switched on in Business info. Change it only to wording that is true for your business, like Licensed, bonded and insured." }
+              - { name: financing, label: "Word above your financing line", type: string, default: Financing }
+          - name: reviews
+            label: Review rating
+            type: object
+            fields:
+              - { name: count, label: Number of reviews, type: string, default: "{count} reviews", description: "Keep {count}: it becomes the number." }
+              - { name: source, label: Where the reviews are, type: string, default: "on {source}", description: "Keep {source}: it becomes Google, or what you typed in Business info → Review summary." }
+              - { name: noCount, label: "Shown instead, when there's no number of reviews", type: string, default: average rating }
+              - { name: badge, label: Rating in the strip under the Home banner, type: string, default: "{rating} rating", description: "Keep {rating}: it becomes the number, like 4.9." }
           - name: services
             label: Services
             type: object
@@ -1157,14 +1175,23 @@ content:
             fields:
               - { name: label, label: "Small label above an area's heading, when the area has no region", type: string, default: Service area }
               - { name: otherRegion, label: Heading for areas with no region, type: string, default: Also serving }
+              - { name: crumb, label: "Link back to all areas, above an area's heading", type: string, default: Areas }
+              - { name: inArea, label: "Words after your business name on an area's page, when the area has no heading of its own", type: string, default: "in {area}", description: "Keep {area}: it becomes the area's name." }
           - name: work
             label: Projects and offers
             type: object
             fields:
               - { name: allProjects, label: Link to all projects, type: string, default: All projects }
+              - { name: projectLabel, label: "Small label on a project with no service or area", type: string, default: Project }
               - { name: projectLink, label: "Link from a project to its service", type: string, default: "About {service}", description: "Use {service} for the service's name." }
               - { name: allOffers, label: Link to all offers, type: string, default: All offers }
               - { name: offerButton, label: "Button on an offer, when the offer has no button text of its own", type: string, default: Claim this offer }
+              - { name: offerLabel, label: "Small label above an offer's heading, when the offer has no badge", type: string, default: Offer }
+              - { name: offersCrumb, label: "Link back to all offers, above an offer's heading", type: string, default: Offers }
+              - { name: offerEnds, label: When an offer ends, type: string, default: "Ends {date}", description: "Keep {date}: it becomes the offer's end date." }
+              - { name: offerApplies, label: "Small label above the services an offer is for", type: string, default: Applies to }
+              - { name: offerService, label: "Heading above them, when it's one service", type: string, default: This service }
+              - { name: offerServices, label: "Heading above them, when it's several", type: string, default: These services }
           - name: blog
             label: Blog
             type: object
@@ -1172,13 +1199,36 @@ content:
               - { name: readMore, label: Link on each post in a list, type: string, default: Read more }
               - { name: morePosts, label: Heading above other posts, type: string, default: More posts }
               - { name: allPosts, label: Link back to all posts, type: string, default: All posts }
+              - { name: readingTime, label: Reading time on a post, type: string, default: "{minutes} min read", description: "Keep {minutes}: it becomes the number." }
+              - { name: newer, label: Link to newer posts, type: string, default: Newer posts }
+              - { name: older, label: Link to older posts, type: string, default: Older posts }
+              - { name: pageOf, label: "Page count under the list, when posts fill more than one page", type: string, default: "Page {page} of {total}", description: "Keep {page} and {total}: they become the numbers." }
           - name: notFound
             label: "Page not found (shown for a wrong or old address)"
             type: object
             fields:
+              - { name: label, label: Small label above the heading, type: string, default: Error 404 }
               - { name: title, label: Heading, type: string, default: Page not found }
               - { name: text, label: Text, type: string, default: "That page has moved or never existed. Try the Home page, or give us a call." }
               - { name: button, label: Button text, type: string, default: Go to the Home page }
+          - name: forms
+            label: Forms
+            type: object
+            fields:
+              - { name: optional, label: "Mark beside a question that isn't required", type: string, default: "(optional)" }
+          - name: spoken
+            label: "Advanced: words read aloud by screen readers"
+            type: object
+            description: "People who can't see the screen hear these. Change them only if your site isn't in English."
+            fields:
+              - { name: skip, label: Link that jumps past the menu, type: string, default: Skip to content }
+              - { name: menu, label: Name of the main menu, type: string, default: Main }
+              - { name: menuButton, label: Menu button on phones, type: string, default: Menu }
+              - { name: footerMenu, label: Name of the footer links, type: string, default: More }
+              - { name: blogPages, label: Name of the links between blog pages, type: string, default: Blog pages }
+              - { name: stars, label: Star rating, type: string, default: "{count} out of 5 stars", description: "Keep {count}: it becomes the number of stars." }
+              - { name: social, label: Social media link, type: string, default: "{name} on {platform} (opens in a new tab)", description: "Keep {name} and {platform}: they become your business name and the name of the social network." }
+              - { name: socialOther, label: "Name used for a social link that isn't one of the listed networks", type: string, default: the web }
 
       - name: advanced
         label: Advanced

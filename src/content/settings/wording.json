@@ -6,14 +6,29 @@
     "areas": "Areas we serve",
     "contact": "Contact",
     "allServices": "All services",
-    "allAreas": "All areas"
+    "allAreas": "All areas",
+    "privacy": "Privacy",
+    "home": "Home"
   },
   "trust": {
     "years": "{years}+ years in business",
     "since": "Since {year}",
     "brands": "Brands we install",
     "detailsTitle": "Prefer to call?",
-    "phone": "Call or text"
+    "phone": "Call or text",
+    "email": "Email",
+    "serviceArea": "Where we work",
+    "hours": "Hours",
+    "closed": "Closed",
+    "byAppointment": "Also by appointment.",
+    "licensed": "Licensed and insured",
+    "financing": "Financing"
+  },
+  "reviews": {
+    "count": "{count} reviews",
+    "source": "on {source}",
+    "noCount": "average rating",
+    "badge": "{rating} rating"
   },
   "services": {
     "cardLink": "View service",
@@ -23,22 +38,49 @@
   },
   "areas": {
     "label": "Service area",
-    "otherRegion": "Also serving"
+    "otherRegion": "Also serving",
+    "crumb": "Areas",
+    "inArea": "in {area}"
   },
   "work": {
     "allProjects": "All projects",
+    "projectLabel": "Project",
     "projectLink": "About {service}",
     "allOffers": "All offers",
-    "offerButton": "Claim this offer"
+    "offerButton": "Claim this offer",
+    "offerLabel": "Offer",
+    "offersCrumb": "Offers",
+    "offerEnds": "Ends {date}",
+    "offerApplies": "Applies to",
+    "offerService": "This service",
+    "offerServices": "These services"
   },
   "blog": {
     "readMore": "Read more",
     "morePosts": "More posts",
-    "allPosts": "All posts"
+    "allPosts": "All posts",
+    "readingTime": "{minutes} min read",
+    "newer": "Newer posts",
+    "older": "Older posts",
+    "pageOf": "Page {page} of {total}"
   },
   "notFound": {
+    "label": "Error 404",
     "title": "Page not found",
     "text": "That page has moved or never existed. Try the Home page, or give us a call.",
     "button": "Go to the Home page"
+  },
+  "forms": {
+    "optional": "(optional)"
+  },
+  "spoken": {
+    "skip": "Skip to content",
+    "menu": "Main",
+    "menuButton": "Menu",
+    "footerMenu": "More",
+    "blogPages": "Blog pages",
+    "stars": "{count} out of 5 stars",
+    "social": "{name} on {platform} (opens in a new tab)",
+    "socialOther": "the web"
   }
 }

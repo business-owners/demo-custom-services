@@ -1,5 +1,5 @@
 ---
-// QUOTE SECTION — a form (CMS → Forms) beside a dark panel with the phone, email and hours.
+// QUOTE SECTION — a form (CMS → Forms) beside a dark panel with the phone, email, hours and the financing line.
 // Without a form (or one with no Formspree address), the panel's buttons do the asking.
 // `selected` starts the form with that answer chosen (a service's page passes its name).
 import Section from './Section.astro';
@@ -27,9 +27,10 @@ const hasForm = Boolean(findForm(form)?.formId);
       {!hasForm && body && <p class="lead lead--after-heading">{body}</p>}
       <ul class="detail-list">
         {site.phoneLink && <li class="detail"><Icon name="phone" /><div><small>{wording.trust.phone}</small><a href={site.phoneLink}>{site.phone}</a></div></li>}
-        {site.email && <li class="detail"><Icon name="mail" /><div><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></div></li>}
-        {site.serviceArea && <li class="detail"><Icon name="pin" /><div><small>Where we work</small><span>{site.serviceArea}</span></div></li>}
-        <li class="detail"><Icon name="clock" /><div class="detail__grow"><small>Hours</small><HoursTable /></div></li>
+        {site.email && <li class="detail"><Icon name="mail" /><div><small>{wording.trust.email}</small><a href={`mailto:${site.email}`}>{site.email}</a></div></li>}
+        {site.serviceArea && <li class="detail"><Icon name="pin" /><div><small>{wording.trust.serviceArea}</small><span>{site.serviceArea}</span></div></li>}
+        {site.financing.text && <li class="detail"><Icon name="check" /><div><small>{wording.trust.financing}</small>{site.financing.url ? <a href={site.financing.url}>{site.financing.text}</a> : <span>{site.financing.text}</span>}</div></li>}
+        <li class="detail"><Icon name="clock" /><div class="detail__grow"><small>{wording.trust.hours}</small><HoursTable /></div></li>
       </ul>
       {!hasForm && <Buttons row fallback />}
     </div>

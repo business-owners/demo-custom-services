@@ -21,7 +21,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'Offer', name: o.tit
 ---
 <Base title={o.title} description={o.summary} image={o.photo} jsonLd={jsonLd}>
   <SiteHeader slot="header" />
-  <Banner eyebrow={o.badge || 'Offer'} title={o.title} intro={o.summary} photo={o.photo} crumbs={[{ label: 'Home', url: '/' }, { label: 'Offers', url: '/offers/' }]}>
+  <Banner eyebrow={o.badge || wording.work.offerLabel} title={o.title} intro={o.summary} photo={o.photo} crumbs={[{ label: wording.header.home, url: '/' }, { label: wording.work.offersCrumb, url: '/offers/' }]}>
     {o.endsLabel && <p class="banner__price"><Icon name="clock" /> {o.endsLabel}</p>}
     <RatingLine class="banner__rating" />
   </Banner>
@@ -34,6 +34,6 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'Offer', name: o.tit
     </Section>
   )}
   <QuoteSection id="claim" title={copy.formTitle || wording.work.offerButton} body={fillText(copy.formIntro, { offer: o.title })} form={copy.form} source={`Offer: ${o.title}`} />
-  {related.length > 0 && <ServiceCards s={{ eyebrow: 'Applies to', title: related.length > 1 ? 'These services' : 'This service', intro: '' }} items={related} />}
+  {related.length > 0 && <ServiceCards s={{ eyebrow: wording.work.offerApplies, title: related.length > 1 ? wording.work.offerServices : wording.work.offerService, intro: '' }} items={related} />}
   <SiteFooter slot="footer" />
 </Base>

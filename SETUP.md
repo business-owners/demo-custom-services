@@ -69,7 +69,7 @@ Everything under `src/content/` is fictional sample data. Replace it with the cl
 - [ ] **Projects:** at least 6 with good photos (the Home page shows the latest 6). Link each to its service and area.
 - [ ] **Reviews:** real reviews only, with the customer's permission. Mark 3 as *Featured on Home*, and link each to its service.
 - [ ] **Team**, **Pages** (the wording of each page section), **Extra pages** (like Financing or Warranty) and the **Privacy** page (update the "Last updated" date).
-- [ ] **Blog:** delete the three sample posts in `src/content/posts/`. If the client doesn't want a blog, remove *Blog* from the footer links. The empty blog page then just says there are no posts yet.
+- [ ] **Blog:** delete the three sample posts in `src/content/posts/`. With no posts, links to the blog leave the menu and the footer by themselves, and come back with the first post. The empty blog page just says there are no posts yet.
 - [ ] **Forms:** a Formspree form for the quote form and the Contact form (they can share one), pasted into each form's *Formspree form address*. File uploads need a paid Formspree plan.
 - [ ] **Links:** a button or link with an empty URL (or `#`) is hidden automatically. Fill in real URLs, or leave them empty.
 - [ ] **Photos and videos:**
@@ -77,7 +77,7 @@ Everything under `src/content/` is fictional sample data. Replace it with the cl
   - Upload only photos the client owns or has a license for. Real job photos sell far better than stock.
   - Missing photos show a plain branded background on the live site; `npm run dev` labels each spot with the photo that belongs there.
   - The build rejects any file over Cloudflare's 25 MB limit.
-- [ ] **Unused sections:** for a page the client doesn't need, remove it from the menu and the footer in Settings → Look, menu & footer. Then delete the page file in `src/pages/` and its entry in `.pages.yml`.
+- [ ] **Unused sections:** a list page with nothing on it (Projects, Offers, Service areas, Blog) leaves the menu and the footer by itself, so emptying it is enough. For a fixed page the client doesn't need (like About), remove it from the menu and the footer in Settings → Look, menu & footer. Then delete the page file in `src/pages/` and its entry in `.pages.yml`.
 - [ ] **Old website:** list every URL from its sitemap (WordPress: `/wp-sitemap.xml`, others: `/sitemap.xml`), and add a 301 redirect for each one to `public/_redirects`. Include contact, test and archive pages.
 - [ ] **Placeholder check:** search `src/content/` for `example`, `Summit Ridge`, `Hometown`, `00000`, `555` and `#`, and check that no sample photos remain.
 

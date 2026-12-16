@@ -24,7 +24,7 @@ const active = menu.map((item) => path(item.url)).filter((p) => p && (p === '/' 
     <a class="site-header__logo" href="/">{logo
       ? <Image src={logo} alt={site.fullName} height={52} densities={[1, 2]} loading="eager" />
       : <Wordmark />}</a>
-    <nav class="site-nav" aria-label="Main" id="site-nav">
+    <nav class="site-nav" aria-label={wording.spoken.menu} id="site-nav">
       {menu.map((item) => {
         const isActive = path(item.url) === active;
         return <a class:list={['site-nav__link', { 'is-active': isActive }]} href={item.url} aria-current={isActive ? 'page' : undefined}>{item.label}</a>;
@@ -34,7 +34,7 @@ const active = menu.map((item) => path(item.url)).filter((p) => p && (p === '/' 
       {site.emergency && <span class="emergency">{site.emergency}</span>}
       {site.phoneLink && <a class="site-header__phone" href={site.phoneLink}><Icon name="phone" /><span><small>{wording.header.call}</small><strong>{site.phone}</strong></span></a>}
       <a class="btn btn--primary btn--sm site-header__cta" href={site.quote.url}>{site.quote.label}</a>
-      <button class="site-header__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <button class="site-header__toggle" type="button" aria-label={wording.spoken.menuButton} aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>

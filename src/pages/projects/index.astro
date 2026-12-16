@@ -21,7 +21,7 @@ import { wording } from '../../content/cms';
         {projects.map((p) => (
           <article class="project-row" id={p.id}>
             <div class="project-row__text">
-              <p class="eyebrow">{[p.service?.title, p.area?.title].filter(Boolean).join(' · ') || 'Project'}</p>
+              <p class="eyebrow">{[p.service?.title, p.area?.title].filter(Boolean).join(' · ') || wording.work.projectLabel}</p>
               <h2 class="display display--s">{p.title}</h2>
               {p.dateLabel && <p class="project-row__date">{p.dateLabel}</p>}
               {p.summary && <p class="copy">{p.summary}</p>}

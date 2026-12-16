@@ -142,6 +142,13 @@
 .banner__area { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; font-size: 15px; color: var(--text-on-dark-soft); & .icon { width: 18px; height: 18px; color: var(--accent-on-dark); } }
 .banner__crumbs { margin: 0 0 24px; font-size: 14px; color: var(--text-on-dark-muted); & a { color: var(--text-on-dark-soft); text-decoration: none; } & a:hover { color: var(--white); } }
 .banner__price { display: inline-block; margin-top: 24px; padding: 8px 14px; border-radius: var(--radius); background: rgba(255,255,255,0.08); font-weight: 700; }
+/* The financing line (Settings → Business info → Financing) under a service's price; a link when it has one */
+.banner__financing {
+  margin: 14px 0 0; font-size: 15px; font-weight: 600; color: var(--text-on-dark-soft);
+  & a { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  & a:hover { color: var(--white); }
+  & svg { width: 16px; height: 16px; }
+}
 
 /* ---------- quote-card (the form beside the Home banner) ---------- */
 .quote-card {
@@ -165,7 +172,7 @@
   & small { font-size: 13px; color: var(--text-on-dark-muted); }
 }
 .stars { display: inline-flex; gap: 2px; color: var(--accent); & .icon { width: 16px; height: 16px; fill: currentColor; stroke: none; } }
-.rating-badge { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; & .rating-badge__num { font-family: var(--font-display); font-size: 40px; font-weight: 800; line-height: 1; } & small { display: block; font-size: 13px; color: var(--text-on-dark-muted); .section:not(.section--dark) & { color: var(--text-subtle); } } }
+.rating-badge { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; & .rating-badge__num { font-family: var(--font-display); font-size: 40px; font-weight: 800; line-height: 1; } & small { display: block; font-size: 13px; color: var(--text-on-dark-muted); &::first-letter { text-transform: uppercase; } .section:not(.section--dark) & { color: var(--text-subtle); } } }
 
 /* ---------- split (text and photo) ---------- */
 .split {

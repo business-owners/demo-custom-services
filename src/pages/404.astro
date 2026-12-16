@@ -13,7 +13,7 @@ const last = words.length > 1 ? words.pop()! : '';
 ---
 <Base title={wording.notFound.title} description="The page you were looking for could not be found." noindex>
   <SiteHeader slot="header" />
-  <Banner eyebrow="Error 404" title={words.join(' ')} highlight={last} intro={wording.notFound.text}>
+  <Banner eyebrow={wording.notFound.label} title={words.join(' ')} highlight={last} intro={wording.notFound.text}>
     <div class="btn-row"><a class="btn btn--primary" href="/">{wording.notFound.button}<Icon name="arrow" /></a>{site.phoneLink && <a class="btn btn--outline" href={site.phoneLink}><Icon name="phone" />{site.phone}</a>}</div>
   </Banner>
   <SiteFooter slot="footer" />

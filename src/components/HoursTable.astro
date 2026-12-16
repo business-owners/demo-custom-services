@@ -1,8 +1,9 @@
 ---
 // HOURS TABLE — Settings → Business hours, with days that share hours joined (Mon–Fri).
 import { hours } from '../lib/data';
+import { wording } from '../content/cms';
 ---
 {hours.rows.length > 0 && (
   <table class="hours-table"><tbody>{hours.rows.map((r) => <tr><td>{r.days}</td><td>{r.hours}</td></tr>)}</tbody></table>
 )}
-{(hours.byAppointment || hours.note) && <p class="hours-note">{[hours.byAppointment && 'Also by appointment.', hours.note].filter(Boolean).join(' ')}</p>}
+{(hours.byAppointment || hours.note) && <p class="hours-note">{[hours.byAppointment && wording.trust.byAppointment, hours.note].filter(Boolean).join(' ')}</p>}

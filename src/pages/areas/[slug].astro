@@ -26,13 +26,14 @@ interface Props { area: Area }
 const { area } = Astro.props;
 const here = projects.filter((p) => p.area?.id === area.id);
 const reasons = home.reasons.items.filter((r) => r.title.trim());
+const inArea = fillText(wording.areas.inArea, { area: area.title });
 const servicesTitle = fillText(copy.servicesTitle || 'Our services in {area}', { area: area.title });
 const projectsHead = { eyebrow: fillText(copy.projects.eyebrow, { area: area.title }), title: fillText(copy.projects.title || 'Projects in {area}', { area: area.title }) };
 const jsonLd = { '@context': 'https://schema.org', '@type': businessType, '@id': new URL('/#business', site.url).href, name: site.fullName, areaServed: { '@type': 'City', name: area.title } };
 ---
-<Base title={area.seo.title || area.headline || `${site.name} in ${area.title}`} description={area.seo.description || area.intro} jsonLd={jsonLd}>
+<Base title={area.seo.title || area.headline || `${site.name} ${inArea}`} description={area.seo.description || area.intro} jsonLd={jsonLd}>
   <SiteHeader slot="header" />
-  <Banner eyebrow={area.region || wording.areas.label} title={area.headline || site.fullName} highlight={area.headline ? '' : `in ${area.title}`} intro={area.intro} crumbs={[{ label: 'Home', url: '/' }, { label: 'Areas', url: '/areas/' }]} here={area.title}>
+  <Banner eyebrow={area.region || wording.areas.label} title={area.headline || site.fullName} highlight={area.headline ? '' : inArea} intro={area.intro} crumbs={[{ label: wording.header.home, url: '/' }, { label: wording.areas.crumb, url: '/areas/' }]} here={area.title}>
     <Buttons row fallback />
     <RatingLine class="banner__rating" />
   </Banner>
